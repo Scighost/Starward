@@ -1984,7 +1984,7 @@
     <value>예비 개척력</value>
   </data>
   <data name="DailyNoteButton_StarRail_DailyTraining" xml:space="preserve">
-    <value>일일 활약도</value>
+    <value>일일 훈련</value>
   </data>
   <data name="DailyNoteButton_StarRail_EchoOfWar" xml:space="preserve">
     <value>전쟁의 여운 남음</value>
@@ -2026,10 +2026,10 @@
     <value>영업 준비</value>
   </data>
   <data name="DailyNoteButton_ZZZ_CurrentlyOpen" xml:space="preserve">
-    <value>영업중</value>
+    <value>영업 중</value>
   </data>
   <data name="DailyNoteButton_ZZZ_RevenueAvailable" xml:space="preserve">
-    <value>경영 수익</value>
+    <value>정산 대기</value>
   </data>
   <data name="DailyNoteButton_ZZZ_SeasonMissions" xml:space="preserve">
     <value>시즌임무</value>
@@ -2751,7 +2751,7 @@
     <value>런처 배경 파일 정리</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>누적 포인트</value>
+    <value>주기 점수</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>트라이얼 모드</value>
@@ -2956,5 +2956,176 @@
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>이번 주 진행도</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>업데이트 </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>충전 완료 예정 </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>주간 리두</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>가득 참</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>일일 노트를 불러오는 중…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>게임 선택</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>게임을 선택한 다음 계정을 선택하세요.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>계정 선택</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>먼저 위에서 게임을 선택하세요.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>현재 게임: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>이 게임에는 사용 가능한 계정이 없습니다.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>다른 게임 선택</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>게임 계정 없음</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Starward를 열고 HoYoLAB 계정을 연동한 뒤 일일 노트를 새로 고치세요.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>계정이 삭제됨</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>이 계정은 더 이상 존재하지 않습니다. 위젯을 제거한 후 다시 추가하여 다른 계정을 선택하세요.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>일일 노트를 사용할 수 없음</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>파라메트릭 변환기</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>사용 가능</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>충전 중</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>주간 보스 할인</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>이 서버는 일일 노트를 지원하지 않습니다.</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · 일일 노트</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Starward 데이터 서비스를 사용할 수 없습니다.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>예비 개척력</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>멤버십</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>간식 랜덤 박스</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>일일 의뢰 완료</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>비디오 가게</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>현상 의뢰</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>수령함</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>미수령</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>원신</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>스타레일</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>젠존제</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>배경 캐릭터 이미지</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>선택하지 않으면 첫 번째 이미지가 사용됩니다. 여러 개를 선택하면 카드가 새로 고쳐질 때마다 다른 이미지가 무작위로 선택됩니다.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>사용 가능한 배경 이미지가 없습니다.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>배경 이미지를 불러오지 못했습니다.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>설치 버전으로 변환</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>데이터 파일을 대상 폴더로 마이그레이션합니다.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>대상 폴더:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>데이터 마이그레이션</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>마이그레이션할 수 없음</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>대상 폴더에 이미 데이터베이스 파일이 있습니다.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>데이터베이스 마이그레이션 중...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>사용자 데이터 폴더가 존재하지 않습니다.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>파일 마이그레이션 중...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>{0}개 파일을 마이그레이션했습니다</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>마이그레이션이 취소되었습니다.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>마이그레이션 실패</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>마이그레이션 완료</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>프로젝트 홈페이지에서 설치 패키지를 다운로드하여 실행하세요.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>홈페이지 열기</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>이미 설치 버전이거나 이동식 저장 장치에서 실행 중이므로 변환할 필요가 없습니다.</value>
   </data>
 </root>
