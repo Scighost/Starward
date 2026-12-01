@@ -2008,7 +2008,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Misiones diarias</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Actividad hoy</value>
+    <value>Actividad de hoy</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Mania de tarjetas de rascar</value>
@@ -2751,7 +2751,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Limpiar archivos de fondo del launcher</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Puntos acumulados</value>
+    <value>Puntos periódicos</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Modo de prueba</value>
@@ -2953,5 +2953,167 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Progreso semanal</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Actualizado </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Llena a las </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Semana de Ridu</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Llena</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Cargando nota diaria…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Elige un juego</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Elige un juego y luego una de sus cuentas.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Elige una cuenta</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Primero elige un juego arriba.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Juego actual: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Este juego no tiene cuentas disponibles.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Elegir otro juego</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Sin cuenta de juego</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Abre Starward, vincula una cuenta de HoYoLAB y actualiza primero la nota diaria.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Cuenta eliminada</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Esta cuenta ya no existe. Elimina y vuelve a añadir el widget para elegir otra cuenta.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Nota diaria no disponible</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Transformador paramétrico</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Enfriando</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Descuento semanal</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Este servidor no admite notas diarias.</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Nota diaria</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>El servicio de datos de Starward no está disponible.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Poder reservado</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Membresía</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Caja sorpresa</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Comisión diaria completada</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Tienda de video</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Encargos</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Reclamado</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Sin reclamar</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Imágenes de personajes de fondo</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Si no se selecciona ninguna, se usa la primera imagen. Si se seleccionan varias, se elige una imagen diferente al azar cada vez que se actualiza la tarjeta.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>No hay imágenes de fondo disponibles.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>No se pudieron cargar las imágenes de fondo.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Convertir a versión instalada</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Migrar los archivos de datos a la carpeta de destino.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Carpeta de destino:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Migrar datos</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>No se puede migrar</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>El archivo de base de datos ya existe en la carpeta de destino.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Migrando base de datos...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>La carpeta de datos del usuario no existe.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Migrando archivos...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Se migraron correctamente {0} archivos</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Migración cancelada.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Error al migrar</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Migración completada</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Descarga el paquete de instalación desde la página principal del proyecto y ejecútalo.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Abrir página principal</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Ya es una versión instalada o se está ejecutando en un dispositivo de almacenamiento extraíble, por lo que no es necesaria la conversión.</value>
   </data>
 </root>
