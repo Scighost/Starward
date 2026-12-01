@@ -2957,4 +2957,175 @@
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>本周进度</value>
   </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>更新于 </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>回满 </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>丽都周纪</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>已回满</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>正在获取实时便笺…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>选择游戏</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>先选择要显示的游戏，再选择角色。</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>选择角色</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>请先在上方选择游戏。</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>当前游戏：</value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>该游戏还没有可用的角色。</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>重新选择游戏</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>未绑定游戏账号</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>请先打开 Starward，绑定米游社账号并刷新一次实时便笺。</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>账号已移除</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>该账号已不存在，请移除小组件后重新添加以选择其他账号。</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>实时便笺获取失败</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>参量质变仪</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>可使用</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>冷却中</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>值得铭记的强敌</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>该服务器暂不支持实时便笺。</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward 实时便笺</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Starward 数据服务不可用。</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>后备开拓力</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>绳网会员</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>饼铺盲盒</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>委托已完成</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>录像店经营</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>悬赏委托</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>菲林已领取</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>菲林未领取</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>原神</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>星穹铁道</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>绝区零</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>背景角色图片</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>未选择时默认显示第一张；选择多张后，每次刷新卡片时随机切换。</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>没有可用的背景图片。</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>背景图片加载失败。</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>转换为安装版</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>迁移数据文件到目标文件夹</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>目标文件夹：</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>迁移数据</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>无法迁移</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>目标文件夹中已存在数据库文件</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>迁移数据库……</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>用户数据文件夹不存在</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>迁移文件……</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>成功迁移 {0} 个文件</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>迁移已取消</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>迁移失败</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>迁移完成</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>请在项目主页中下载安装包并运行</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>打开主页</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>已是安装版或运行在移动存储设备中，无需转换。</value>
+  </data>
 </root>
