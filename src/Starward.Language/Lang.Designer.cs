@@ -133,6 +133,161 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Cannot Migrate 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_CannotMigrate {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_CannotMigrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Convert to Installation 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_ConvertToInstallation {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_ConvertToInstallation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 It is already an installed version or running on a removable storage device, so no conversion is needed. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSo" +
+                        "NoConversionIsNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Later 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_Latter {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_Latter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate {0} files successfully 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_Migrate0FilesSuccessfully {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_Migrate0FilesSuccessfully", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate Data 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateData {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate data files to target folder. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateDataFilesToTargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateDataFilesToTargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate failed 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateFailed {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate Finished 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateFinished {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrating database... 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigratingDatabase {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigratingDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrating files... 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigratingFiles {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigratingFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migration cancelled. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrationCancelled {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrationCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Homepage 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_OpenHomepage {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_OpenHomepage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Please download the installation package from the project homepage and run it. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunI" +
+                        "t", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Target folder: 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_TargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_TargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The database file already exists in the target folder. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 User data folder not exists. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_UserDataFolderNotExists {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_UserDataFolderNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Defeated Boss 的本地化字符串。
         /// </summary>
         public static string ApocalypticShadowPage_DefeatedBoss {
@@ -917,7 +1072,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Accumulated Points 的本地化字符串。
+        ///   查找类似 Periodic Points 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_StarRail_AccumulatedPoints {
             get {
@@ -1088,7 +1243,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Engagement Today 的本地化字符串。
+        ///   查找类似 Daily Activity 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_ZZZ_EngagementToday {
             get {
@@ -8420,6 +8575,366 @@ namespace Starward.Language {
         public static string WelcomeView_WelcomeToStarwardDescription {
             get {
                 return ResourceManager.GetString("WelcomeView_WelcomeToStarwardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Account removed 的本地化字符串。
+        /// </summary>
+        public static string Widget_AccountRemoved {
+            get {
+                return ResourceManager.GetString("Widget_AccountRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Background character images 的本地化字符串。
+        /// </summary>
+        public static string Widget_BackgroundCharacterImages {
+            get {
+                return ResourceManager.GetString("Widget_BackgroundCharacterImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 If none is selected, the first image is used. With multiple selected, a different image is picked each time the card refreshes. 的本地化字符串。
+        /// </summary>
+        public static string Widget_BackgroundSelectionHint {
+            get {
+                return ResourceManager.GetString("Widget_BackgroundSelectionHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Blind Box 的本地化字符串。
+        /// </summary>
+        public static string Widget_BlindBox {
+            get {
+                return ResourceManager.GetString("Widget_BlindBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Bounty 的本地化字符串。
+        /// </summary>
+        public static string Widget_Bounty {
+            get {
+                return ResourceManager.GetString("Widget_Bounty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGame {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game above first. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGameAboveFirst {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGameAboveFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game, then choose one of its accounts. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGameThenChooseOneOfItsAccounts {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGameThenChooseOneOfItsAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose an account 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAnAccount {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAnAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose another game 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAnotherGame {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAnotherGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Claimed 的本地化字符串。
+        /// </summary>
+        public static string Widget_Claimed {
+            get {
+                return ResourceManager.GetString("Widget_Claimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cooling down 的本地化字符串。
+        /// </summary>
+        public static string Widget_CoolingDown {
+            get {
+                return ResourceManager.GetString("Widget_CoolingDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Current game:  的本地化字符串。
+        /// </summary>
+        public static string Widget_CurrentGame {
+            get {
+                return ResourceManager.GetString("Widget_CurrentGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Daily Commission complete 的本地化字符串。
+        /// </summary>
+        public static string Widget_DailyCommissionComplete {
+            get {
+                return ResourceManager.GetString("Widget_DailyCommissionComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Daily note unavailable 的本地化字符串。
+        /// </summary>
+        public static string Widget_DailyNoteUnavailable {
+            get {
+                return ResourceManager.GetString("Widget_DailyNoteUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to load background images. 的本地化字符串。
+        /// </summary>
+        public static string Widget_FailedToLoadBackgroundImages {
+            get {
+                return ResourceManager.GetString("Widget_FailedToLoadBackgroundImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Full at  的本地化字符串。
+        /// </summary>
+        public static string Widget_FullAt {
+            get {
+                return ResourceManager.GetString("Widget_FullAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Fully recovered 的本地化字符串。
+        /// </summary>
+        public static string Widget_FullyRecovered {
+            get {
+                return ResourceManager.GetString("Widget_FullyRecovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Genshin 的本地化字符串。
+        /// </summary>
+        public static string Widget_Genshin {
+            get {
+                return ResourceManager.GetString("Widget_Genshin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Loading daily note... 的本地化字符串。
+        /// </summary>
+        public static string Widget_LoadingDailyNote {
+            get {
+                return ResourceManager.GetString("Widget_LoadingDailyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Membership 的本地化字符串。
+        /// </summary>
+        public static string Widget_Membership {
+            get {
+                return ResourceManager.GetString("Widget_Membership", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Next 的本地化字符串。
+        /// </summary>
+        public static string Widget_Next {
+            get {
+                return ResourceManager.GetString("Widget_Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No background images available. 的本地化字符串。
+        /// </summary>
+        public static string Widget_NoBackgroundImagesAvailable {
+            get {
+                return ResourceManager.GetString("Widget_NoBackgroundImagesAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No game account 的本地化字符串。
+        /// </summary>
+        public static string Widget_NoGameAccount {
+            get {
+                return ResourceManager.GetString("Widget_NoGameAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Starward, bind a HoYoLAB account and refresh the daily note first. 的本地化字符串。
+        /// </summary>
+        public static string Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst {
+            get {
+                return ResourceManager.GetString("Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Parametric Transformer 的本地化字符串。
+        /// </summary>
+        public static string Widget_ParametricTransformer {
+            get {
+                return ResourceManager.GetString("Widget_ParametricTransformer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ready 的本地化字符串。
+        /// </summary>
+        public static string Widget_Ready {
+            get {
+                return ResourceManager.GetString("Widget_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Reserve Power 的本地化字符串。
+        /// </summary>
+        public static string Widget_ReservePower {
+            get {
+                return ResourceManager.GetString("Widget_ReservePower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ridu Weekly 的本地化字符串。
+        /// </summary>
+        public static string Widget_RiduWeekly {
+            get {
+                return ResourceManager.GetString("Widget_RiduWeekly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Star Rail 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarRail {
+            get {
+                return ResourceManager.GetString("Widget_StarRail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Starward · Daily Note 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarwardDailyNote {
+            get {
+                return ResourceManager.GetString("Widget_StarwardDailyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Starward data service is not available. 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarwardDataServiceIsNotAvailable {
+            get {
+                return ResourceManager.GetString("Widget_StarwardDataServiceIsNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This account no longer exists. Remove and re-add the widget to choose another account. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount {
+            get {
+                return ResourceManager.GetString("Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This game has no available accounts. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisGameHasNoAvailableAccounts {
+            get {
+                return ResourceManager.GetString("Widget_ThisGameHasNoAvailableAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This server does not support daily notes. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisServerDoesNotSupportDailyNotes {
+            get {
+                return ResourceManager.GetString("Widget_ThisServerDoesNotSupportDailyNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Unclaimed 的本地化字符串。
+        /// </summary>
+        public static string Widget_Unclaimed {
+            get {
+                return ResourceManager.GetString("Widget_Unclaimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Updated  的本地化字符串。
+        /// </summary>
+        public static string Widget_Updated {
+            get {
+                return ResourceManager.GetString("Widget_Updated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Video Store 的本地化字符串。
+        /// </summary>
+        public static string Widget_VideoStore {
+            get {
+                return ResourceManager.GetString("Widget_VideoStore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Weekly Boss Discounts 的本地化字符串。
+        /// </summary>
+        public static string Widget_WeeklyBossDiscounts {
+            get {
+                return ResourceManager.GetString("Widget_WeeklyBossDiscounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ZZZ 的本地化字符串。
+        /// </summary>
+        public static string Widget_ZZZ {
+            get {
+                return ResourceManager.GetString("Widget_ZZZ", resourceCulture);
             }
         }
         

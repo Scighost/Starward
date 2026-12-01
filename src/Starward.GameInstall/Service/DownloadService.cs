@@ -122,7 +122,7 @@ internal class DownloadService
                 using HttpResponseMessage response = await _httpService.GetAsync(url, range, cancellation).ConfigureAwait(false);
                 if (response.StatusCode is System.Net.HttpStatusCode.PartialContent)
                 {
-                    fs.Position = response.Content.Headers.ContentRange?.From ?? fs.Length;
+                    fs.Position = fs.Length;
                     context?.AddNetworkBytes(fs.Position);
                     context?.AddStorageBytes(fs.Position);
                     progressBytes += fs.Position;

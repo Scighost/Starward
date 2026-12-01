@@ -1983,7 +1983,7 @@
     <value>予備開拓力</value>
   </data>
   <data name="DailyNoteButton_StarRail_DailyTraining" xml:space="preserve">
-    <value>日常訓練</value>
+    <value>デイリー訓練</value>
   </data>
   <data name="DailyNoteButton_StarRail_EchoOfWar" xml:space="preserve">
     <value>歴戦余韻残り</value>
@@ -2750,7 +2750,7 @@
     <value>ランチャー背景ファイルをクリーンアップ</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>累積ポイント</value>
+    <value>周期ポイント</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>試練モード</value>
@@ -2955,5 +2955,176 @@
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>今週の進捗</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · デイリーノート</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>更新 </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>満タン </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>エリー週記</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>満タン</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>デイリーノートを読み込み中…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>ゲームを選択</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>ゲームを選び、次にそのアカウントを選びます。</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>アカウントを選択</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>先に上のゲームを選択してください。</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>選択中のゲーム: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>このゲームに利用可能なアカウントはありません。</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>別のゲームを選択</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>ゲームアカウントなし</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Starwardを開き、HoYoLABアカウントを連携してデイリーノートを更新してください。</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>アカウントが削除されました</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>このアカウントは存在しません。ウィジェットを削除して再追加し、別のアカウントを選択してください。</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>デイリーノートを取得できません</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Starwardのデータサービスを利用できません。</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>変成の壺</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>使用可能</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>クールダウン中</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>週ボス割引</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>このサーバーはデイリーノートに対応していません。</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>予備開拓力</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>会員</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>おやつボックス</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>デイリー依頼完了</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>ビデオ店</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>懸賞依頼</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>受取済み</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>未受取</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>原神</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>スターレイル</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ゼンゼロ</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>背景キャラクター画像</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>未選択の場合は最初の画像が使用されます。複数選択すると、カードが更新されるたびに異なる画像がランダムに選ばれます。</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>利用可能な背景画像がありません。</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>背景画像の読み込みに失敗しました。</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>インストール版に変換</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>データファイルを対象フォルダーに移行します。</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>対象フォルダー：</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>データを移行</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>移行できません</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>対象フォルダーにはすでにデータベースファイルが存在します。</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>データベースを移行しています...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>ユーザーデータフォルダーが存在しません。</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>ファイルを移行しています...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>{0} 個のファイルを正常に移行しました</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>移行はキャンセルされました。</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>移行に失敗しました</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>移行が完了しました</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>プロジェクトのホームページからインストーラーをダウンロードして実行してください。</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>ホームページを開く</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>すでにインストール版であるか、リムーバブルストレージ上で実行されているため、変換は不要です。</value>
   </data>
 </root>

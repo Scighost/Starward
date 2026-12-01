@@ -7,6 +7,7 @@ using System;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ZiggyCreatures.Caching.Fusion;
 
 namespace Starward.Features.GameRecord;
 
@@ -15,12 +16,15 @@ internal abstract class GameRecordServiceBase
 
     protected readonly IMemoryCache _cache;
 
+    protected readonly IFusionCache _fusionCache;
+
     private readonly DeviceFpClient _deviceFpClient;
 
 
     public GameRecordServiceBase(IServiceProvider serviceProvider)
     {
         _cache = serviceProvider.GetRequiredService<IMemoryCache>();
+        _fusionCache = serviceProvider.GetRequiredService<IFusionCache>();
         _deviceFpClient = serviceProvider.GetRequiredService<DeviceFpClient>();
     }
 

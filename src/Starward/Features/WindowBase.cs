@@ -101,7 +101,8 @@ public abstract partial class WindowBase : Window
     {
         width = width <= 0 ? null : width;
         height = height <= 0 ? null : height;
-        DisplayArea display = DisplayArea.GetFromWindowId(MainWindowId, DisplayAreaFallback.Nearest);
+        Microsoft.UI.WindowId windowId = MainWindowId.Value == 0 ? AppWindow.Id : MainWindowId;
+        DisplayArea display = DisplayArea.GetFromWindowId(windowId, DisplayAreaFallback.Nearest);
         double scale = UIScale;
         int w = (int)((width * scale) ?? AppWindow.Size.Width);
         int h = (int)((height * scale) ?? AppWindow.Size.Height);

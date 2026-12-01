@@ -2749,7 +2749,7 @@ Sie sind herzlich eingeladen, die exportierten Daten an das folgende Repository 
     <value>Launcher-Hintergrunddateien bereinigen</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Angesammelte Punkte</value>
+    <value>Periodische Punkte</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Testmodus</value>
@@ -2954,5 +2954,176 @@ Sie sind herzlich eingeladen, die exportierten Daten an das folgende Repository 
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Wochenfortschritt</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Tagesnotiz</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Aktualisiert </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Voll um </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Ridu-Wochenlog</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Voll</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Tagesnotiz wird geladen…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Spiel wählen</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Wähle ein Spiel und dann einen seiner Accounts.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Account wählen</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Wähle zuerst oben ein Spiel.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Aktuelles Spiel: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Für dieses Spiel sind keine Accounts verfügbar.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Anderes Spiel wählen</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Kein Spielaccount</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Öffne Starward, verknüpfe ein HoYoLAB-Konto und aktualisiere zuerst die Tagesnotiz.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Account entfernt</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Dieser Account existiert nicht mehr. Entferne das Widget und füge es erneut hinzu, um einen anderen Account zu wählen.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Tagesnotiz nicht verfügbar</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Der Starward-Datendienst ist nicht verfügbar.</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Transformator</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Kühlt ab</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Wochenboss-Rabatt</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Dieser Server unterstützt keine Tagesnotiz.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Reserve-Kraft</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Mitgliedschaft</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Snack-Überraschungsbox</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Täglicher Auftrag abgeschlossen</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Videothek</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Kopfgeld</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Abgeholt</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Nicht abgeholt</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Hintergrund-Charakterbilder</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Wenn nichts ausgewählt ist, wird das erste Bild verwendet. Bei mehreren ausgewählten Bildern wird bei jeder Aktualisierung der Karte ein anderes Bild zufällig ausgewählt.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>Keine Hintergrundbilder verfügbar.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>Hintergrundbilder konnten nicht geladen werden.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>In installierte Version umwandeln</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Datendateien in den Zielordner migrieren.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Zielordner:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Daten migrieren</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>Migration nicht möglich</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>Die Datenbankdatei ist im Zielordner bereits vorhanden.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Datenbank wird migriert...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>Der Benutzerdatenordner ist nicht vorhanden.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Dateien werden migriert...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>{0} Dateien erfolgreich migriert</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Migration abgebrochen.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Migration fehlgeschlagen</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Migration abgeschlossen</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Bitte lade das Installationspaket von der Projekt-Homepage herunter und führe es aus.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Homepage öffnen</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Später</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Es ist bereits eine installierte Version oder läuft auf einem Wechseldatenträger, daher ist keine Umwandlung erforderlich.</value>
   </data>
 </root>

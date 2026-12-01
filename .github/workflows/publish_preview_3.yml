@@ -38,7 +38,7 @@ jobs:
     - name: Compile App (Single Arch)
       run: dotnet run publish.cs -- compile --version $env:Version --arch $env:Arch
 
-    - name: Upload unsigned Starward binaries
+    - name: Upload unsigned Starward binaries and package
       if: ${{ vars.ENABLE_SIGNPATH == 'true' }}
       id: upload-unsigned-bin
       uses: actions/upload-artifact@v7
@@ -47,10 +47,11 @@ jobs:
         path: |
           publish/${{ env.Arch }}/Starward/app-${{ env.Version }}/Starward*.exe
           publish/${{ env.Arch }}/Starward/app-${{ env.Version }}/Starward*.dll
+          publish/${{ env.Arch }}/Starward/app-${{ env.Version }}/Starward.Package.msix
         if-no-files-found: error
         retention-days: 7
 
-    - name: Sign Starward binaries with SignPath
+    - name: Sign Starward binaries and package with SignPath
       if: ${{ vars.ENABLE_SIGNPATH == 'true' }}
       uses: signpath/github-action-submit-signing-request@v2
       with:

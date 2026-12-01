@@ -1,10 +1,12 @@
-﻿using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
+﻿using Starward.Core.GameRecord.HoyolabWidget;
+using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
 using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.Widget;
 using static Starward.Core.Passport.DynamicSecret;
 
 namespace Starward.Core.GameRecord.StarRail;
@@ -318,6 +320,27 @@ public class HoyolabStarRailClient : GameRecordClientBase, IGameRecordClient, IG
         request.Headers.Add(x_rpc_client_type, "5");
         request.Headers.Add(DS, CreateWebDS2(ServerRegion, url));
         return await CommonSendAsync<ChallengePeakData>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(CancellationToken cancellationToken = default)
+    {
+        string url = "https://bbs-api-os-static.hoyoverse.com/community/painter/api/resource/list";
+        var body = new HoyolabWidgetResourceListRequest { GameId = HoyolabWidgetGameId.StarRail };
+        var request = new HttpRequestMessage(HttpMethod.Post, url)
+        {
+            Content = JsonContent.Create(body, GameRecordJsonContext.Default.HoyolabWidgetResourceListRequest),
+        };
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        request.Headers.Add(x_rpc_client_type, "2");
+        var data = await CommonSendAsync<HoyolabWidgetResourceListResponse>(request, cancellationToken).ConfigureAwait(false);
+        return WidgetBackgroundImageMapper.FromHoyolabCalendarBackground(data.CalendarBgScope?.CalendarBgs);
     }
 
 }

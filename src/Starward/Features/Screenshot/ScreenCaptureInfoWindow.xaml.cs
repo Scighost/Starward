@@ -33,7 +33,7 @@ public sealed partial class ScreenCaptureInfoWindow : WindowBase
 
     private const int WindowWidth = 320;
 
-    private const int WindowHeight = 100;
+    private const int WindowHeight = 124;
 
     private readonly ILogger<ScreenCaptureInfoWindow> _logger = AppConfig.GetLogger<ScreenCaptureInfoWindow>();
 
@@ -77,6 +77,7 @@ public sealed partial class ScreenCaptureInfoWindow : WindowBase
         this.Closed -= ScreenCaptureInfoWindow_Closed;
         Button_OpenImage.Click -= Button_OpenImage_Click;
         Button_OpenLog.Click -= Button_OpenLog_Click;
+        Button_Close.Click -= Button_Close_Click;
         _imageViewWindow2 = null;
     }
 
@@ -521,6 +522,16 @@ public sealed partial class ScreenCaptureInfoWindow : WindowBase
                     await HideWindowAsync(_openImageCancellationToken);
                 }
             }
+        }
+        catch { }
+    }
+
+
+    private async void Button_Close_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await HideWindowAsync(_openImageCancellationToken);
         }
         catch { }
     }

@@ -3,6 +3,7 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Widget;
 
 namespace Starward.Core.GameRecord.Genshin;
 
@@ -80,5 +81,13 @@ public interface IGameRecordGenshinClient : IGameRecordClient
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     public Task<List<StygianOnslaughtInfo>> GetStygianOnslaughtInfosAsync(GameRecordRole role, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(CancellationToken cancellationToken = default);
 
 }

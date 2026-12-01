@@ -468,19 +468,6 @@
 
             </NavigationView.MenuItems>
 
-            <NavigationView.PaneFooter>
-                <!--  更新设备指纹  -->
-                <NavigationViewItem x:Name="NavigationViewItem_UpdateDeviceInfo"
-                                    Margin="-2,0,0,-4"
-                                    Content="{x:Bind lang:Lang.HoyolabToolboxPage_UpdateDeviceFingerprint}"
-                                    Tapped="NavigationViewItem_UpdateDeviceInfo_Tapped"
-                                    Visibility="Collapsed">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE928;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.PaneFooter>
-
 
             <Frame Name="frame" />
 

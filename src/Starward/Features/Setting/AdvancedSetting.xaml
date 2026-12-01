@@ -13,7 +13,57 @@
              mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel />
+        <StackPanel Padding="0,0,24,0">
+
+            <!--  转换为安装版  -->
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.AdvancedSetting_ConvertToInstallation}" />
+            <TextBlock Margin="0,12,0,0"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded}"
+                       Visibility="{x:Bind ShowPortableMigration, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+            <StackPanel Visibility="{x:Bind ShowPortableMigration}">
+                <TextBlock Margin="0,12,0,0"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.AdvancedSetting_MigrateDataFilesToTargetFolder}"
+                           TextWrapping="Wrap" />
+                <TextBlock Margin="0,8,0,0"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextWrapping="Wrap">
+                    <Run Text="{x:Bind lang:Lang.AdvancedSetting_TargetFolder}" />
+                    <Run Text="{x:Bind MigrationTargetFolder}" />
+                </TextBlock>
+                <StackPanel Margin="0,12,0,0"
+                            Orientation="Horizontal"
+                            Spacing="16">
+                    <Button Height="40"
+                            Padding="16,0,16,0"
+                            BorderThickness="0"
+                            Command="{x:Bind ConvertToInstalledCommand}"
+                            CornerRadius="8,20,20,8"
+                            Style="{ThemeResource AccentButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="16" Glyph="&#xE8B5;" />
+                            <TextBlock Text="{x:Bind lang:Lang.AdvancedSetting_MigrateData}" />
+                        </StackPanel>
+                    </Button>
+                    <ProgressRing Width="20"
+                                  Height="20"
+                                  IsIndeterminate="True"
+                                  Visibility="{x:Bind ConvertToInstalledCommand.IsRunning}" />
+                </StackPanel>
+                <TextBlock Margin="0,8,0,0"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind MigrationStatusText}"
+                           TextWrapping="Wrap"
+                           Visibility="{x:Bind MigrationStatusText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                <TextBlock Margin="0,8,0,0"
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                           Text="{x:Bind MigrationErrorText}"
+                           TextWrapping="Wrap"
+                           Visibility="{x:Bind MigrationErrorText, Converter={StaticResource ObjectToVisibilityConverter}}" />
+            </StackPanel>
+
+        </StackPanel>
     </ScrollViewer>
 
 </sf:PageBase>

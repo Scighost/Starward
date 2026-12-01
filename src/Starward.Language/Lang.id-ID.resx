@@ -2008,7 +2008,7 @@ Kamu dipersilakan mengirimkan data hasil ekspor ke repositori berikut:</value>
     <value>Misi Harian</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Engagement Hari Ini</value>
+    <value>Aktivitas Hari Ini</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Scratch Card Mania</value>
@@ -2751,7 +2751,7 @@ Kamu dipersilakan mengirimkan data hasil ekspor ke repositori berikut:</value>
     <value>Bersihkan File Latar Belakang Launcher</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Poin Terakumulasi</value>
+    <value>Poin Periodik</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Mode Percobaan</value>
@@ -2956,5 +2956,176 @@ Kamu dipersilakan mengirimkan data hasil ekspor ke repositori berikut:</value>
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Progres Mingguan</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Catatan Harian</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Diperbarui </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Penuh pukul </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Mingguan Ridu</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Penuh</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Memuat catatan harian…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Pilih game</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Pilih game, lalu pilih salah satu akunnya.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Pilih akun</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Pilih game di atas terlebih dahulu.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Game saat ini: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Game ini tidak memiliki akun yang tersedia.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Pilih game lain</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Tidak ada akun game</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Buka Starward, tautkan akun HoYoLAB, dan segarkan catatan harian terlebih dahulu.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Akun dihapus</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Akun ini sudah tidak ada. Hapus dan tambahkan lagi widget untuk memilih akun lain.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Catatan harian tidak tersedia</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Layanan data Starward tidak tersedia.</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Transformer Parametrik</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Mendingin</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Diskon Bos Mingguan</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Server ini tidak mendukung catatan harian.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Kekuatan Cadangan</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Keanggotaan</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Kotak camilan kejutan</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Komisi Harian selesai</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Toko Video</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Bounty</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Diklaim</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Belum diklaim</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Gambar karakter latar belakang</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Jika tidak ada yang dipilih, gambar pertama akan digunakan. Jika beberapa dipilih, gambar yang berbeda akan dipilih secara acak setiap kali kartu diperbarui.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>Tidak ada gambar latar belakang yang tersedia.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>Gagal memuat gambar latar belakang.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Konversi ke Versi Terinstal</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Pindahkan file data ke folder tujuan.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Folder tujuan:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Pindahkan Data</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>Tidak Dapat Memindahkan</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>File database sudah ada di folder tujuan.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Memindahkan database...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>Folder data pengguna tidak ada.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Memindahkan file...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Berhasil memindahkan {0} file</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Pemindahan dibatalkan.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Pemindahan gagal</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Pemindahan selesai</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Silakan unduh paket instalasi dari halaman utama proyek dan jalankan.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Buka Halaman Utama</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Nanti</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Sudah merupakan versi terinstal atau berjalan di perangkat penyimpanan yang dapat dilepas, sehingga tidak perlu konversi.</value>
   </data>
 </root>

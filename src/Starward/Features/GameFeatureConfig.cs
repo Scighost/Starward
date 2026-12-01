@@ -57,6 +57,7 @@ internal partial class GameFeatureConfig
             GameId.nap_cn => nap_cn,
             GameId.nap_global => nap_global,
             GameId.nap_bili => nap_bilibili,
+            GameId.hyg_cn or GameId.hyg_global => hyg,
             _ => Default,
         };
         return config;
@@ -237,6 +238,21 @@ internal partial class GameFeatureConfig
         ],
         InGameNoticesWindow = true,
         SupportDailyNote = true,
+    };
+
+
+    private static readonly GameFeatureConfig hyg = new()
+    {
+        SupportedPages =
+        [
+            nameof(GameLauncherPage),
+            nameof(ScreenshotPage),
+            //nameof(GachaLogPage),
+            //nameof(GameRecordPage),
+            //nameof(SelfQueryPage),
+        ],
+        InGameNoticesWindow = false,
+        SupportDailyNote = false,
     };
 
 

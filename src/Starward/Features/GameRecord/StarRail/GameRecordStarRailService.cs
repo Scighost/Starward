@@ -12,6 +12,7 @@ using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.Widget;
 using Starward.Features.Database;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ZiggyCreatures.Caching.Fusion;
 
 namespace Starward.Features.GameRecord.StarRail;
 
@@ -101,9 +103,30 @@ internal class GameRecordStarRailService : GameRecordServiceBase
         if (forceUpdate || !_cache.TryGetValue(key, out StarRailDailyNote? note))
         {
             note = await client.GetStarRailDailyNoteAsync(role, cancellationToken);
-            _cache.Set(key, note, TimeSpan.FromMinutes(5));
+            _cache.Set(key, note, TimeSpan.FromMinutes(1));
         }
         return note!;
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(GameRecordRole role, bool forceUpdate = false, CancellationToken cancellationToken = default)
+    {
+        var client = await GetClientAsync(role.GameBiz, cancellationToken);
+        string key = $"{nameof(WidgetBackgroundImage)}_{role.GameBiz}";
+        FusionCacheEntryOptions options = _fusionCache.CreateEntryOptions(duration: TimeSpan.FromHours(1));
+        if (forceUpdate)
+        {
+            List<WidgetBackgroundImage> list = await client.GetWidgetBackgroundAsync(cancellationToken);
+            await _fusionCache.SetAsync(key, list, options, token: cancellationToken).ConfigureAwait(false);
+            return list;
+        }
+        return await _fusionCache.GetOrSetAsync(key,
+            async token => await client.GetWidgetBackgroundAsync(token).ConfigureAwait(false),
+            options, token: cancellationToken).ConfigureAwait(false);
     }
 
 

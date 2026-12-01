@@ -5,6 +5,8 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Genshin.Widget;
+using Starward.Core.GameRecord.HoyolabWidget;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -12,6 +14,7 @@ using Starward.Core.GameRecord.StarRail.ForgottenHall;
 using Starward.Core.GameRecord.StarRail.PureFiction;
 using Starward.Core.GameRecord.StarRail.SimulatedUniverse;
 using Starward.Core.GameRecord.StarRail.TrailblazeCalendar;
+using Starward.Core.GameRecord.StarRail.Widget;
 using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
@@ -19,6 +22,7 @@ using Starward.Core.GameRecord.ZZZ.InterKnotReport;
 using Starward.Core.GameRecord.ZZZ.ShiyuDefense;
 using Starward.Core.GameRecord.ZZZ.ThresholdSimulation;
 using Starward.Core.GameRecord.ZZZ.UpgradeGuide;
+using Starward.Core.GameRecord.ZZZ.Widget;
 using Starward.Core.JsonConverter;
 using System.Text.Json.Serialization;
 
@@ -56,6 +60,11 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationAbstractInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationDetailInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationPeriodDetail>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<GenshinWidgetBackground>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<StarRailWidgetAvatarList>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<ZZZWidgetAvatarBackground>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<HoyolabWidgetResourceListResponse>))]
+[JsonSerializable(typeof(HoyolabWidgetResourceListRequest))]
 [JsonSerializable(typeof(DateTimeObjectJsonConverter.DateTimeObject))]
 internal partial class GameRecordJsonContext : JsonSerializerContext
 {

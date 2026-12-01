@@ -370,6 +370,14 @@ public class InstallWindow : WindowBase
                 InstallProgressText.Value = $"{_installService.DownloadBytes / MB:F2}/{_installService.TotalBytes / MB:F2} MB";
                 await task;
             }
+            try
+            {
+                await PackageService.RegisterAsync(InstallFolder.Value);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Failed to register sparse package: {ex}");
+            }
             await File.WriteAllTextAsync(Path.Combine(InstallFolder.Value, "StarwardInstallFolder"), InstallFolder.Value);
             CreateShortcut();
             ChangeState(InstallState.Finished);

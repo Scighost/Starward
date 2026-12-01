@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sf:WindowBase x:Class="Starward.Features.Widget.WidgetBackgroundSelectionWindow"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:local="using:Starward.Features.Widget"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:sc="using:Starward.Controls"
+               xmlns:sf="using:Starward.Features"
+               x:DefaultBindMode="OneWay"
+               mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  标题栏  -->
+        <TextBlock Margin="24,0,144,0"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   IsTextScaleFactorEnabled="False"
+                   Text="{x:Bind lang:Lang.Widget_BackgroundCharacterImages}"
+                   TextTrimming="CharacterEllipsis" />
+
+        <!--  角色与提示  -->
+        <StackPanel Grid.Row="1"
+                    Margin="24,4,24,8"
+                    Spacing="4">
+            <TextBlock FontSize="20"
+                       FontWeight="SemiBold"
+                       IsTextScaleFactorEnabled="False"
+                       Text="{x:Bind RoleLabel}"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       IsTextScaleFactorEnabled="False"
+                       Text="{x:Bind lang:Lang.Widget_BackgroundSelectionHint}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!--  背景图片列表  -->
+        <Grid Grid.Row="2" Margin="0,4,0,8">
+            <GridView x:Name="GridView_Backgrounds"
+                      Padding="20,0,20,0"
+                      VerticalContentAlignment="Center"
+                      IsItemClickEnabled="False"
+                      ItemsSource="{x:Bind Items}"
+                      SelectionMode="Multiple">
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsWrapGrid ItemHeight="124"
+                                       ItemWidth="202"
+                                       Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:WidgetBackgroundItem">
+                        <Grid Background="{ThemeResource ControlAltFillColorTertiaryBrush}" CornerRadius="4">
+                            <sc:CachedImage HorizontalAlignment="Center"
+                                            VerticalAlignment="Top"
+                                            Source="{x:Bind Url}"
+                                            Stretch="UniformToFill" />
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <!--  加载中  -->
+            <ProgressRing Width="36"
+                          Height="36"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          IsActive="{x:Bind IsLoading}"
+                          Visibility="{x:Bind LoadingVisibility}" />
+
+            <!--  空列表  -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="8"
+                        Visibility="{x:Bind EmptyVisibility}">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="14"
+                           IsTextScaleFactorEnabled="False"
+                           Text="{x:Bind lang:Lang.Widget_NoBackgroundImagesAvailable}" />
+            </StackPanel>
+
+            <!--  加载失败  -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12"
+                        Visibility="{x:Bind ErrorVisibility}">
+                <TextBlock HorizontalAlignment="Center"
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                           IsTextScaleFactorEnabled="False"
+                           Text="{x:Bind ErrorMessage}"
+                           TextWrapping="Wrap" />
+                <Button HorizontalAlignment="Center"
+                        Click="Button_Retry_Click"
+                        Content="{x:Bind lang:Lang.DownloadGamePage_Retry}" />
+            </StackPanel>
+        </Grid>
+
+        <!--  操作按钮  -->
+        <Grid Grid.Row="3"
+              Padding="24,8,24,20"
+              ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="1"
+                    MinWidth="96"
+                    Click="Button_Save_Click"
+                    Content="{x:Bind lang:Lang.Common_Save}"
+                    Style="{ThemeResource AccentButtonStyle}" />
+            <Button Grid.Column="2"
+                    MinWidth="96"
+                    Click="Button_Cancel_Click"
+                    Content="{x:Bind lang:Lang.Common_Cancel}" />
+        </Grid>
+    </Grid>
+
+</sf:WindowBase>

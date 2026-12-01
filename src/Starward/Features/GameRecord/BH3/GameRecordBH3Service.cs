@@ -91,7 +91,7 @@ internal class GameRecordBH3Service : GameRecordServiceBase
         if (forceUpdate || !_cache.TryGetValue(key, out BH3DailyNote? note))
         {
             note = await client.GetBH3DailyNoteAsync(role, cancellationToken);
-            _cache.Set(key, note, TimeSpan.FromMinutes(5));
+            _cache.Set(key, note, TimeSpan.FromMinutes(1));
         }
         return note!;
     }

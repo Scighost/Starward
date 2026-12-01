@@ -3,6 +3,8 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Genshin.Widget;
+using Starward.Core.GameRecord.Widget;
 using static Starward.Core.Passport.DynamicSecret;
 
 namespace Starward.Core.GameRecord.Genshin;
@@ -251,6 +253,25 @@ public class HyperionGenshinClient : GameRecordClientBase, IGameRecordClient, IG
         request.Headers.Add(x_rpc_app_version, AppVersion);
         request.Headers.Add(x_rpc_client_type, "5");
         return await CommonSendAsync<GenshinDailyNote>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(CancellationToken cancellationToken = default)
+    {
+        string url = "https://api-takumi-record.mihoyo.com/game_record/app/genshin/aapi/widget/background";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add(DS, CreateAppDS2(ServerRegion, url));
+        request.Headers.Add(Referer, "https://app.mihoyo.com/");
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        request.Headers.Add(x_rpc_client_type, "2");
+        var data = await CommonSendAsync<GenshinWidgetBackground>(request, cancellationToken).ConfigureAwait(false);
+        return WidgetBackgroundImageMapper.FromGenshin(data);
     }
 
 }

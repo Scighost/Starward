@@ -10,6 +10,7 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.Widget;
 using Starward.Features.Database;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ZiggyCreatures.Caching.Fusion;
 
 namespace Starward.Features.GameRecord.Genshin;
 
@@ -99,9 +101,30 @@ internal class GameRecordGenshinService : GameRecordServiceBase
         if (forceUpdate || !_cache.TryGetValue(key, out GenshinDailyNote? note))
         {
             note = await client.GetGenshinDailyNoteAsync(role, cancellationToken);
-            _cache.Set(key, note, TimeSpan.FromMinutes(5));
+            _cache.Set(key, note, TimeSpan.FromMinutes(1));
         }
         return note!;
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(GameRecordRole role, bool forceUpdate = false, CancellationToken cancellationToken = default)
+    {
+        var client = await GetClientAsync(role.GameBiz, cancellationToken);
+        string key = $"{nameof(WidgetBackgroundImage)}_{role.GameBiz}";
+        FusionCacheEntryOptions options = _fusionCache.CreateEntryOptions(duration: TimeSpan.FromHours(1));
+        if (forceUpdate)
+        {
+            List<WidgetBackgroundImage> list = await client.GetWidgetBackgroundAsync(cancellationToken);
+            await _fusionCache.SetAsync(key, list, options, token: cancellationToken).ConfigureAwait(false);
+            return list;
+        }
+        return await _fusionCache.GetOrSetAsync(key,
+            async token => await client.GetWidgetBackgroundAsync(token).ConfigureAwait(false),
+            options, token: cancellationToken).ConfigureAwait(false);
     }
 
 

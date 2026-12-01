@@ -18,7 +18,7 @@
 		<PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
 		<PackageReference Include="Polly" Version="8.9.1" />
-		<PackageReference Include="Starward.HPatch" Version="0.1.0" />
+		<PackageReference Include="Starward.HPatch" Version="0.1.1" />
 		<PackageReference Include="Starward.SharpSevenZip" Version="2.0.130" />
 		<PackageReference Include="System.Threading.RateLimiting" Version="11.0.0" />
 		<PackageReference Include="Vanara.PInvoke.Kernel32" Version="5.0.8" />

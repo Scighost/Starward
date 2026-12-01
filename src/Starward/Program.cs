@@ -32,6 +32,8 @@ public static class Program
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.Normal;
 
+        AppConfig.IsWidgetProviderProcess = args.Length > 0 && args[0] is "-WidgetComServer";
+
         global::WinRT.ComWrappersSupport.InitializeComWrappers();
         AppConfig.CheckEnviroment();
         HandleStartupAsync(args).GetAwaiter().GetResult();

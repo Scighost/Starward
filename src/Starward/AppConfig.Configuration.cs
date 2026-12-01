@@ -37,6 +37,8 @@ public static partial class AppConfig
 
     public static bool IsAdmin { get; private set; }
 
+    public static bool IsWidgetProviderProcess { get; set; }
+
     public static string LogFile { get; private set; }
 
 
@@ -148,7 +150,39 @@ public static partial class AppConfig
 
     private static void ShowNoPermissionMessageBox(string folder)
     {
+        if (IsWidgetProviderProcess)
+        {
+            Serilog.Log.Error("No permission to folder: {Folder}", folder);
+            return;
+        }
         User32.MessageBox(HWND.NULL, $"{Lang.NoPermissionWindow_NoPermissionToFolderRestartOrClose}\n{folder}", "Starward", User32.MB_FLAGS.MB_OK);
+    }
+
+
+
+    public static string? GetConfiguredLanguage()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(ConfigPath))
+            {
+#if DEBUG
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Starward.Debug");
+#else
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Starward");
+#endif
+                string? lang = (key?.GetValue("Language") as string)?.Trim();
+                return string.IsNullOrWhiteSpace(lang) ? null : lang;
+            }
+            if (File.Exists(ConfigPath))
+            {
+                string text = File.ReadAllText(ConfigPath);
+                string lang = Regex.Match(text, @"Language=(.+)").Groups[1].Value.Trim();
+                return string.IsNullOrWhiteSpace(lang) ? null : lang;
+            }
+        }
+        catch { }
+        return null;
     }
 
 

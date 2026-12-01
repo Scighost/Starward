@@ -453,7 +453,7 @@ internal class UpdateService
                     using var oldFs = File.Open(oldPath2, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
                     using var newFs = File.Open(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
                     using var patchFs = new FileSliceStream(patchPath, releaseFile.Patch.Offset, releaseFile.Patch.Length == 0 ? releaseFile.Patch.PatchSize : releaseFile.Patch.Length);
-                    await HPatch.HPatch.PatchAsync(oldFs, patchFs, newFs, cancellationToken: cancellationToken);
+                    await HPatch.HPatch.TryPatchAsync(oldFs, patchFs, newFs, cancellationToken);
                 }
             }
         }

@@ -70,6 +70,21 @@ public class GameFileDatabase
 
 
 
+    public static void BackupDatabase(string file)
+    {
+        string? folder = Path.GetDirectoryName(file);
+        if (!string.IsNullOrWhiteSpace(folder))
+        {
+            Directory.CreateDirectory(folder);
+        }
+        using var backupCon = new SqliteConnection($"DataSource={file};Pooling=False;");
+        backupCon.Open();
+        using var con = CreateConnection();
+        con.BackupDatabase(backupCon);
+    }
+
+
+
     private static readonly List<string> DatabaseSqls =
     [
         Sql_v1,

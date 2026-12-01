@@ -190,13 +190,13 @@ internal class ChunkUpdateStep : ChunkStepBase
                     }
                     else
                     {
-                        await HPatch.HPatch.PatchAsync(null, fs_diff, fs_target_temp, cancellationToken: token);
+                        await HPatch.HPatch.TryPatchAsync(null, fs_diff, fs_target_temp, token);
                     }
                 }
                 else
                 {
                     using FileStream fs_source = File.OpenRead(path_source);
-                    await HPatch.HPatch.PatchAsync(fs_source, fs_diff, fs_target_temp, cancellationToken: token);
+                    await HPatch.HPatch.TryPatchAsync(fs_source, fs_diff, fs_target_temp, token);
                 }
             }
             catch (Exception ex)

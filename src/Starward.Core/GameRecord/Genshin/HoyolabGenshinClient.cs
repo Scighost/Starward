@@ -3,6 +3,8 @@ using Starward.Core.GameRecord.Genshin.ImaginariumTheater;
 using Starward.Core.GameRecord.Genshin.SpiralAbyss;
 using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
+using Starward.Core.GameRecord.HoyolabWidget;
+using Starward.Core.GameRecord.Widget;
 
 namespace Starward.Core.GameRecord.Genshin;
 
@@ -246,6 +248,27 @@ public class HoyolabGenshinClient : GameRecordClientBase, IGameRecordClient, IGa
         request.Headers.Add(x_rpc_app_version, AppVersion);
         request.Headers.Add(x_rpc_client_type, "5");
         return await CommonSendAsync<GenshinDailyNote>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(CancellationToken cancellationToken = default)
+    {
+        string url = "https://bbs-api-os-static.hoyoverse.com/community/painter/api/resource/list";
+        var body = new HoyolabWidgetResourceListRequest { GameId = HoyolabWidgetGameId.Genshin };
+        var request = new HttpRequestMessage(HttpMethod.Post, url)
+        {
+            Content = JsonContent.Create(body, GameRecordJsonContext.Default.HoyolabWidgetResourceListRequest),
+        };
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        request.Headers.Add(x_rpc_client_type, "2");
+        var data = await CommonSendAsync<HoyolabWidgetResourceListResponse>(request, cancellationToken).ConfigureAwait(false);
+        return WidgetBackgroundImageMapper.FromHoyolabCalendarBackground(data.CalendarBgScope?.CalendarBgs);
     }
 
 }

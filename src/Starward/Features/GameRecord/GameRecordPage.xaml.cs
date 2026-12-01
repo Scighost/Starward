@@ -12,7 +12,6 @@ using Starward.Features.GameRecord.StarRail;
 using Starward.Features.GameRecord.ZZZ;
 using Starward.Features.Passport;
 using Starward.Features.ViewHost;
-using Starward.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,7 +66,6 @@ public sealed partial class GameRecordPage : PageBase
     {
         WeakReferenceMessenger.Default.UnregisterAll(this);
         NavigationViewItem_BattleChronicle.Tapped -= NavigationViewItem_BattleChronicle_Tapped;
-        NavigationViewItem_UpdateDeviceInfo.Tapped -= NavigationViewItem_UpdateDeviceInfo_Tapped;
         CurrentRole = null;
         GameRoleList = null!;
         _battleChronicleWindow = null;
@@ -208,28 +206,51 @@ public sealed partial class GameRecordPage : PageBase
 
     private void NavigationViewItem_BattleChronicle_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
     {
-        ShowBattleChronicleWindow();
+        ShowBattleChronicleWindow(GetBattleChronicleWebUrl(CurrentRole));
     }
 
 
-    private BattleChronicleWindow? _battleChronicleWindow;
+    private BBSWebBridgeWindow? _battleChronicleWindow;
 
 
-    private void ShowBattleChronicleWindow()
+    private void ShowBattleChronicleWindow(string? webUrl)
     {
         // 窗口关闭后 AppWindow is null
         if (_battleChronicleWindow?.AppWindow is null)
         {
-            _battleChronicleWindow = new BattleChronicleWindow
+            _battleChronicleWindow = new BBSWebBridgeWindow
             {
+                WebUrl = webUrl,
                 CurrentRole = CurrentRole,
             };
         }
-        else if (_battleChronicleWindow.CurrentRole != CurrentRole)
+        else
         {
-            _battleChronicleWindow.CurrentRole = CurrentRole;
+            _battleChronicleWindow.WebUrl = webUrl;
+            if (_battleChronicleWindow.CurrentRole != CurrentRole)
+            {
+                _battleChronicleWindow.CurrentRole = CurrentRole;
+            }
         }
         _battleChronicleWindow.Activate();
+    }
+
+
+    internal static string? GetBattleChronicleWebUrl(GameRecordRole? role)
+    {
+        GameBiz gameBiz = new(role?.GameBiz);
+        return (gameBiz.IsGlobalServer(), gameBiz.Game) switch
+        {
+            (true, GameBiz.bh3) => "https://act.hoyolab.com/app/community-game-records-sea/bh3/m.html",
+            (true, GameBiz.hk4e) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=2",
+            (true, GameBiz.hkrpg) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=6",
+            (true, GameBiz.nap) => "https://act.hoyolab.com/app/zzz-game-record/m.html?gid=8",
+            (false, GameBiz.bh3) => "https://act.mihoyo.com/app/mihoyo-bh3-game-record/index.html?game_id=1",
+            (false, GameBiz.hk4e) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=2",
+            (false, GameBiz.hkrpg) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=6",
+            (false, GameBiz.nap) => "https://act.mihoyo.com/app/mihoyo-zzz-game-record/m.html?game_id=8",
+            _ => null,
+        };
     }
 
 
@@ -436,14 +457,6 @@ public sealed partial class GameRecordPage : PageBase
             _logger.LogError(ex, "Delete game role ({gameBiz}, {uid}).", gameRole?.GameBiz, gameRole?.Uid);
         }
     }
-
-
-    private async void NavigationViewItem_UpdateDeviceInfo_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
-    {
-        GameRecordServiceBase.ResetDeviceInfo();
-        InAppToast.MainWindow?.Success(Lang.HoyolabToolboxPage_TheDeviceFingerprintIsAlreadyUpdated);
-    }
-
 
 
     #endregion

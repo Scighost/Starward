@@ -1,9 +1,12 @@
-﻿using Starward.Core.GameRecord.ZZZ.DailyNote;
+﻿using Starward.Core.GameRecord.Widget;
+using Starward.Core.GameRecord.ZZZ.DailyNote;
 using Starward.Core.GameRecord.ZZZ.DeadlyAssault;
 using Starward.Core.GameRecord.ZZZ.GachaRecord;
 using Starward.Core.GameRecord.ZZZ.InterKnotReport;
 using Starward.Core.GameRecord.ZZZ.ShiyuDefense;
 using Starward.Core.GameRecord.ZZZ.ThresholdSimulation;
+using Starward.Core.GameRecord.ZZZ.Widget;
+using static Starward.Core.Passport.DynamicSecret;
 
 namespace Starward.Core.GameRecord.ZZZ;
 
@@ -258,6 +261,25 @@ public class HoyolabZZZClient : GameRecordClientBase, IGameRecordClient, IGameRe
         request.Headers.Add(x_rpc_app_version, AppVersion);
         var data = await CommonSendAsync<ThresholdSimulationPeriodDetail>(request, cancellationToken).ConfigureAwait(false);
         return data.Detail;
+    }
+
+
+
+    /// <summary>
+    /// 小组件角色背景图片列表（国际服复用国服数据源）
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public async Task<List<WidgetBackgroundImage>> GetWidgetBackgroundAsync(CancellationToken cancellationToken = default)
+    {
+        string url = "https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz/get_widget_avatar_background";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add(DS, CreateAppDS1(ServerRegion.miHoYo));
+        request.Headers.Add(Referer, "https://app.mihoyo.com/");
+        request.Headers.Add(x_rpc_app_version, HyperionAppVersion);
+        request.Headers.Add(x_rpc_client_type, "2");
+        var data = await CommonSendAsync<ZZZWidgetAvatarBackground>(request, cancellationToken).ConfigureAwait(false);
+        return WidgetBackgroundImageMapper.FromZZZ(data);
     }
 
 }

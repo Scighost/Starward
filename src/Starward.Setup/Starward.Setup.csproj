@@ -2,7 +2,8 @@
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net11.0-windows</TargetFramework>
+		<TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<PublishAot>true</PublishAot>
@@ -14,6 +15,8 @@
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<ApplicationIcon>../logo.ico</ApplicationIcon>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+		<CsWinRTAotOptimizerEnabled Condition="'$(Configuration)' == 'Debug'">false</CsWinRTAotOptimizerEnabled>
+		<CsWinRTAotOptimizerEnabled Condition="'$(Configuration)' != 'Debug'">true</CsWinRTAotOptimizerEnabled>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -21,7 +24,7 @@
 		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="11.0.0" />
 		<PackageReference Include="SharpCompress" Version="0.51.0-beta.174" />
-		<PackageReference Include="Starward.HPatch" Version="0.1.0" />
+		<PackageReference Include="Starward.HPatch" Version="0.1.1" />
 		<PackageReference Include="Vanara.PInvoke.ComCtl32" Version="5.0.8" />
 		<PackageReference Include="WindowsShortcutFactory" Version="1.2.0" />
 	</ItemGroup>

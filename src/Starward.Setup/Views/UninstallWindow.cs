@@ -269,6 +269,15 @@ public class UninstallWindow : WindowBase
 
             await Task.Delay(1000);
 
+            try
+            {
+                await PackageService.UnregisterAsync();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Failed to unregister sparse package: {ex}");
+            }
+
             await Task.Run(() =>
             {
                 string? currentFolder = Path.GetDirectoryName(Environment.ProcessPath);

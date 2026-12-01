@@ -1,8 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.Core;
 using Starward.Core.DeviceFp;
@@ -23,6 +22,7 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using Windows.Graphics;
 using Windows.Storage;
 using Windows.System;
 
@@ -30,11 +30,11 @@ using Windows.System;
 namespace Starward.Features.GameRecord;
 
 [INotifyPropertyChanged]
-public sealed partial class BBSWebBridge : UserControl
+public sealed partial class BBSWebBridgeWindow : WindowBase
 {
 
 
-    private readonly ILogger<BBSWebBridge> _logger = AppConfig.GetLogger<BBSWebBridge>();
+    private readonly ILogger<BBSWebBridgeWindow> _logger = AppConfig.GetLogger<BBSWebBridgeWindow>();
 
 
     private readonly HttpClient _httpClient = AppConfig.GetService<HttpClient>();
@@ -60,28 +60,50 @@ public sealed partial class BBSWebBridge : UserControl
 
 
 
-    public BBSWebBridge()
+    public BBSWebBridgeWindow()
     {
         this.InitializeComponent();
+        InitializeWindow();
+        this.Closed += BBSWebBridgeWindow_Closed;
     }
 
 
 
-    private bool initialized = false;
+    private void InitializeWindow()
+    {
+        AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+        Title = Lang.HoyolabToolboxPage_BattleChronicle;
+        RootGrid.RequestedTheme = ShouldAppsUseDarkMode() ? ElementTheme.Dark : ElementTheme.Light;
+        AdaptTitleBarButtonColorToActuallTheme();
+        SetIcon();
+        CenterInScreen();
+    }
 
 
 
-    public GameBiz CurrentGameBiz { get; set; }
+
+    private void CenterInScreen()
+    {
+        Microsoft.UI.WindowId windowId = MainWindowId.Value == 0 ? AppWindow.Id : MainWindowId;
+        RectInt32 workArea = DisplayArea.GetFromWindowId(windowId, DisplayAreaFallback.Nearest).WorkArea;
+        int h = (int)(workArea.Height * 0.95);
+        int w = (int)(h / 16.0 * 9.0);
+        if (w > workArea.Width)
+        {
+            w = (int)(workArea.Width * 0.95);
+            h = (int)(w * 16.0 / 9.0);
+        }
+        int x = workArea.X + (workArea.Width - w) / 2;
+        int y = workArea.Y + (workArea.Height - h) / 2;
+        AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
+    }
 
 
-    private AndroidDeviceInfo _androidDeviceInfo;
-
-    private Dictionary<string, string> cookieDic = new();
 
 
     [ObservableProperty]
-    private GameRecordRole _GameRecordRole;
-    partial void OnGameRecordRoleChanged(GameRecordRole value)
+    private GameRecordRole? _currentRole;
+    partial void OnCurrentRoleChanged(GameRecordRole? value)
     {
         try
         {
@@ -94,12 +116,28 @@ public sealed partial class BBSWebBridge : UserControl
     }
 
 
+    public string DocumentTitle { get; set => SetProperty(ref field, value); } = string.Empty;
 
-    public string DocumentTitle { get; set => SetProperty(ref field, value); }
+
+    public string? WebUrl { get; set; }
 
 
 
     public event EventHandler<object> WebPageClosed;
+
+
+
+    private bool initialized;
+
+
+    private AndroidDeviceInfo? _androidDeviceInfo;
+
+    private readonly Dictionary<string, string> cookieDic = new();
+
+
+
+    private GameBiz CurrentGameBiz => new(CurrentRole?.GameBiz);
+
 
 
 
@@ -111,7 +149,22 @@ public sealed partial class BBSWebBridge : UserControl
             {
                 return;
             }
-            await webview2.EnsureCoreWebView2Async();
+            const int ERROR_BUSY = unchecked((int)0x800700AA);
+            for (int attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    await webview2.EnsureCoreWebView2Async();
+                    break;
+                }
+                catch (Exception ex) when (attempt < 3 && ex.HResult == ERROR_BUSY)
+                {
+                    // Another process sharing this user data folder may be
+                    // shutting down its last WebView.
+                    _logger.LogWarning(ex, "WebView2 is busy, retrying ({Attempt})", attempt + 1);
+                    await Task.Delay(300 * (attempt + 1));
+                }
+            }
             var coreWebView2 = webview2.CoreWebView2;
             coreWebView2.Settings.UserAgent = CurrentGameBiz.IsChinaServer() ? GameRecordClientBase.HyperionUAContent : GameRecordClientBase.HoyolabUAContent;
 
@@ -139,6 +192,16 @@ public sealed partial class BBSWebBridge : UserControl
     {
         try
         {
+            if (string.IsNullOrWhiteSpace(WebUrl))
+            {
+                return;
+            }
+            if (!Uri.TryCreate(WebUrl.Trim(), UriKind.Absolute, out Uri? uri))
+            {
+                _logger.LogError("Invalid WebUrl: {WebUrl}", WebUrl);
+                return;
+            }
+
             await InitializeWebViewAsync();
 
             _androidDeviceInfo = await AppConfig.GetService<GameRecordRoleService>().GetDeviceInfoAsync(CurrentGameBiz.IsChinaServer() ? ServerRegion.miHoYo : ServerRegion.HoYoverse);
@@ -147,7 +210,8 @@ public sealed partial class BBSWebBridge : UserControl
             if (coreWebView2.Source is "about:blank" || force)
             {
                 var manager = coreWebView2.CookieManager;
-                var cookies = await manager.GetCookiesAsync(CurrentGameBiz.IsGlobalServer() ? "https://act.hoyolab.com" : "https://webstatic.mihoyo.com");
+                string cookieUrl = uri.GetLeftPart(UriPartial.Authority);
+                var cookies = await manager.GetCookiesAsync(cookieUrl);
                 foreach (var cookie in cookies)
                 {
                     manager.DeleteCookie(cookie);
@@ -155,27 +219,13 @@ public sealed partial class BBSWebBridge : UserControl
 
                 await Task.Delay(60);
                 ParseCookie();
+                string cookieDomain = GetCookieDomain(uri);
                 foreach (var cookie in cookieDic)
                 {
-                    manager.AddOrUpdateCookie(manager.CreateCookie(cookie.Key, cookie.Value, CurrentGameBiz.IsGlobalServer() ? ".hoyolab.com" : ".mihoyo.com", "/"));
+                    manager.AddOrUpdateCookie(manager.CreateCookie(cookie.Key, cookie.Value, cookieDomain, "/"));
                 }
 
-                string? url = (CurrentGameBiz.IsGlobalServer(), CurrentGameBiz.Game) switch
-                {
-                    (true, GameBiz.bh3) => "https://act.hoyolab.com/app/community-game-records-sea/bh3/m.html",
-                    (true, GameBiz.hk4e) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=2",
-                    (true, GameBiz.hkrpg) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=6",
-                    (true, GameBiz.nap) => "https://act.hoyolab.com/app/zzz-game-record/m.html?gid=8",
-                    (false, GameBiz.bh3) => "https://act.mihoyo.com/app/mihoyo-bh3-game-record/index.html?game_id=1",
-                    (false, GameBiz.hk4e) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=2",
-                    (false, GameBiz.hkrpg) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=6",
-                    (false, GameBiz.nap) => "https://act.mihoyo.com/app/mihoyo-zzz-game-record/m.html?game_id=8",
-                    _ => null,
-                };
-                if (url is not null)
-                {
-                    coreWebView2.Navigate(url);
-                }
+                coreWebView2.Navigate(uri.AbsoluteUri);
             }
         }
         catch (Exception ex)
@@ -187,10 +237,26 @@ public sealed partial class BBSWebBridge : UserControl
 
 
 
+    private static string GetCookieDomain(Uri uri)
+    {
+        if (uri.Host.EndsWith("hoyolab.com", StringComparison.OrdinalIgnoreCase))
+        {
+            return ".hoyolab.com";
+        }
+        if (uri.Host.EndsWith("mihoyo.com", StringComparison.OrdinalIgnoreCase))
+        {
+            return ".mihoyo.com";
+        }
+        return uri.Host;
+    }
+
+
+
+
     private void ParseCookie()
     {
         cookieDic.Clear();
-        var cookies = GameRecordRole?.Cookie?.Split(';');
+        var cookies = CurrentRole?.Cookie?.Split(';');
         if (cookies is null)
         {
             return;
@@ -258,6 +324,7 @@ public sealed partial class BBSWebBridge : UserControl
         try
         {
             DocumentTitle = sender.DocumentTitle;
+            Title = sender.DocumentTitle;
         }
         catch { }
     }
@@ -398,7 +465,13 @@ public sealed partial class BBSWebBridge : UserControl
 
 
 
-    [RelayCommand]
+    private async void Button_SaveScreenshot_Click(object sender, RoutedEventArgs e)
+    {
+        await SaveScreenshotAsync();
+    }
+
+
+
     private async Task SaveScreenshotAsync()
     {
         try
@@ -406,7 +479,7 @@ public sealed partial class BBSWebBridge : UserControl
             if (screenshotBytes is not null)
             {
                 string name = $"{DateTimeOffset.Now.ToUnixTimeMilliseconds()}.png";
-                string? file = await FileDialogHelper.OpenSaveFileDialogAsync(this.XamlRoot, name, ("Png File", ".png"));
+                string? file = await FileDialogHelper.OpenSaveFileDialogAsync(RootGrid.XamlRoot, name, ("Png File", ".png"));
                 if (!string.IsNullOrWhiteSpace(file))
                 {
                     await File.WriteAllBytesAsync(file, screenshotBytes);
@@ -426,7 +499,13 @@ public sealed partial class BBSWebBridge : UserControl
 
 
 
-    [RelayCommand]
+    private async void Button_CopyScreenshot_Click(object sender, RoutedEventArgs e)
+    {
+        await CopyScreenshotAsync();
+    }
+
+
+
     private async Task CopyScreenshotAsync()
     {
         try
@@ -447,7 +526,14 @@ public sealed partial class BBSWebBridge : UserControl
     }
 
 
-    [RelayCommand]
+
+    private void Button_CloseScreenshot_Click(object sender, RoutedEventArgs e)
+    {
+        CloseScreenshotGrid();
+    }
+
+
+
     private void CloseScreenshotGrid()
     {
         try
@@ -526,9 +612,9 @@ public sealed partial class BBSWebBridge : UserControl
         {
             Data = new()
             {
-                ["id"] = GameRecordRole.Uid,
+                ["id"] = CurrentRole?.Uid ?? 0,
                 ["gender"] = "",
-                ["nickname"] = GameRecordRole.Nickname!,
+                ["nickname"] = CurrentRole?.Nickname ?? "",
                 ["introduce"] = "",
                 ["avatar_url"] = "",
             },
@@ -699,6 +785,43 @@ public sealed partial class BBSWebBridge : UserControl
 
 
     #endregion
+
+
+
+
+    private void RootGrid_Loaded(object sender, RoutedEventArgs e)
+    {
+        RootGrid.Loaded -= RootGrid_Loaded;
+        _ = LoadPageAsync();
+    }
+
+
+
+
+    private void BBSWebBridgeWindow_Closed(object sender, WindowEventArgs args)
+    {
+        try
+        {
+            this.Closed -= BBSWebBridgeWindow_Closed;
+            Button_SaveScreenshot.Click -= Button_SaveScreenshot_Click;
+            Button_CopyScreenshot.Click -= Button_CopyScreenshot_Click;
+            Button_CloseScreenshot.Click -= Button_CloseScreenshot_Click;
+
+            if (webview2.CoreWebView2 is { } coreWebView2)
+            {
+                coreWebView2.NavigationStarting -= Corewebview2_NavigationStarting;
+                coreWebView2.DOMContentLoaded -= Corewebview2_DOMContentLoaded;
+                coreWebView2.WebMessageReceived -= CoreWebView2_WebMessageReceived;
+                coreWebView2.DocumentTitleChanged -= CoreWebView2_DocumentTitleChanged;
+                webview2.Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Close window");
+        }
+    }
+
 
 
 

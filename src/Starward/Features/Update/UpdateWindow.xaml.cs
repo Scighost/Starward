@@ -138,6 +138,7 @@ public sealed partial class UpdateWindow : WindowBase
     {
         _timer.Stop();
         _timer.Tick -= _timer_Tick;
+        _updateCts?.Cancel();
         _updateService.StopUpdate();
         WeakReferenceMessenger.Default.UnregisterAll(this);
         this.Closed -= UpdateWindow_Closed;
@@ -254,6 +255,7 @@ public sealed partial class UpdateWindow : WindowBase
                     CancellationToken cancellationToken = _updateCts.Token;
                     IsProgressTextVisible = true;
                     IsProgressBarVisible = true;
+                    ProgressBar_Update.IsIndeterminate = true;
 
                     var task = _setupService.UpdateAsync(NewVersion, cancellationToken);
 
@@ -262,12 +264,14 @@ public sealed partial class UpdateWindow : WindowBase
                     {
                         if (_setupService.SetupTotalBytes > 0)
                         {
+                            ProgressBar_Update.IsIndeterminate = false;
                             TextBlock_Bytes.Text = $"{_setupService.SetupDownloadBytes / MB:F2}/{_setupService.SetupTotalBytes / MB:F2} MB";
                             ProgressBar_Update.Value = _setupService.SetupDownloadBytes * 100.0 / _setupService.SetupTotalBytes;
                         }
                         await Task.Delay(100);
                     }
                     await task;
+                    ProgressBar_Update.IsIndeterminate = false;
                     Button_Restart.IsEnabled = true;
                     IsProgressTextVisible = false;
                     IsProgressBarVisible = false;
@@ -281,20 +285,30 @@ public sealed partial class UpdateWindow : WindowBase
         }
         catch (OperationCanceledException)
         {
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
             ErrorMessage = Lang.GachaLogPage_OperationCanceled;
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update now");
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ErrorMessage = ex.Message;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
     }
 

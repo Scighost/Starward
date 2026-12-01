@@ -31,6 +31,7 @@ using Starward.Features.PlayTime;
 using Starward.Features.Screenshot;
 using Starward.Features.SelfQuery;
 using Starward.Features.Update;
+using Starward.Features.Widget;
 using Starward.GameInstall;
 using Starward.GameInstall.HotUpdate;
 using Starward.Setup.Core;
@@ -142,6 +143,8 @@ public static partial class AppConfig
         sc.AddSingleton<GenshinHotUpdateService>();
 
         sc.AddSingleton<GameAccountService>();
+
+        sc.AddSingleton<WidgetDataService>();
 
         sc.AddSingleton<ScreenCaptureService>();
 
