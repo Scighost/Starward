@@ -2005,7 +2005,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Nhiệm Vụ Ngày</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Năng Động Hôm Nay</value>
+    <value>Hoạt Động Hôm Nay</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Thẻ Cào</value>
@@ -2748,7 +2748,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Dọn dẹp tệp nền trình khởi chạy</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Điểm tích lũy</value>
+    <value>Điểm định kỳ</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Chế độ thử nghiệm</value>
@@ -2953,5 +2953,167 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Tiến độ tuần này</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Cập nhật </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Đầy lúc </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Ridu Hàng Tuần</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Đã đầy</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Đang tải ghi chú hàng ngày…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Chọn trò chơi</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Chọn trò chơi, sau đó chọn một tài khoản.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Chọn tài khoản</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Chọn trò chơi ở trên trước.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Trò chơi hiện tại: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Trò chơi này không có tài khoản khả dụng.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Chọn trò chơi khác</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Không có tài khoản game</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Mở Starward, liên kết tài khoản HoYoLAB và làm mới ghi chú hàng ngày trước.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Đã xóa tài khoản</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Tài khoản này không còn tồn tại. Xóa và thêm lại tiện ích để chọn tài khoản khác.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Ghi chú hàng ngày không khả dụng</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Máy Biến Đổi Tham Số</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Đang hồi</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Giảm giá boss tuần</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Máy chủ này không hỗ trợ ghi chú hàng ngày.</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Ghi Chú Hàng Ngày</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Dịch vụ dữ liệu Starward không khả dụng.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Sức mạnh dự bị</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Hội viên</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Hộp quà vặt bất ngờ</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Đã hoàn thành ủy thác hằng ngày</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Tiệm băng hình</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Treo thưởng</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Đã nhận</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Chưa nhận</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Hình ảnh nhân vật nền</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Nếu không chọn, hình ảnh đầu tiên sẽ được sử dụng. Nếu chọn nhiều, một hình ảnh khác sẽ được chọn ngẫu nhiên mỗi khi thẻ được làm mới.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>Không có hình ảnh nền nào.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>Không thể tải hình ảnh nền.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Chuyển sang bản cài đặt</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Di chuyển tệp dữ liệu đến thư mục đích.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Thư mục đích:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Di chuyển dữ liệu</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>Không thể di chuyển</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>Tệp cơ sở dữ liệu đã tồn tại trong thư mục đích.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Đang di chuyển cơ sở dữ liệu...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>Thư mục dữ liệu người dùng không tồn tại.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Đang di chuyển tệp...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Đã di chuyển thành công {0} tệp</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Đã hủy di chuyển.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Di chuyển thất bại</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Di chuyển hoàn tất</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Vui lòng tải xuống gói cài đặt từ trang chủ của dự án và chạy nó.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Mở trang chủ</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Đã là bản cài đặt hoặc đang chạy trên thiết bị lưu trữ di động nên không cần chuyển đổi.</value>
   </data>
 </root>
