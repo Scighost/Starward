@@ -2008,7 +2008,7 @@ You are welcome to submit the exported data to the following repository:</value>
     <value>Daily Missions</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Engagement Today</value>
+    <value>Daily Activity</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Scratch Card Mania</value>
@@ -2751,7 +2751,7 @@ You are welcome to submit the exported data to the following repository:</value>
     <value>Clean up Launcher Background Files</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Accumulated Points</value>
+    <value>Periodic Points</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Trial Mode</value>
@@ -2956,5 +2956,176 @@ You are welcome to submit the exported data to the following repository:</value>
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Week Progress</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Updated </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Full at </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Ridu Weekly</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Fully recovered</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Loading daily note...</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Choose a game</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Choose a game, then choose one of its accounts.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Choose an account</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Choose a game above first.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Current game: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>This game has no available accounts.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Choose another game</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>No game account</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Open Starward, bind a HoYoLAB account and refresh the daily note first.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Account removed</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>This account no longer exists. Remove and re-add the widget to choose another account.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Daily note unavailable</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Parametric Transformer</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Cooling down</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Weekly Boss Discounts</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>This server does not support daily notes.</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Daily Note</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Starward data service is not available.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Reserve Power</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Membership</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Blind Box</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Daily Commission complete</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Video Store</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Bounty</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Claimed</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Unclaimed</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Background character images</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>If none is selected, the first image is used. With multiple selected, a different image is picked each time the card refreshes.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>No background images available.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>Failed to load background images.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Convert to Installation</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Migrate data files to target folder.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Target folder:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Migrate Data</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>Cannot Migrate</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>The database file already exists in the target folder.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Migrating database...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>User data folder not exists.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Migrating files...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Migrate {0} files successfully</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Migration cancelled.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Migrate failed</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Migrate Finished</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Please download the installation package from the project homepage and run it.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Open Homepage</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>It is already an installed version or running on a removable storage device, so no conversion is needed.</value>
   </data>
 </root>
