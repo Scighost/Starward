@@ -1,183 +1,183 @@
 {
-  "version": "0.19.2",
+  "version": "0.19.3",
   "releases": {
     "x64-setup": {
-      "version": "0.19.2",
+      "version": "0.19.3",
       "architecture": "x64",
       "install_type": "setup",
-      "build_time": "2026-11-26T04:19:32.8955673+00:00",
-      "package_url": "https://starward-static.scighost.com/release/package/Starward_Setup_0.19.2_x64.exe",
-      "package_size": 89103168,
-      "package_hash": "860492113694bc0611e6014d13cdb72015b19cf8b9280993ae1fa3bef634e885",
-      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup.json",
+      "build_time": "2026-12-01T17:52:53.3072213+00:00",
+      "package_url": "https://starward-static.scighost.com/release/package/Starward_Setup_0.19.3_x64.exe",
+      "package_size": 96959816,
+      "package_hash": "0ef225c637dcf2d7b9a1638ae0d26094e600ab11713a0107a046500bdb0ad8d9",
+      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup.json",
       "setup": {
-        "url": "https://starward-static.scighost.com/release/pub_res/Starward.Setup_x64_2026.0719.1538.exe",
+        "url": "https://starward-static.scighost.com/release/pub_res/Starward.Setup_x64_2026.1201.1403.exe",
         "file_name": "Starward.Setup.exe",
-        "size": 4865368,
-        "hash": "5791bc25e65672368eec4e8f28a3dae5daa7ff5b74b365916f1f4eb8816e1566"
+        "size": 6072664,
+        "hash": "8f5b7253678fee7029600f88019a6998afb44d0bc7a84e5ce2463b4bd0b08b16"
       },
       "diffs": {
+        "0.19.2": {
+          "diff_version": "0.19.2",
+          "diff_size": 11152213,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.19.2.json"
+        },
         "0.19.1": {
           "diff_version": "0.19.1",
-          "diff_size": 1471507,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.19.1.json"
+          "diff_size": 11301763,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.19.1.json"
         },
         "0.19.0": {
           "diff_version": "0.19.0",
-          "diff_size": 1967719,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.19.0.json"
+          "diff_size": 11423324,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.19.0.json"
         },
         "0.18.2": {
           "diff_version": "0.18.2",
-          "diff_size": 39049359,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.18.2.json"
+          "diff_size": 45405808,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.18.2.json"
         },
         "0.18.1": {
           "diff_version": "0.18.1",
-          "diff_size": 40602942,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.18.1.json"
+          "diff_size": 46968105,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.18.1.json"
         },
         "0.18.0": {
           "diff_version": "0.18.0",
-          "diff_size": 40756984,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.18.0.json"
-        },
-        "0.17.4": {
-          "diff_version": "0.17.4",
-          "diff_size": 41567279,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_setup_diff_0.17.4.json"
+          "diff_size": 47152321,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_setup_diff_0.18.0.json"
         }
       }
     },
     "x64-portable": {
-      "version": "0.19.2",
+      "version": "0.19.3",
       "architecture": "x64",
       "install_type": "portable",
-      "build_time": "2026-11-26T04:19:51.0983198+00:00",
-      "package_url": "https://starward-static.scighost.com/release/package/Starward_Portable_0.19.2_x64.7z",
-      "package_size": 71232455,
-      "package_hash": "7df722994f21c5e826bdd0f0808a826bcf715513ef2698eef0c734c4ea134469",
-      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable.json",
+      "build_time": "2026-12-01T17:53:11.6641762+00:00",
+      "package_url": "https://starward-static.scighost.com/release/package/Starward_Portable_0.19.3_x64.7z",
+      "package_size": 76892820,
+      "package_hash": "3f9c2f6d47f4339a6ab22c964406d198c155744619e0587cfd7f894ff7ad703e",
+      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable.json",
       "diffs": {
+        "0.19.2": {
+          "diff_version": "0.19.2",
+          "diff_size": 11182654,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.19.2.json"
+        },
         "0.19.1": {
           "diff_version": "0.19.1",
-          "diff_size": 1471546,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.19.1.json"
+          "diff_size": 11332204,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.19.1.json"
         },
         "0.19.0": {
           "diff_version": "0.19.0",
-          "diff_size": 1967758,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.19.0.json"
+          "diff_size": 11453765,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.19.0.json"
         },
         "0.18.2": {
           "diff_version": "0.18.2",
-          "diff_size": 39049398,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.18.2.json"
+          "diff_size": 45436249,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.18.2.json"
         },
         "0.18.1": {
           "diff_version": "0.18.1",
-          "diff_size": 40602981,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.18.1.json"
+          "diff_size": 46998546,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.18.1.json"
         },
         "0.18.0": {
           "diff_version": "0.18.0",
-          "diff_size": 40757023,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.18.0.json"
-        },
-        "0.17.4": {
-          "diff_version": "0.17.4",
-          "diff_size": 41577136,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_x64_portable_diff_0.17.4.json"
+          "diff_size": 47182762,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_x64_portable_diff_0.18.0.json"
         }
       }
     },
     "arm64-setup": {
-      "version": "0.19.2",
+      "version": "0.19.3",
       "architecture": "arm64",
       "install_type": "setup",
-      "build_time": "2026-11-26T04:19:17.1737549+00:00",
-      "package_url": "https://starward-static.scighost.com/release/package/Starward_Setup_0.19.2_arm64.exe",
-      "package_size": 83725128,
-      "package_hash": "097d337e7b61eaa4424f46c44721a2026164a6ebabd662b47dc9cd4ced5c5436",
-      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup.json",
+      "build_time": "2026-12-01T17:52:52.482078+00:00",
+      "package_url": "https://starward-static.scighost.com/release/package/Starward_Setup_0.19.3_arm64.exe",
+      "package_size": 91223368,
+      "package_hash": "aa8eafd5dd416923708b937cd3d9472bca2142408cf895eca14950ef5f3f6c9a",
+      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup.json",
       "setup": {
-        "url": "https://starward-static.scighost.com/release/pub_res/Starward.Setup_arm64_2026.0719.1538.exe",
+        "url": "https://starward-static.scighost.com/release/pub_res/Starward.Setup_arm64_2026.1201.1403.exe",
         "file_name": "Starward.Setup.exe",
-        "size": 11375960,
-        "hash": "2ec7d9f148022ff6eb8a1c4c7670470e5cbbc3d085ca64cdbcf2896914cada07"
+        "size": 14500696,
+        "hash": "365f2a274472f17ae114d87807e54646cb77b923f3ba231d45c9e319ac80500c"
       },
       "diffs": {
+        "0.19.2": {
+          "diff_version": "0.19.2",
+          "diff_size": 11426458,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.19.2.json"
+        },
         "0.19.1": {
           "diff_version": "0.19.1",
-          "diff_size": 1746148,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.19.1.json"
+          "diff_size": 11575573,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.19.1.json"
         },
         "0.19.0": {
           "diff_version": "0.19.0",
-          "diff_size": 2229564,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.19.0.json"
+          "diff_size": 11676648,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.19.0.json"
         },
         "0.18.2": {
           "diff_version": "0.18.2",
-          "diff_size": 39113905,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.18.2.json"
+          "diff_size": 45450894,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.18.2.json"
         },
         "0.18.1": {
           "diff_version": "0.18.1",
-          "diff_size": 40599746,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.18.1.json"
+          "diff_size": 46948393,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.18.1.json"
         },
         "0.18.0": {
           "diff_version": "0.18.0",
-          "diff_size": 40749649,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.18.0.json"
-        },
-        "0.17.4": {
-          "diff_version": "0.17.4",
-          "diff_size": 41426648,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_setup_diff_0.17.4.json"
+          "diff_size": 47117956,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_setup_diff_0.18.0.json"
         }
       }
     },
     "arm64-portable": {
-      "version": "0.19.2",
+      "version": "0.19.3",
       "architecture": "arm64",
       "install_type": "portable",
-      "build_time": "2026-11-26T04:19:43.0645054+00:00",
-      "package_url": "https://starward-static.scighost.com/release/package/Starward_Portable_0.19.2_arm64.7z",
-      "package_size": 67129568,
-      "package_hash": "853109097e740480235fffb755e22d65d2efb6b1769e4f7c0a58ff56ddb6fb0f",
-      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable.json",
+      "build_time": "2026-12-01T17:53:09.8432314+00:00",
+      "package_url": "https://starward-static.scighost.com/release/package/Starward_Portable_0.19.3_arm64.7z",
+      "package_size": 72741357,
+      "package_hash": "749e4a6f9ab1c7fc7b6db8832a6c1f94fe57c098f1c73fe1efc45a78f8e7cdc9",
+      "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable.json",
       "diffs": {
+        "0.19.2": {
+          "diff_version": "0.19.2",
+          "diff_size": 11445116,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.19.2.json"
+        },
         "0.19.1": {
           "diff_version": "0.19.1",
-          "diff_size": 1746187,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.19.1.json"
+          "diff_size": 11594231,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.19.1.json"
         },
         "0.19.0": {
           "diff_version": "0.19.0",
-          "diff_size": 2229603,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.19.0.json"
+          "diff_size": 11695306,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.19.0.json"
         },
         "0.18.2": {
           "diff_version": "0.18.2",
-          "diff_size": 39113944,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.18.2.json"
+          "diff_size": 45469552,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.18.2.json"
         },
         "0.18.1": {
           "diff_version": "0.18.1",
-          "diff_size": 40599785,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.18.1.json"
+          "diff_size": 46967051,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.18.1.json"
         },
         "0.18.0": {
           "diff_version": "0.18.0",
-          "diff_size": 40749688,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.18.0.json"
-        },
-        "0.17.4": {
-          "diff_version": "0.17.4",
-          "diff_size": 41436544,
-          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.2_arm64_portable_diff_0.17.4.json"
+          "diff_size": 47136614,
+          "manifest_url": "https://starward-static.scighost.com/release/manifest/manifest_0.19.3_arm64_portable_diff_0.18.0.json"
         }
       }
     }
