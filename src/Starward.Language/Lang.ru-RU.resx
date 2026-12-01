@@ -2755,7 +2755,7 @@
     <value>Очистить файлы фона лаунчера</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Накопленные очки</value>
+    <value>Периодические очки</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Испытательный режим</value>
@@ -2960,5 +2960,167 @@
   </data>
   <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
     <value>Прогресс недели</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Обновлено </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Заполнится </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Бинго Риду</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Заполнено</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Загрузка заметки дня…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Выберите игру</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Выберите игру, затем один из её аккаунтов.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Выберите аккаунт</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Сначала выберите игру выше.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Текущая игра: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Для этой игры нет доступных аккаунтов.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Выбрать другую игру</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Нет игрового аккаунта</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Откройте Starward, привяжите аккаунт HoYoLAB и сначала обновите заметку дня.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Аккаунт удалён</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Этот аккаунт больше не существует. Удалите и снова добавьте виджет, чтобы выбрать другой аккаунт.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Заметка дня недоступна</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Трансформатор</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Остывает</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Скидка на боссов</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Этот сервер не поддерживает заметку дня.</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Заметка дня</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>Служба данных Starward недоступна.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Резерв энергии</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Подписка</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Коробка со снеками</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Ежедневные поручения выполнены</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Видеопрокат</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Заказы</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Получено</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Не получено</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Изображения персонажей для фона</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Если ничего не выбрано, используется первое изображение. Если выбрано несколько, при каждом обновлении карточки случайным образом выбирается другое изображение.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>Нет доступных фоновых изображений.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>Не удалось загрузить фоновые изображения.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Преобразовать в установленную версию</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Перенести файлы данных в целевую папку.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Целевая папка:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Перенести данные</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>Невозможно перенести</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>В целевой папке уже существует файл базы данных.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Перенос базы данных...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>Папка пользовательских данных не существует.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Перенос файлов...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Успешно перенесено файлов: {0}</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Перенос отменён.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Не удалось выполнить перенос</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Перенос завершён</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Скачайте установочный пакет на главной странице проекта и запустите его.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Открыть главную страницу</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Это уже установленная версия или программа запущена со съёмного носителя, поэтому преобразование не требуется.</value>
   </data>
 </root>
