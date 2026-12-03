@@ -3060,6 +3060,15 @@
   <data name="Widget_Unclaimed" xml:space="preserve">
     <value>Не получено</value>
   </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
   <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
     <value>Изображения персонажей для фона</value>
   </data>
