@@ -1896,9 +1896,8 @@
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>Этот инструмент используется для обновления изображений предметов в записях гачи игры Zenless Zone Zero.
-Нажмите на "Miyoushe" или "HoYoLAB" в верхнем левом углу, войдите в систему и дождитесь получения данных. Если вы входите через HoYoLAB, также необходимо нажать "Fetch Data for All Languages" (Получить данные для всех языков).
-После получения данных вы можете сохранить их в базу данных на любом языке или экспортировать в папку.
-Вы можете отправить экспортированные данные в следующий репозиторий:</value>
+Нажмите на "Miyoushe" или "HoYoLAB" в верхнем левом углу, войдите в систему и дождитесь получения данных.
+После получения данных вы можете сохранить их в базу данных на любом языке или экспортировать в папку.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Панель инструментов</value>
@@ -3131,5 +3130,65 @@
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>Это уже установленная версия или программа запущена со съёмного носителя, поэтому преобразование не требуется.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Профиль планеты</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Снять ограничение на перемещение мыши в Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Объединить файлы предварительной загрузки</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Объединяет файлы предварительной загрузки в папке staging, не изменяя установленную игру.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Загрузка игр...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Полная новая версия</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>Только новые файлы</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Начать объединение</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Задача выполняется</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Закрытие окна прервёт текущую задачу. Продолжить?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Закрыть и прервать</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>Сейчас нет установленных игр с предварительной загрузкой.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>Нет доступных ресурсов предварительной загрузки.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Установленная версия</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Версия предварительной загрузки</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Режим объединения</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Записано</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Скорость</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Осталось</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Объединение завершено</value>
   </data>
 </root>
