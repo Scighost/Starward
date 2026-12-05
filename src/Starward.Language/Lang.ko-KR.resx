@@ -1895,9 +1895,8 @@
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>이 도구는 "젠레스 존 제로" 의 뽑기기록 페이지에서 아이템 이미지를 불러오기 위해 사용됩니다.
-우측 상단의 「Miyoushe」 또는 「HoYoLAB」 을 클릭해 로그인 해 데이터를 불러올 수 있습니다. 「HoYoLAB」 을 통해 로그인하는 경우 「모든 언어 받기」 를 추가로 클릭해야 합니다.
-데이터를 모두 불러온 후 언어를 지정해 데이터베이스에 저장하거나 폴더에 저장할 수 있습니다.
-불러온 데이터를 아래의 창고에 업로드 해주세요:</value>
+좌측 상단의 「Miyoushe」 또는 「HoYoLAB」 을 클릭해 로그인 해 데이터를 불러올 수 있습니다.
+데이터를 모두 불러온 후 언어를 지정해 데이터베이스에 저장하거나 폴더에 저장할 수 있습니다.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>도구 상자</value>
@@ -3127,5 +3126,65 @@
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>이미 설치 버전이거나 이동식 저장 장치에서 실행 중이므로 변환할 필요가 없습니다.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>플래닛 명함</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>쁘띠플래닛 마우스 이동 범위 제한 해제</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>사전 다운로드 파일 병합</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>설치된 게임을 변경하지 않고 사전 다운로드 파일을 staging 폴더에 병합합니다.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>게임 불러오는 중...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>새 버전 전체</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>새 파일만</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>병합 시작</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>작업 실행 중</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>창을 닫으면 현재 작업이 중단됩니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>닫고 중단</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>현재 사전 다운로드 중인 설치된 게임이 없습니다.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>사용 가능한 사전 다운로드 리소스가 없습니다.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>설치된 버전</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>사전 다운로드 버전</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>병합 모드</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>기록됨</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>속도</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>남은 시간</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>병합 완료</value>
   </data>
 </root>
