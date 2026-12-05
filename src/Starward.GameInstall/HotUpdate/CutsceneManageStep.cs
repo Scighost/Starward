@@ -79,7 +79,7 @@ internal class CutsceneManageStep : ChunkStepBase
         _context.ProgressDisplay = ProgressDisplay.NetworkSpeed | ProgressDisplay.NetworkBytes | ProgressDisplay.StorageBytes;
         _logger.LogInformation("Start downloading {count} chunk files, network: {networkBytes} bytes, storage: {storageBytes} bytes.", _chunkItems.Count, _context.NetworkTotalBytes, _context.StorageTotalBytes);
 
-        await _polly.ForEachAsync(_chunkItems, cancellation, async (item, token) =>
+        await _polly.ForEachAsync(_chunkItems, _context.DownloadParallelism, cancellation, async (item, token) =>
         {
             await DownloadSophonChunkFileAsync(item, token).ConfigureAwait(false);
         }).ConfigureAwait(false);

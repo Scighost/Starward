@@ -121,6 +121,10 @@ public sealed partial class GameLauncherSettingDialog : ContentDialogBase
         InitializeCustomBg();
         await InitializeGraphicsSettingAsync();
         await InitializeResourceManageAsync();
+        if (CurrentGameBiz.Game is GameBiz.hyg)
+        {
+            StackPanel_FreeClipCursor.Visibility = Visibility.Visible;
+        }
     }
 
 
@@ -968,6 +972,37 @@ public sealed partial class GameLauncherSettingDialog : ContentDialogBase
         new CutsceneResourceWindow() { CurrentGameId = CurrentGameId }.Show();
     }
 
+
+
+
+    #endregion
+
+
+
+    #region 星布谷地鼠标边界限制
+
+
+
+
+
+
+
+
+    public bool PlanetClipCorsor
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                AppConfig.FreePlanetClipCursor = value;
+                GameLauncherService.AutoFreePlanetClipCursor = value;
+                if (value)
+                {
+                    GameLauncherService.FreePlanetClipCursor();
+                }
+            }
+        }
+    } = AppConfig.FreePlanetClipCursor;
 
 
 

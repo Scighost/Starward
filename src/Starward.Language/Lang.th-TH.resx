@@ -1894,9 +1894,8 @@
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>เครื่องมือนี้ใช้สำหรับอัปเดตรูปภาพไอเท็มในบันทึกการสุ่มของ Zenless Zone Zero
-คลิก "Miyoushe" หรือ "HoYoLAB" ที่มุมซ้ายบน เข้าสู่ระบบ และรอให้ข้อมูลถูกดึงมา หากเข้าสู่ระบบผ่าน HoYoLAB คุณต้องคลิก "รับข้อมูลสำหรับทุกภาษา" ด้วย
-หลังจากดึงข้อมูลแล้ว คุณสามารถบันทึกข้อมูลในภาษาใดก็ได้ลงในฐานข้อมูล หรือส่งออกไปยังโฟลเดอร์
-ยินดีต้อนรับให้ส่งข้อมูลที่ส่งออกไปยังที่เก็บต่อไปนี้:</value>
+คลิก "Miyoushe" หรือ "HoYoLAB" ที่มุมซ้ายบน เข้าสู่ระบบ และรอให้ข้อมูลถูกดึงมา
+หลังจากดึงข้อมูลแล้ว คุณสามารถบันทึกข้อมูลในภาษาใดก็ได้ลงในฐานข้อมูล หรือส่งออกไปยังโฟลเดอร์</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>กล่องเครื่องมือ</value>
@@ -3121,5 +3120,65 @@
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>เป็นเวอร์ชันติดตั้งอยู่แล้วหรือกำลังทำงานบนอุปกรณ์จัดเก็บข้อมูลแบบถอดได้ จึงไม่จำเป็นต้องแปลง</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>นามบัตรดาว</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>ยกเลิกข้อจำกัดขอบเขตการเคลื่อนที่ของเมาส์ใน Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>ผสานไฟล์ดาวน์โหลดล่วงหน้า</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>ผสานไฟล์ดาวน์โหลดล่วงหน้าไว้ในโฟลเดอร์ staging โดยไม่แก้ไขเกมที่ติดตั้งไว้</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>กำลังโหลดเกม...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>เวอร์ชันใหม่แบบเต็ม</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>เฉพาะไฟล์ใหม่</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>เริ่มผสาน</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>กำลังดำเนินงาน</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>การปิดหน้าต่างจะทำให้งานปัจจุบันหยุดชะงัก ดำเนินการต่อหรือไม่</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>ปิดและหยุด</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>ขณะนี้ไม่มีเกมที่ติดตั้งไว้ซึ่งอยู่ในระหว่างดาวน์โหลดล่วงหน้า</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>ไม่มีทรัพยากรดาวน์โหลดล่วงหน้าให้ใช้ในขณะนี้</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>เวอร์ชันที่ติดตั้ง</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>เวอร์ชันดาวน์โหลดล่วงหน้า</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>โหมดการผสาน</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>เขียนแล้ว</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>ความเร็ว</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>เหลืออีก</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>ผสานเสร็จสิ้น</value>
   </data>
 </root>

@@ -1895,9 +1895,8 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>Esta herramienta se utiliza para actualizar las imágenes de objetos en los registros de gacha de Zenless Zone Zero.
-Haga clic en "Miyoushe" o "HoYoLAB" en la esquina superior izquierda, inicie sesión y espere a que se recuperen los datos. Si inicia sesión a través de HoYoLAB, también debe hacer clic en "Obtener datos de todos los idiomas".
-Después de recuperar los datos, puede guardarlos en la base de datos en cualquier idioma o exportarlos a una carpeta.
-Puede enviar los datos exportados al siguiente repositorio:</value>
+Haga clic en "Miyoushe" o "HoYoLAB" en la esquina superior izquierda, inicie sesión y espere a que se recuperen los datos.
+Después de recuperar los datos, puede guardarlos en la base de datos en cualquier idioma o exportarlos a una carpeta.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Caja de herramientas</value>
@@ -3127,5 +3126,65 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>Ya es una versión instalada o se está ejecutando en un dispositivo de almacenamiento extraíble, por lo que no es necesaria la conversión.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Tarjeta de presentación planetaria</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Desbloquear el límite de movimiento del ratón en Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Combinar archivos de predescarga</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Combina los archivos de predescarga en la carpeta staging sin modificar el juego instalado.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Cargando juegos...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Nueva versión completa</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>Solo archivos nuevos</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Iniciar combinación</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Tarea en curso</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Cerrar la ventana interrumpirá la tarea actual. ¿Continuar?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Cerrar e interrumpir</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>Actualmente no hay juegos instalados en predescarga.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>No hay ningún recurso de predescarga disponible.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Versión instalada</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Versión de predescarga</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Modo de combinación</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Escrito</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Velocidad</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Restante</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Combinación completada</value>
   </data>
 </root>

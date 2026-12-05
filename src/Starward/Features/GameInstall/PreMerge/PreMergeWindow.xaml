@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sf:WindowBase x:Class="Starward.Features.GameInstall.PreMerge.PreMergeWindow"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:cc="using:Starward.Controls"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:lang="using:Starward.Language"
+               xmlns:local="using:Starward.Features.GameInstall.PreMerge"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+               xmlns:sf="using:Starward.Features"
+               x:DefaultBindMode="OneWay"
+               mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid"
+          Loaded="RootGrid_Loaded"
+          Unloaded="RootGrid_Unloaded">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <TextBlock Margin="12,0,0,0"
+                   VerticalAlignment="Center"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind lang:Lang.ToolboxSetting_GameInstallExtern, Mode=OneTime}" />
+
+        <Grid Grid.Row="1">
+            <!--  加载中  -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="10"
+                        Visibility="{x:Bind IsLoading}">
+                <ProgressRing Width="32"
+                              Height="32"
+                              IsIndeterminate="True" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PreMergeWindow_Loading, Mode=OneTime}" />
+            </StackPanel>
+
+            <!--  没有可合并的游戏  -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="10"
+                        Visibility="{x:Bind IsEmpty}">
+                <FontIcon FontSize="28"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                          Glyph="&#xE946;" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{x:Bind lang:Lang.PreMergeWindow_NoGames, Mode=OneTime}"
+                           TextWrapping="Wrap" />
+                <InfoBar Title="{x:Bind lang:Lang.Common_Error, Mode=OneTime}"
+                         IsClosable="False"
+                         IsOpen="{x:Bind HasError}"
+                         Message="{x:Bind ErrorMessage}"
+                         Severity="Error" />
+            </StackPanel>
+
+            <!--  正常内容  -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{x:Bind HasSelectedGame}">
+                <StackPanel Padding="24,16,24,24" Spacing="20">
+                    <ComboBox x:Name="ComboBox_Games"
+                              HorizontalAlignment="Stretch"
+                              AutomationProperties.AutomationId="ComboBox_Games"
+                              IsEnabled="{x:Bind CanSelectGame}"
+                              ItemsSource="{x:Bind Games}"
+                              SelectedItem="{x:Bind SelectedGame, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="local:PreMergeGameItem">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="40"
+                                          Height="40"
+                                          CornerRadius="8">
+                                        <cc:CachedImage Width="40"
+                                                        Height="40"
+                                                        CornerRadius="8"
+                                                        Source="{x:Bind Icon, Mode=OneTime, FallbackValue={x:Null}}" />
+                                        <cc:CachedImage Width="20"
+                                                        Height="20"
+                                                        HorizontalAlignment="Right"
+                                                        VerticalAlignment="Bottom"
+                                                        Source="{x:Bind LauncherIcon, Mode=OneTime, FallbackValue={x:Null}}" />
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Name, Mode=OneTime}" />
+                                        <TextBlock FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   Text="{x:Bind LauncherName, Mode=OneTime}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Border Padding="16,12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind lang:Lang.PreMergeWindow_InstalledVersion, Mode=OneTime}" />
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind SelectedInstalledVersion}" />
+                            </StackPanel>
+                            <FontIcon Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      FontSize="12"
+                                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                      Glyph="&#xE76C;" />
+                            <StackPanel Grid.Column="2" Spacing="2">
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind lang:Lang.PreMergeWindow_PredownloadVersion, Mode=OneTime}" />
+                                <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                           Style="{StaticResource BodyStrongTextBlockStyle}"
+                                           Text="{x:Bind SelectedPredownloadVersion}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!--  准备合并  -->
+                    <StackPanel Spacing="16" Visibility="{x:Bind ShowSetup}">
+                        <RadioButtons x:Name="RadioButtons_MergeMode"
+                                      AutomationProperties.AutomationId="RadioButtons_MergeMode"
+                                      Header="{x:Bind lang:Lang.PreMergeWindow_MergeMode, Mode=OneTime}"
+                                      MaxColumns="2"
+                                      SelectedIndex="0">
+                            <RadioButton Content="{x:Bind lang:Lang.PreMergeWindow_MergeFullVersion, Mode=OneTime}" />
+                            <RadioButton Content="{x:Bind lang:Lang.PreMergeWindow_MergeNewFilesOnly, Mode=OneTime}" />
+                        </RadioButtons>
+
+                        <InfoBar Title="{x:Bind lang:Lang.Common_Error, Mode=OneTime}"
+                                 IsClosable="False"
+                                 IsOpen="{x:Bind HasError}"
+                                 Message="{x:Bind ErrorMessage}"
+                                 Severity="Error" />
+
+                        <StackPanel HorizontalAlignment="Right"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                            <Button AutomationProperties.AutomationId="Button_OpenFolder_Setup"
+                                    Click="Button_OpenFolder_Click"
+                                    Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder, Mode=OneTime}"
+                                    Visibility="{x:Bind CanOpenFolder}" />
+                            <Button AutomationProperties.AutomationId="Button_StartMerge"
+                                    Click="Button_StartMerge_Click"
+                                    Content="{x:Bind StartMergeText}"
+                                    IsEnabled="{x:Bind CanStartMerge}"
+                                    Style="{StaticResource AccentButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--  合并中 / 已暂停  -->
+                    <Border Padding="16"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Visibility="{x:Bind ShowProgress}">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontWeight="SemiBold"
+                                           Text="{x:Bind ProgressPhaseText}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="1"
+                                           FontWeight="SemiBold"
+                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                           Text="{x:Bind ProgressPercentText}" />
+                            </Grid>
+                            <ProgressBar IsIndeterminate="{x:Bind IsProgressIndeterminate}"
+                                         Maximum="100"
+                                         Value="{x:Bind ProgressPercent}" />
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind lang:Lang.PreMergeWindow_Written, Mode=OneTime}" />
+                                    <TextBlock Text="{x:Bind ProgressBytesText}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="2">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind lang:Lang.PreMergeWindow_Speed, Mode=OneTime}" />
+                                    <TextBlock Text="{x:Bind ProgressSpeedText}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Spacing="2">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind lang:Lang.PreMergeWindow_Remaining, Mode=OneTime}" />
+                                    <TextBlock Text="{x:Bind ProgressRemainText}" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button AutomationProperties.AutomationId="Button_Pause"
+                                        Click="Button_Pause_Click"
+                                        Content="{x:Bind lang:Lang.DownloadGamePage_Pause, Mode=OneTime}"
+                                        IsEnabled="{x:Bind CanPause}" />
+                                <Button AutomationProperties.AutomationId="Button_Resume"
+                                        Click="Button_Resume_Click"
+                                        Content="{x:Bind lang:Lang.Common_Continue, Mode=OneTime}"
+                                        IsEnabled="{x:Bind CanResume}" />
+                                <Button AutomationProperties.AutomationId="Button_Stop"
+                                        Click="Button_Stop_Click"
+                                        Content="{x:Bind lang:Lang.DownloadGamePage_Stop, Mode=OneTime}"
+                                        IsEnabled="{x:Bind CanStop}" />
+                                <Button AutomationProperties.AutomationId="Button_OpenFolder_Progress"
+                                        Click="Button_OpenFolder_Click"
+                                        Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder, Mode=OneTime}"
+                                        IsEnabled="{x:Bind CanOpenFolder}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!--  已完成  -->
+                    <Border Padding="16"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Visibility="{x:Bind ShowCompleted}">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon VerticalAlignment="Center"
+                                      FontSize="24"
+                                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                      Glyph="&#xE73E;" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                                       Text="{x:Bind lang:Lang.PreMergeWindow_Completed, Mode=OneTime}" />
+                            <Button Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.AutomationId="Button_OpenFolder_Completed"
+                                    Click="Button_OpenFolder_Click"
+                                    Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder, Mode=OneTime}" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+
+</sf:WindowBase>

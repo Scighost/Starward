@@ -37,9 +37,8 @@ internal static class WidgetCardImageRenderer
         {
             throw;
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Render widget card for {Game} failed", definition.Key);
             return null;
         }
     }
@@ -100,11 +99,9 @@ internal static class WidgetCardImageRenderer
                     }
                     catch
                     {
-                        // Cache cleanup is best effort.
                     }
                 }
             }
-            Serilog.Log.Information("Rendered widget card {Path} game={Game} background={Background}", path, definition.Key, background?.Name ?? "fallback");
         }
         catch
         {
@@ -132,9 +129,8 @@ internal static class WidgetCardImageRenderer
             {
                 _device = CanvasDevice.GetSharedDevice();
             }
-            catch (Exception ex)
+            catch
             {
-                Serilog.Log.Warning(ex, "Win2D shared device failed, using software rendering");
                 _device = new CanvasDevice(forceSoftwareRenderer: true);
             }
             return _device;
@@ -173,7 +169,6 @@ internal static class WidgetCardImageRenderer
         }
         catch
         {
-            // Cache cleanup is best effort.
         }
     }
 

@@ -1895,9 +1895,8 @@ Apakah kamu menerima risikonya dan ingin melanjutkan?</value>
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>Alat ini digunakan untuk memperbarui gambar item pada catatan gacha Zenless Zone Zero.
-Klik "Miyoushe" atau "HoYoLAB" di sudut kiri atas, masuk, lalu tunggu data diambil. Jika masuk melalui HoYoLAB, kamu juga perlu mengklik "Ambil Data untuk Semua Bahasa".
-Setelah data diambil, kamu dapat menyimpannya ke basis data dalam bahasa apa pun atau mengekspornya ke folder.
-Kamu dipersilakan mengirimkan data hasil ekspor ke repositori berikut:</value>
+Klik "Miyoushe" atau "HoYoLAB" di sudut kiri atas, masuk, lalu tunggu data diambil.
+Setelah data diambil, kamu dapat menyimpannya ke basis data dalam bahasa apa pun atau mengekspornya ke folder.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Toolbox</value>
@@ -3127,5 +3126,65 @@ Kamu dipersilakan mengirimkan data hasil ekspor ke repositori berikut:</value>
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>Sudah merupakan versi terinstal atau berjalan di perangkat penyimpanan yang dapat dilepas, sehingga tidak perlu konversi.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Kartu Nama Planet</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Buka Batas Pergerakan Mouse di Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Gabungkan file pradownload</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Gabungkan file pradownload ke folder staging tanpa mengubah game yang terpasang.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Memuat game...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Versi baru lengkap</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>Hanya file baru</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Mulai penggabungan</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Tugas sedang berjalan</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Menutup jendela akan menghentikan tugas saat ini. Lanjutkan?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Tutup dan hentikan</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>Tidak ada game terpasang yang sedang dalam pradownload.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>Tidak ada sumber daya pradownload yang tersedia.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Versi terpasang</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Versi pradownload</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Mode penggabungan</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Ditulis</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Kecepatan</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Sisa</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Penggabungan selesai</value>
   </data>
 </root>

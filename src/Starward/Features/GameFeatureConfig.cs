@@ -248,10 +248,10 @@ internal partial class GameFeatureConfig
             nameof(GameLauncherPage),
             nameof(ScreenshotPage),
             //nameof(GachaLogPage),
-            //nameof(GameRecordPage),
+            nameof(GameRecordPage),
             //nameof(SelfQueryPage),
         ],
-        InGameNoticesWindow = false,
+        InGameNoticesWindow = true,
         SupportDailyNote = false,
     };
 

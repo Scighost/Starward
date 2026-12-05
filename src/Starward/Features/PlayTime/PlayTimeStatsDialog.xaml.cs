@@ -214,6 +214,7 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
                 {
                     dayStartHour = 0;
                 }
+                dayStartHour = -dayStartHour;
                 DateTime startTime = DateTimeOffset.FromUnixTimeMilliseconds(session.StartTime)
                                                    .ToLocalTime().DateTime
                                                    .AddHours(dayStartHour);

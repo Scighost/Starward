@@ -66,9 +66,8 @@ internal static class WidgetRenderAssets
         {
             bitmap = CanvasBitmap.LoadAsync(device, path).AsTask().GetAwaiter().GetResult();
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Warning(ex, "Load widget icon {Path} failed", path);
             return null;
         }
 
@@ -107,9 +106,8 @@ internal static class WidgetRenderAssets
         {
             throw;
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Warning(ex, "Download widget artwork {Url} failed", normalizedUrl);
             return null;
         }
         if (path is null)
@@ -124,9 +122,8 @@ internal static class WidgetRenderAssets
         {
             throw;
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Warning(ex, "Load widget artwork {Url} failed", normalizedUrl);
             return null;
         }
     }

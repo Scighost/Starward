@@ -152,6 +152,13 @@ public sealed partial class GameRecordPage : PageBase
             // 绝区零战绩图片
             Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/bc8f0b7384b306c80f2a1fcca9f3d14b_8590605504999484795.png"));
         }
+        else if (CurrentGameBiz.Game is GameBiz.hyg)
+        {
+            NavigationViewItem_BattleChronicle.Visibility = Visibility.Visible;
+            TextBlock_BattleChronicle.Text = Lang.GameRecordPage_PlanetCard;
+            // 星布谷地图片
+            Image_BattleChronicle.Source = new BitmapImage(new("ms-appx:///Assets/Image/3c983a1795a9f320a12db400a67eace6_7094384988331320602.png"));
+        }
     }
 
 
@@ -245,10 +252,12 @@ public sealed partial class GameRecordPage : PageBase
             (true, GameBiz.hk4e) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=2",
             (true, GameBiz.hkrpg) => "https://act.hoyolab.com/app/community-game-records-sea/m.html?gid=6",
             (true, GameBiz.nap) => "https://act.hoyolab.com/app/zzz-game-record/m.html?gid=8",
+            (true, GameBiz.hyg) => "https://act.hoyolab.com/app/hyg-game-record/index.html?game_id=10",
             (false, GameBiz.bh3) => "https://act.mihoyo.com/app/mihoyo-bh3-game-record/index.html?game_id=1",
             (false, GameBiz.hk4e) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=2",
             (false, GameBiz.hkrpg) => "https://webstatic.mihoyo.com/app/community-game-records/?game_id=6",
             (false, GameBiz.nap) => "https://act.mihoyo.com/app/mihoyo-zzz-game-record/m.html?game_id=8",
+            (false, GameBiz.hyg) => "https://act.mihoyo.com/app/hyg-game-record/index.html?game_id=10",
             _ => null,
         };
     }

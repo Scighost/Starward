@@ -1,4 +1,4 @@
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Display;
@@ -39,7 +39,7 @@ internal class ScreenCaptureService
 
     private ConcurrentDictionary<nint, ScreenCaptureContext> _captureContexts = new();
 
-    private static SemaphoreSlim _encodeSlim = new(1);
+    private static SemaphoreSlim _encodeSlim = new(1, 1);
 
 
     public ScreenCaptureService(ILogger<ScreenCaptureService> logger)

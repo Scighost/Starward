@@ -309,6 +309,12 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    public static bool FreePlanetClipCursor
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
 
     #endregion
 

@@ -210,6 +210,9 @@ public sealed partial class GameNoticeWindow : WindowBase
                                     } else if (rule.style.fontFamily.includes("rpg")) {
                                         let src = rule.style.getPropertyValue("src").replace("http://127.0.0.1:1221/font", "https://sdk.mihoyo.com/hkrpg/fonts");
                                         rule.style.setProperty("src", src);
+                                    } else if (rule.style.fontFamily.includes("hyg")) {
+                                        let src = rule.style.getPropertyValue("src").replace("http://127.0.0.1:1221/font", "https://sdk.mihoyo.com/hyg/fonts");
+                                        rule.style.setProperty("src", src);
                                     }
                                 }
                             }

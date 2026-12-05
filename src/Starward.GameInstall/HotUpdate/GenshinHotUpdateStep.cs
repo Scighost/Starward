@@ -300,7 +300,11 @@ internal class GenshinHotUpdateStep : StepBase
         }
 
         List<DownloadItem> downloadItems = new();
-        await Parallel.ForEachAsync(patchItems, cancellation, async (item, token) =>
+        await Parallel.ForEachAsync(patchItems, new ParallelOptions
+        {
+            MaxDegreeOfParallelism = Math.Max(1, _context.DownloadParallelism),
+            CancellationToken = cancellation,
+        }, async (item, token) =>
         {
             if (item.RemoteName.Contains("Chinese/") || item.RemoteName.Contains("English(US)/") || item.RemoteName.Contains("Japanese/") || item.RemoteName.Contains("Korean/"))
             {
@@ -363,7 +367,7 @@ internal class GenshinHotUpdateStep : StepBase
         _context.ProgressDisplay = ProgressDisplay.NetworkBytes | ProgressDisplay.NetworkSpeed;
         _context.Step = RunnerStep.Downloading;
 
-        await _polly.ForEachAsync(_downloadItems, cancellation, async (item, token) =>
+        await _polly.ForEachAsync(_downloadItems, _context.DownloadParallelism, cancellation, async (item, token) =>
         {
             if (item.IsFinished)
             {

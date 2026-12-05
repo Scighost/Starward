@@ -103,7 +103,7 @@ internal class PackageRepairStep : PackageStepBase
 
             Lock _lock = new();
             List<PkgVersionItem> list = new();
-            await _polly.ForEachAsync(_pkgItems, cancellation, async (item, token) =>
+            await _polly.ForEachAsync(_pkgItems, _context.DownloadParallelism, cancellation, async (item, token) =>
             {
                 if (!item.IsFinished)
                 {
@@ -134,7 +134,7 @@ internal class PackageRepairStep : PackageStepBase
         _context.NetworkTotalBytes = _repairPkgItems.Sum(x => x.FileSize);
         _context.StorageTotalBytes = _repairPkgItems.Sum(x => x.FileSize);
         _logger.LogInformation("Start downloading {count} repair files, total: {totalSize} bytes.", _repairPkgItems.Count, _context.NetworkTotalBytes);
-        await _polly.ForEachAsync(_repairPkgItems, cancellation, async (item, token) =>
+        await _polly.ForEachAsync(_repairPkgItems, _context.DownloadParallelism, cancellation, async (item, token) =>
         {
             if (item.IsFinished)
             {

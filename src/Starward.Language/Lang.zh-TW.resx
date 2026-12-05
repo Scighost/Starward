@@ -1895,9 +1895,8 @@
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>這個工具用於更新《絕區零》抽卡紀錄的物品圖片資料。
-點選左上方的「米遊社」或是「HoYoLAB」並登入，等候擷取資料。如果使用 HoYoLAB 登入，還需要點選「擷取所有語言的資料」。
-擷取資料後，可以選擇任意語言的資料儲存到資料庫或是匯出到資料庫。
-歡迎將匯出的資料傳送到以下倉庫：</value>
+點選左上方的「米遊社」或是「HoYoLAB」並登入，等候擷取資料。
+擷取資料後，可以選擇任意語言的資料儲存到資料庫或是匯出到資料夾。</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>工具箱</value>
@@ -3127,5 +3126,65 @@
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>已是安裝版或執行於可移除式儲存裝置，無需轉換。</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>星球名片</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>解除星布谷地滑鼠移動範圍限制</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>合併預下載檔案</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>將預下載檔案合併到已安裝遊戲的 staging 資料夾</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>正在載入遊戲...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>完整新版本</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>僅新增檔案</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>開始合併</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>任務正在進行</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>關閉視窗會中斷目前的任務，是否繼續？</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>關閉並中斷</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>目前沒有已安裝且處於預下載的遊戲。</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>目前沒有預下載資源。</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>已安裝版本</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>預下載版本</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>合併方式</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>已寫入</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>剩餘</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>合併完成</value>
   </data>
 </root>
