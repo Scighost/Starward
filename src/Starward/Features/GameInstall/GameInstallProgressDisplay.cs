@@ -15,6 +15,7 @@ internal static class GameInstallProgressDisplay
         GameInstallOperation.Update => Lang.LauncherPage_UpdateGame,
         GameInstallOperation.Repair => Lang.LauncherPage_RepairGame,
         GameInstallOperation.Predownload => Lang.LauncherPage_PreInstall,
+        GameInstallOperation.PreMerge => Lang.ToolboxSetting_GameInstallExtern,
         _ => "",
     };
 

@@ -7,6 +7,7 @@ using Starward.Core.GameRecord.Genshin.StygianOnslaught;
 using Starward.Core.GameRecord.Genshin.TravelersDiary;
 using Starward.Core.GameRecord.Genshin.Widget;
 using Starward.Core.GameRecord.HoyolabWidget;
+using Starward.Core.GameRecord.Planet;
 using Starward.Core.GameRecord.StarRail.ApocalypticShadow;
 using Starward.Core.GameRecord.StarRail.ChallengePeak;
 using Starward.Core.GameRecord.StarRail.DailyNote;
@@ -64,6 +65,7 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(miHoYoApiWrapper<StarRailWidgetAvatarList>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ZZZWidgetAvatarBackground>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<HoyolabWidgetResourceListResponse>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<PlanetBasicInfo>))]
 [JsonSerializable(typeof(HoyolabWidgetResourceListRequest))]
 [JsonSerializable(typeof(DateTimeObjectJsonConverter.DateTimeObject))]
 internal partial class GameRecordJsonContext : JsonSerializerContext

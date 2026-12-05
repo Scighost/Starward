@@ -1895,9 +1895,8 @@ Do you accept the risk and continue to use it?</value>
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>This tool is used to update item images in Zenless Zone Zero gacha records.
-Click "Miyoushe" or "HoYoLAB" in the top left corner, log in, and wait for the data to be retrieved. If logging in via HoYoLAB, you also need to click "Fetch Data for All Languages".
-After retrieving the data, you can save it to the database in any language or export it to a folder.
-You are welcome to submit the exported data to the following repository:</value>
+Click "Miyoushe" or "HoYoLAB" in the top left corner, log in, and wait for the data to be retrieved.
+After retrieving the data, you can save it to the database in any language or export it to a folder.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Toolbox</value>
@@ -3127,5 +3126,65 @@ You are welcome to submit the exported data to the following repository:</value>
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>It is already an installed version or running on a removable storage device, so no conversion is needed.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Planet Card</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Unlock Petit Planet Mouse Movement Range Limit</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Merge pre-download files</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Merge pre-download files into the staging folder without modifying the installed game.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Loading games...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Full new version</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>New files only</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Start merge</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Task is running</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Closing the window will interrupt the current task. Continue?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Close and interrupt</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>No installed games are currently in pre-download.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>No pre-download resource is available.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Installed version</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Pre-download version</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Merge mode</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Written</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Merge completed</value>
   </data>
 </root>

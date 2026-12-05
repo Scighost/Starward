@@ -454,8 +454,6 @@ internal static class WidgetCardPainter
         }
 
         const float chipHeight = 36f;
-        // Membership and daily engagement sit 2 design px lower than the
-        // original layout.
         const float chipBottom = 345f + (2f * S);
         const float iconSize = 24f;
         const float padX = 6f;

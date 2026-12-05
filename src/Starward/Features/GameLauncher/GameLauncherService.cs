@@ -19,6 +19,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Vanara.PInvoke;
 
 namespace Starward.Features.GameLauncher;
 
@@ -593,6 +594,10 @@ internal partial class GameLauncherService
                     {
                         sb.Append(" login_storage_type=local");
                     }
+                    if (gameId.GameBiz.IsGlobalServer())
+                    {
+                        sb.Append(" login_third_party=email");
+                    }
                 }
             }
         }
@@ -664,6 +669,58 @@ internal partial class GameLauncherService
 
 
     #endregion
+
+
+
+    #region Free Planet Clip Cursor
+
+
+    private static SemaphoreSlim _planetClipCursorSemaphoreSlim = new(1, 1);
+
+
+    public static bool AutoFreePlanetClipCursor { get; set; } = AppConfig.FreePlanetClipCursor;
+
+
+    public static async void FreePlanetClipCursor()
+    {
+        if (!_planetClipCursorSemaphoreSlim.Wait(0))
+        {
+            return;
+        }
+        try
+        {
+            var ps = Process.GetProcessesByName("PetitPlanet");
+            if (ps.Length is 0)
+            {
+                return;
+            }
+            var p = ps[0];
+            while (AutoFreePlanetClipCursor && !p.HasExited)
+            {
+                if (User32.GetForegroundWindow() == p.MainWindowHandle && User32.GetClipCursor(out var rect))
+                {
+                    if (rect.Width > 0 && rect.Height > 0)
+                    {
+                        User32.ClipCursor(null);
+                    }
+                }
+                await Task.Delay(100).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _planetClipCursorSemaphoreSlim.Release();
+        }
+    }
+
+
+
+    #endregion
+
 
 
 }

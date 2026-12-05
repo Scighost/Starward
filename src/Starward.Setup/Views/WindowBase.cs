@@ -2,7 +2,6 @@
 using Aprillz.MewUI.Controls;
 using Starward.Setup.Locale;
 using System.Diagnostics;
-using System.Resources;
 using Vanara.PInvoke;
 
 namespace Starward.Setup.Views;
@@ -185,10 +184,13 @@ public class WindowBase : Window
         }
         try
         {
+            bool killed = false;
             foreach (Process p in Process.GetProcessesByName("WidgetService"))
             {
                 p.Kill();
+                killed = true;
             }
+            await Task.Delay(500);
         }
         catch { }
         var ps = Process.GetProcessesByName("Starward").Where(p => p.Id != Environment.ProcessId).Where(x => x.MainModule?.FileName.StartsWith(baseFolder ?? "") ?? true);

@@ -272,6 +272,25 @@
                                       OffContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices}"
                                       OnContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices}" />
 
+                        <!--  解除星布谷地鼠标边界限制  -->
+                        <StackPanel x:Name="StackPanel_FreeClipCursor"
+                                    Margin="0,-12,0,0"
+                                    Orientation="Horizontal"
+                                    Spacing="12"
+                                    Visibility="Collapsed">
+                            <ToggleSwitch IsOn="{x:Bind PlanetClipCorsor, Mode=TwoWay}"
+                                          OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary}"
+                                          OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary}" />
+                            <HyperlinkButton Margin="0,0,0,-2"
+                                             Padding="4"
+                                             NavigateUri="https://starward.scighost.com/docs/features/planet-clipcursor"
+                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                <FontIcon FontSize="16"
+                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                          Glyph="&#xE946;"
+                                          IsTextScaleFactorEnabled="False" />
+                            </HyperlinkButton>
+                        </StackPanel>
                     </StackPanel>
                 </FlipViewItem>
 

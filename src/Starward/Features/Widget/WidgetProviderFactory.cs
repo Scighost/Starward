@@ -51,7 +51,6 @@ internal sealed class WidgetProviderFactory<T> : IClassFactory
         }
         catch (Exception ex)
         {
-            Serilog.Log.Error(ex, "WidgetProviderFactory.CreateInstance failed");
             return Marshal.GetHRForException(ex);
         }
         finally

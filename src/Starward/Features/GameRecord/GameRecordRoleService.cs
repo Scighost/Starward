@@ -6,6 +6,7 @@ using Starward.Core.Passport;
 using Starward.Features.Database;
 using Starward.Features.GameRecord.BH3;
 using Starward.Features.GameRecord.Genshin;
+using Starward.Features.GameRecord.Planet;
 using Starward.Features.GameRecord.StarRail;
 using Starward.Features.GameRecord.ZZZ;
 using Starward.Features.Passport;
@@ -30,6 +31,8 @@ internal class GameRecordRoleService : GameRecordServiceBase
 
     private readonly GameRecordZZZService _zzzService;
 
+    private readonly GameRecordPlanetService _planetService;
+
 
 
     public GameRecordRoleService(IServiceProvider serviceProvider) : base(serviceProvider)
@@ -39,6 +42,7 @@ internal class GameRecordRoleService : GameRecordServiceBase
         _genshinService = serviceProvider.GetRequiredService<GameRecordGenshinService>();
         _starRailService = serviceProvider.GetRequiredService<GameRecordStarRailService>();
         _zzzService = serviceProvider.GetRequiredService<GameRecordZZZService>();
+        _planetService = serviceProvider.GetRequiredService<GameRecordPlanetService>();
     }
 
 
@@ -57,6 +61,7 @@ internal class GameRecordRoleService : GameRecordServiceBase
             GameBiz.hk4e => _genshinService.GetGameRolesAsync(gameBiz, cookie, cancellationToken),
             GameBiz.hkrpg => _starRailService.GetGameRolesAsync(gameBiz, cookie, cancellationToken),
             GameBiz.nap => _zzzService.GetGameRolesAsync(gameBiz, cookie, cancellationToken),
+            GameBiz.hyg => _planetService.GetGameRolesAsync(gameBiz, cookie, cancellationToken),
             _ => throw new NotSupportedException($"GameBiz '{gameBiz}' is not supported."),
         };
     }

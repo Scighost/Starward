@@ -40,9 +40,8 @@ public sealed class WidgetProvider : IWidgetProvider
         {
             _dataService ??= AppConfig.GetService<WidgetDataService>();
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Widget data service initialization failed");
         }
         _dispatcherQueue ??= DispatcherQueue.GetForCurrentThread();
         RestoreWidgets();
@@ -55,15 +54,12 @@ public sealed class WidgetProvider : IWidgetProvider
         WidgetComServer.ResetTimer();
         if (widgetContext is null || string.IsNullOrEmpty(widgetContext.Id))
         {
-            Serilog.Log.Warning("CreateWidget called without a context");
             return;
         }
         if (!IsSupportedDefinition(widgetContext.DefinitionId))
         {
-            Serilog.Log.Warning("CreateWidget ignored: unsupported definition '{Definition}'", widgetContext.DefinitionId);
             return;
         }
-        Serilog.Log.Information("CreateWidget id={Id} definition={Definition} size={Size}", widgetContext.Id, widgetContext.DefinitionId, widgetContext.Size);
         EnsureLanguage();
 
         // A new widget starts unconfigured: the setup card asks for a game and
@@ -81,7 +77,6 @@ public sealed class WidgetProvider : IWidgetProvider
     public void DeleteWidget(string widgetId, string customState)
     {
         WidgetComServer.ResetTimer();
-        Serilog.Log.Information("DeleteWidget id={Id}", widgetId);
         lock (_lock)
         {
             _widgets.Remove(widgetId);
@@ -102,10 +97,8 @@ public sealed class WidgetProvider : IWidgetProvider
         }
         if (!IsSupportedDefinition(widgetContext.DefinitionId))
         {
-            Serilog.Log.Warning("Activate ignored: unsupported definition '{Definition}'", widgetContext.DefinitionId);
             return;
         }
-        Serilog.Log.Information("Activate id={Id} definition={Definition} size={Size}", widgetContext.Id, widgetContext.DefinitionId, widgetContext.Size);
         bool languageChanged = EnsureLanguage();
 
         WidgetState state;
@@ -134,7 +127,6 @@ public sealed class WidgetProvider : IWidgetProvider
         Push(state, payload);
         if (payload.IsCard && IsCardUpdateFresh(state))
         {
-            Serilog.Log.Information("Activate id={Id}: card was updated less than {Seconds}s ago, skip refresh", state.Id, CardUpdateInterval.TotalSeconds);
             return;
         }
         // Refresh without clearing the card so the previous content stays
@@ -147,7 +139,6 @@ public sealed class WidgetProvider : IWidgetProvider
     public void Deactivate(string widgetId)
     {
         WidgetComServer.ResetTimer();
-        Serilog.Log.Information("Deactivate id={Id}", widgetId);
     }
 
 
@@ -166,13 +157,11 @@ public sealed class WidgetProvider : IWidgetProvider
         }
         if (!IsSupportedDefinition(context.DefinitionId))
         {
-            Serilog.Log.Warning("OnActionInvoked ignored: unsupported definition '{Definition}'", context.DefinitionId);
             return;
         }
         string verb = actionInvokedArgs.Verb ?? "";
         string rawData = actionInvokedArgs.Data ?? "";
         string data = NormalizeActionData(rawData);
-        Serilog.Log.Information("OnActionInvoked id={Id} verb={Verb} data={Data} normalized={Normalized}", context.Id, verb, rawData, data);
         EnsureLanguage();
 
         WidgetState? state;
@@ -182,7 +171,6 @@ public sealed class WidgetProvider : IWidgetProvider
         }
         if (state is null)
         {
-            Serilog.Log.Warning("OnActionInvoked ignored: unknown widget {Id}", context.Id);
             return;
         }
 
@@ -195,7 +183,6 @@ public sealed class WidgetProvider : IWidgetProvider
             }
             if (!GameWidgetDefinition.TryGet(gameKey, out GameWidgetDefinition definition))
             {
-                Serilog.Log.Warning("selectGame ignored: unknown game '{Game}'", gameKey);
                 PushSetup(state);
                 return;
             }
@@ -235,9 +222,8 @@ public sealed class WidgetProvider : IWidgetProvider
             {
                 Process.Start(new ProcessStartInfo(AppConfig.StarwardExecutePath) { UseShellExecute = true });
             }
-            catch (Exception ex)
+            catch
             {
-                Serilog.Log.Error(ex, "Open Starward from widget failed");
             }
         }
         else if (string.Equals(verb, WidgetActionVerbs.OpenGameRecord, StringComparison.Ordinal))
@@ -292,7 +278,6 @@ public sealed class WidgetProvider : IWidgetProvider
         role = ResolveRole(definition, state.RoleBiz, state.RoleUid);
         if (role is null)
         {
-            Serilog.Log.Warning("Widget {Id} account {Biz}/{Uid} no longer exists", state.Id, state.RoleBiz, state.RoleUid);
             return false;
         }
         return true;
@@ -342,7 +327,6 @@ public sealed class WidgetProvider : IWidgetProvider
         {
             return;
         }
-        Serilog.Log.Information("OnWidgetContextChanged id={Id} definition={Definition} size={Size}", context.Id, context.DefinitionId, context.Size);
         bool languageChanged = EnsureLanguage();
 
         WidgetState? state;
@@ -404,7 +388,6 @@ public sealed class WidgetProvider : IWidgetProvider
     {
         if (!long.TryParse(data, NumberStyles.Integer, CultureInfo.InvariantCulture, out long uid) || uid <= 0)
         {
-            Serilog.Log.Warning("selectAccount ignored: '{Data}' is not a uid", data);
             return;
         }
         if (_dataService is null)
@@ -420,7 +403,6 @@ public sealed class WidgetProvider : IWidgetProvider
         }
         if (!GameWidgetDefinition.TryGet(gameKey, out GameWidgetDefinition definition))
         {
-            Serilog.Log.Warning("selectAccount ignored: no game selected");
             return;
         }
 
@@ -429,14 +411,12 @@ public sealed class WidgetProvider : IWidgetProvider
         {
             role = _dataService.GetRoles(definition).FirstOrDefault(x => x.Uid == uid);
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Find widget account failed for {Game} uid={Uid}", gameKey, uid);
             return;
         }
         if (role is null)
         {
-            Serilog.Log.Warning("selectAccount ignored: uid={Uid} not found for {Game}", uid, gameKey);
             PushSetup(state);
             return;
         }
@@ -460,7 +440,6 @@ public sealed class WidgetProvider : IWidgetProvider
         try
         {
             var infos = WidgetManager.GetDefault().GetWidgetInfos();
-            Serilog.Log.Information("GetWidgetInfos returned {Count} widget(s)", infos?.Length ?? 0);
             if (infos is null)
             {
                 return;
@@ -473,7 +452,6 @@ public sealed class WidgetProvider : IWidgetProvider
                 }
                 if (!IsSupportedDefinition(info.WidgetContext.DefinitionId))
                 {
-                    Serilog.Log.Information("Skipped restored widget {Id} with unsupported definition '{Definition}'", info.WidgetContext.Id, info.WidgetContext.DefinitionId);
                     continue;
                 }
                 lock (_lock)
@@ -485,13 +463,11 @@ public sealed class WidgetProvider : IWidgetProvider
                     var state = new WidgetState(info.WidgetContext.Id, info.WidgetContext.DefinitionId ?? "");
                     state.RestoreCustomState(info.CustomState);
                     _widgets[state.Id] = state;
-                    Serilog.Log.Information("Restored widget id={Id} definition={Definition} game={Game} biz={Biz} uid={Uid}", state.Id, state.DefinitionId, state.GameKey, state.RoleBiz, state.RoleUid);
                 }
             }
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "GetWidgetInfos failed");
         }
     }
 
@@ -545,7 +521,6 @@ public sealed class WidgetProvider : IWidgetProvider
             {
                 if (state.IsCurrentVersion(version))
                 {
-                    Serilog.Log.Warning("Widget account {Biz}/{Uid} no longer exists for {Game}", roleBiz, roleUid, definition.Key);
                     PushSetup(state);
                 }
                 return;
@@ -559,9 +534,8 @@ public sealed class WidgetProvider : IWidgetProvider
             state.LastBackgroundId = payload.BackgroundId;
             Push(state, payload, isNewCard: true);
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Refresh widget {Id} failed", state.Id);
             if (state.IsCurrentVersion(version))
             {
                 Push(state, WidgetDataService.BuildMessage(definition.Title, Lang.Widget_DailyNoteUnavailable));
@@ -610,9 +584,8 @@ public sealed class WidgetProvider : IWidgetProvider
             }
             Push(state, _dataService.BuildSetup(game, roles));
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Build widget setup failed for {Id}", state.Id);
             Push(state, WidgetDataService.BuildMessage(LocalizedDisplayName, Lang.Widget_DailyNoteUnavailable, placeholder: true));
         }
     }
@@ -663,11 +636,9 @@ public sealed class WidgetProvider : IWidgetProvider
             {
                 state.LastCardUpdateTimestamp = Environment.TickCount64;
             }
-            Serilog.Log.Information("UpdateWidget id={Id} definition={Definition} template={TemplateLength} data={DataLength}", state.Id, state.DefinitionId, payload.Template.Length, payload.Data.Length);
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "UpdateWidget {Id} failed", state.Id);
         }
     }
 
@@ -692,7 +663,6 @@ public sealed class WidgetProvider : IWidgetProvider
         if (changed)
         {
             WidgetTemplate.InvalidateCache();
-            Serilog.Log.Information("Widget language changed to {Language}", configured ?? "system");
         }
         // Always apply the culture to the calling thread: pooled threads can
         // keep the culture they were created with.

@@ -50,7 +50,7 @@ internal class PackagePredownloadStep : PackageStepBase
         _context.NetworkTotalBytes = _packageFiles.Sum(x => x.Size);
         _logger.LogInformation("Start downloading {count} package files, total: {totalSize} bytes.", _packageFiles.Count, _context.NetworkTotalBytes);
 
-        await _polly.ForEachAsync(_packageFiles, cancellation, async (item, token) =>
+        await _polly.ForEachAsync(_packageFiles, _context.DownloadParallelism, cancellation, async (item, token) =>
         {
             string path = Path.Combine(_context.InstallPath, Helper.GetUrlFileName(item.Url));
             await DownloadFileAndVerifyAsync(path, item.Url, item.Size, item.MD5, token).ConfigureAwait(false);

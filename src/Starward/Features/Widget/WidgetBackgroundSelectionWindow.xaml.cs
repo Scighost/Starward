@@ -163,11 +163,10 @@ public sealed partial class WidgetBackgroundSelectionWindow : WindowBase
         {
             // The window was closed or another selection started.
         }
-        catch (Exception ex)
+        catch
         {
             if (ReferenceEquals(_loadCancellationTokenSource, cancellationTokenSource))
             {
-                Serilog.Log.Error(ex, "Load widget background images failed");
                 HasError = true;
                 ErrorMessage = Lang.Widget_FailedToLoadBackgroundImages;
             }
@@ -216,9 +215,8 @@ public sealed partial class WidgetBackgroundSelectionWindow : WindowBase
             WidgetProvider.UpdateBackgrounds(_state, ids);
             Close();
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Save widget background images failed");
         }
     }
 

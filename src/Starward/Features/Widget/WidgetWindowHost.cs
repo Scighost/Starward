@@ -26,7 +26,6 @@ internal static class WidgetWindowHost
             string? webUrl = GameRecordPage.GetBattleChronicleWebUrl(role);
             if (string.IsNullOrWhiteSpace(webUrl))
             {
-                Serilog.Log.Warning("No battle chronicle url for {Biz}/{Uid}", role.GameBiz, role.Uid);
                 return;
             }
 
@@ -44,9 +43,8 @@ internal static class WidgetWindowHost
             });
             window.Activate();
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Open widget battle record window failed");
         }
     }
 
@@ -60,9 +58,8 @@ internal static class WidgetWindowHost
             window.SetWidget(state, role);
             window.Activate();
         }
-        catch (Exception ex)
+        catch
         {
-            Serilog.Log.Error(ex, "Open widget background settings window failed");
         }
     }
 

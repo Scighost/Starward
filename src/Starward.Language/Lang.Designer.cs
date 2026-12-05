@@ -3188,6 +3188,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Unlock Petit Planet Mouse Movement Range Limit 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Use Version Poster 的本地化字符串。
         /// </summary>
         public static string GameLauncherSettingDialog_UseVersionPoster {
@@ -3402,6 +3411,15 @@ namespace Starward.Language {
         public static string GameRecordPage_AnomalyArbitration {
             get {
                 return ResourceManager.GetString("GameRecordPage_AnomalyArbitration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Planet Card 的本地化字符串。
+        /// </summary>
+        public static string GameRecordPage_PlanetCard {
+            get {
+                return ResourceManager.GetString("GameRecordPage_PlanetCard", resourceCulture);
             }
         }
         
@@ -6174,6 +6192,150 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Closing the window will interrupt the current task. Continue? 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmContent {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Close and interrupt 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmPrimary {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Task is running 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmTitle {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge completed 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Completed {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Completed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Installed version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_InstalledVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_InstalledVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Loading games... 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Loading {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Full new version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeFullVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeFullVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge mode 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeMode {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 New files only 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeNewFilesOnly {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeNewFilesOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No installed games are currently in pre-download. 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_NoGames {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_NoGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No pre-download resource is available. 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_PredownloadNotAvailable {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_PredownloadNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Pre-download version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_PredownloadVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_PredownloadVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Remaining 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Remaining {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Remaining", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Speed 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Speed {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Speed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Start merge 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_StartMerge {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_StartMerge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Written 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Written {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Written", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Score: 的本地化字符串。
         /// </summary>
         public static string PureFictionPage_Score {
@@ -8055,6 +8217,24 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Merge pre-download files 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_GameInstallExtern {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_GameInstallExtern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge pre-download files into the staging folder without modifying the installed game. 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_GameInstallExternDescription {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_GameInstallExternDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Image Viewer 的本地化字符串。
         /// </summary>
         public static string ToolboxSetting_ImageViewer {
@@ -8976,9 +9156,8 @@ namespace Starward.Language {
         
         /// <summary>
         ///   查找类似 This tool is used to update item images in Zenless Zone Zero gacha records.
-        ///Click &quot;Miyoushe&quot; or &quot;HoYoLAB&quot; in the top left corner, log in, and wait for the data to be retrieved. If logging in via HoYoLAB, you also need to click &quot;Fetch Data for All Languages&quot;.
-        ///After retrieving the data, you can save it to the database in any language or export it to a folder.
-        ///You are welcome to submit the exported data to the following repository: 的本地化字符串。
+        ///Click &quot;Miyoushe&quot; or &quot;HoYoLAB&quot; in the top left corner, log in, and wait for the data to be retrieved.
+        ///After retrieving the data, you can save it to the database in any language or export it to a folder. 的本地化字符串。
         /// </summary>
         public static string ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide {
             get {

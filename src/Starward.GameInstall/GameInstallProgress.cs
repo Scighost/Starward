@@ -13,6 +13,8 @@ public class GameInstallProgress
 
     public GameInstallOperation Operation { get; set; }
 
+    public GameInstallMergeMode MergeMode { get; set; }
+
     public AudioLanguage AudioLanguage { get; set; }
 
     public string CategoryScenario { get; set; }
@@ -86,6 +88,7 @@ public class GameInstallProgress
             GameId = ctx.GameId,
             InstallPath = ctx.InstallPath,
             Operation = ctx.Operation,
+            MergeMode = ctx.MergeMode,
             AudioLanguage = ctx.AudioLanguage,
             Timestamp = ctx.Timestamp,
             CurrentStep = ctx.CurrentStep,
@@ -117,6 +120,7 @@ public class GameInstallProgress
             GameId = new GameId { Id = dto.GameId.GameId, GameBiz = dto.GameId.GameBiz },
             InstallPath = dto.InstallPath,
             Operation = (GameInstallOperation)dto.Operation,
+            MergeMode = (GameInstallMergeMode)dto.MergeMode,
             AudioLanguage = (AudioLanguage)dto.AudioLanguage,
             CategoryScenario = dto.CategoryScenario,
             Timestamp = dto.Timestamp,
@@ -171,6 +175,7 @@ public class GameInstallProgress
             HardLinkBytes = HardLinkBytes,
             NetworkDownloadSpeed = NetworkDownloadSpeed,
             RemainTimeSeconds = RemainTimeSeconds,
+            MergeMode = (int)MergeMode,
         };
     }
 

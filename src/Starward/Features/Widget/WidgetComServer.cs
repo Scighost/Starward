@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.Logging;
+using System;
 using System.Threading;
 using Vanara.PInvoke;
 
@@ -56,20 +57,17 @@ internal static class WidgetComServer
 
         try
         {
-            // Build the service provider once so Serilog is configured before
-            // the provider writes its first diagnostic message.
-            AppConfig.GetLogger<WidgetProvider>();
+            // Build the service provider once so initialization errors are reported here.
+            AppConfig.GetService<ILoggerFactory>();
         }
         catch (Exception ex)
         {
-            Serilog.Log.Error(ex, "Widget provider service initialization failed");
+            Serilog.Log.Error("Widget provider service initialization failed: {Error}", WidgetLog.Describe(ex));
         }
-        Serilog.Log.Information("Widget provider process starting, pid={Pid}", Environment.ProcessId);
         try
         {
             var factory = new WidgetProviderFactory<WidgetProvider>();
             HRESULT hr = Ole32.CoRegisterClassObject(in Clsid, factory, Ole32.CLSCTX.CLSCTX_LOCAL_SERVER, Ole32.REGCLS.REGCLS_MULTIPLEUSE, out uint cookie);
-            Serilog.Log.Information("CoRegisterClassObject hr=0x{Hr:X8} cookie={Cookie}", hr.Code, cookie);
             hr.ThrowIfFailed();
             lock (_idleLock)
             {
@@ -81,7 +79,7 @@ internal static class WidgetComServer
         }
         catch (Exception ex)
         {
-            Serilog.Log.Error(ex, "Widget COM server failed");
+            Serilog.Log.Error("Widget COM server failed: {Error}", WidgetLog.Describe(ex));
             return false;
         }
     }
@@ -116,7 +114,6 @@ internal static class WidgetComServer
             _idleTimer?.Dispose();
             _idleTimer = null;
         }
-        Serilog.Log.Information("No widget request for {Minutes} minutes, exiting", IdleTimeout.TotalMinutes);
         // Process termination unregisters the COM class object. CoRevokeClassObject
         // cannot be called from this pool thread because it was registered on the
         // UI apartment.

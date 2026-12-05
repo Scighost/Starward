@@ -23,7 +23,7 @@ internal class GameInstallService
 
     private readonly HoYoPlayService _hoYoPlayService;
 
-    private readonly SemaphoreSlim _getProgressSemaphore = new(1);
+    private readonly SemaphoreSlim _getProgressSemaphore = new(1, 1);
 
 
     public GameInstallService(ILogger<GameInstallService> logger, HoYoPlayService hoYoPlayService)
@@ -60,6 +60,10 @@ internal class GameInstallService
                 {
                     foreach (GameInstallProgressDTO? item in list.List)
                     {
+                        if (item.Operation is (int)GameInstallOperation.PreMerge)
+                        {
+                            continue;
+                        }
                         AddOrUpdateTask(item);
                     }
                 }

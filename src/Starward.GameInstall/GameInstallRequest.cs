@@ -23,6 +23,8 @@ public class GameInstallRequest
 
     public List<string> CutsceneBlockList { get; set; }
 
+    public GameInstallMergeMode MergeMode { get; set; }
+
 
     internal GameInstallContext ToContext()
     {
@@ -34,7 +36,8 @@ public class GameInstallRequest
             Operation = Operation,
             CategoryScenario = CategoryScenario ?? Core.HoYoPlay.CategoryScenario.CATEGORY_SCENARIO_FULL,
             AudioLanguage = AudioLanguage,
-            CutsceneBlockList = CutsceneBlockList
+            CutsceneBlockList = CutsceneBlockList,
+            MergeMode = MergeMode,
         };
     }
 
@@ -59,6 +62,7 @@ public class GameInstallRequest
                 Stoken = dto.Passport.Stoken,
             },
             CutsceneBlockList = dto.CutsceneBlockList.ToList(),
+            MergeMode = (GameInstallMergeMode)dto.MergeMode,
         };
     }
 
@@ -87,6 +91,7 @@ public class GameInstallRequest
                 Mid = PassportUserInfo.Mid,
                 Stoken = PassportUserInfo.Stoken,
             },
+            MergeMode = (int)MergeMode,
         };
         if (CutsceneBlockList is not null)
         {

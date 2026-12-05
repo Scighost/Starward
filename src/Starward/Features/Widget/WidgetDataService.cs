@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Starward.Core;
 using Starward.Core.GameRecord;
 using Starward.Core.GameRecord.Widget;
@@ -31,17 +30,14 @@ internal sealed class WidgetDataService
 
     private readonly GameRecordZZZService _zzzService;
 
-    private readonly ILogger<WidgetDataService> _logger;
 
 
-
-    public WidgetDataService(IServiceProvider serviceProvider, ILogger<WidgetDataService> logger)
+    public WidgetDataService(IServiceProvider serviceProvider)
     {
         _roleService = serviceProvider.GetRequiredService<GameRecordRoleService>();
         _genshinService = serviceProvider.GetRequiredService<GameRecordGenshinService>();
         _starRailService = serviceProvider.GetRequiredService<GameRecordStarRailService>();
         _zzzService = serviceProvider.GetRequiredService<GameRecordZZZService>();
-        _logger = logger;
     }
 
 
@@ -55,9 +51,8 @@ internal sealed class WidgetDataService
             {
                 list.AddRange(GameRecordRoleService.GetGameRoles(biz));
             }
-            catch (Exception ex)
+            catch
             {
-                _logger.LogWarning(ex, "Read game roles failed for {Biz}", biz.Value);
             }
         }
 
@@ -141,21 +136,18 @@ internal sealed class WidgetDataService
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            _logger.LogWarning("Build widget data for {Definition} ({Biz}, {Uid}) timed out", definition.Key, role.GameBiz, role.Uid);
             return BuildMessage(role.Nickname, Lang.Widget_DailyNoteUnavailable);
         }
         catch (OperationCanceledException)
         {
             throw;
         }
-        catch (NotSupportedException ex)
+        catch (NotSupportedException)
         {
-            _logger.LogWarning(ex, "Build widget data for {Definition} failed", definition.Key);
             return BuildMessage(role.Nickname, Lang.Widget_ThisServerDoesNotSupportDailyNotes);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Build widget data for {Definition} ({Biz}, {Uid}) failed", definition.Key, role.GameBiz, role.Uid);
             return BuildMessage(role.Nickname, BuildErrorMessage(ex));
         }
     }
@@ -187,7 +179,6 @@ internal sealed class WidgetDataService
         }
         catch (miHoYoApiException ex) when (ex.ReturnCode is -100 or 10001)
         {
-            _logger.LogInformation(ex, "Daily note login expired for {Biz}, {Uid}; refreshing the role cookie", role.GameBiz, role.Uid);
             await _roleService.UpdateGameRoleAsync(role, cancellationToken);
             GameRecordRole? updated = FindRole(definition, role.GameBiz, role.Uid);
             if (updated is not null)
@@ -273,9 +264,8 @@ internal sealed class WidgetDataService
         {
             throw;
         }
-        catch (Exception ex)
+        catch
         {
-            _logger.LogWarning(ex, "Fetch widget backgrounds for {Definition} ({Biz}) failed", definition.Key, role.GameBiz);
             return null;
         }
 

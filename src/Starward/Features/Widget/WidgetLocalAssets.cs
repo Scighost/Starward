@@ -66,14 +66,12 @@ internal static class WidgetLocalAssets
                 string? path = GetAssetPath(name);
                 if (path is null)
                 {
-                    Serilog.Log.Warning("Widget image not found: {FileName}", name);
                     return "";
                 }
                 return "data:image/png;base64," + Convert.ToBase64String(File.ReadAllBytes(path));
             }
-            catch (Exception ex)
+            catch
             {
-                Serilog.Log.Error(ex, "Read widget image {FileName} failed", name);
                 return "";
             }
         });

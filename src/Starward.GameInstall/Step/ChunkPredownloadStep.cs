@@ -88,7 +88,7 @@ internal class ChunkPredownloadStep : ChunkStepBase
         {
             _context.NetworkTotalBytes = _patchItems.Sum(x => x.DiffFile.DiffFileSize);
             _logger.LogInformation("Start downloading pre-download patch files, count: {count}, network: {networkBytes} bytes.", _patchItems.Count, _context.NetworkTotalBytes);
-            await _polly.ForEachAsync(_patchItems, cancellation, async (item, token) =>
+            await _polly.ForEachAsync(_patchItems, _context.DownloadParallelism, cancellation, async (item, token) =>
             {
                 await DownloadSophonDiffFileAsync(item, token).ConfigureAwait(false);
             }).ConfigureAwait(false);
@@ -98,7 +98,7 @@ internal class ChunkPredownloadStep : ChunkStepBase
         {
             _context.NetworkTotalBytes = _chunkItems.Sum(x => x.Chunk!.CompressedSize);
             _logger.LogInformation("Start downloading pre-download chunk files, count: {count}, network: {networkBytes} bytes.", _chunkItems.Count, _context.NetworkTotalBytes);
-            await _polly.ForEachAsync(_chunkItems, cancellation, async (item, token) =>
+            await _polly.ForEachAsync(_chunkItems, _context.DownloadParallelism, cancellation, async (item, token) =>
             {
                 await DownloadSophonChunkAsync(item, token).ConfigureAwait(false);
             }).ConfigureAwait(false);

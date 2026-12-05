@@ -19,4 +19,6 @@ public enum GameInstallOperation
     Uninstall = 7,
 
     UpdateCutscene = 8,
+
+    PreMerge = 9,
 }

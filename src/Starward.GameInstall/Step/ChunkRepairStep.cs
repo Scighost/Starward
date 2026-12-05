@@ -53,7 +53,7 @@ internal class ChunkRepairStep : ChunkStepBase
             _logger.LogInformation("Start verifying {count} chunk files.", _chunkItems.Count);
 
             Lock _lock = new();
-            await _polly.ForEachAsync(_chunkItems, cancellation, async (item, token) =>
+            await _polly.ForEachAsync(_chunkItems, _context.DownloadParallelism, cancellation, async (item, token) =>
             {
                 if (AddBytesIfFinished(item))
                 {
@@ -94,7 +94,7 @@ internal class ChunkRepairStep : ChunkStepBase
         _context.NetworkTotalBytes = _repairItems.Sum(x => x.ChunkFile.Chunks.Sum(long (SophonChunk y) => y.CompressedSize));
         _context.StorageTotalBytes = _repairItems.Sum(x => x.ChunkFile.Size);
         _logger.LogInformation("Start downloading {count} repair files, network: {networkBytes} bytes, storage: {storageBytes} bytes.", _repairItems.Count, _context.NetworkTotalBytes, _context.StorageTotalBytes);
-        await _polly.ForEachAsync(_repairItems, cancellation, async (item, token) =>
+        await _polly.ForEachAsync(_repairItems, _context.DownloadParallelism, cancellation, async (item, token) =>
         {
             if (AddBytesIfFinished(item))
             {

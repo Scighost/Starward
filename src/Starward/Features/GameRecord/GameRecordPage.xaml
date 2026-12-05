@@ -236,7 +236,8 @@
                             <Image x:Name="Image_BattleChronicle"
                                    Width="20"
                                    Source="ms-appx:///Assets/Image/ced4deac2162690105bbc8baad2b51a3_4109616186965788891.png" />
-                            <TextBlock Grid.Column="1"
+                            <TextBlock x:Name="TextBlock_BattleChronicle"
+                                       Grid.Column="1"
                                        Text="{x:Bind lang:Lang.HoyolabToolboxPage_BattleChronicle}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>

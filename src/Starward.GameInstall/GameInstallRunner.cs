@@ -63,15 +63,18 @@ public class GameInstallRunner
     {
         if (_tasks.TryGetValue(request.GameId, out GameInstallContext? context))
         {
-            if (context.State is RunnerState.Finish or RunnerState.Stop || context.Operation != request.Operation || context.InstallPath != request.InstallPath)
+            if (context.State is RunnerState.Finish or RunnerState.Stop
+                || context.Operation != request.Operation
+                || context.InstallPath != Path.GetFullPath(request.InstallPath)
+                || context.MergeMode != request.MergeMode)
             {
                 // 操作不一样，则取消上次任务
                 _logger.LogInformation("Task state is {state} or operation changed from {previousOperation} to {newOperation}, cancel the previous task, GameBiz: {game_biz}", context.State, context.Operation, request.Operation, context.GameId.GameBiz);
                 context.Cancel(RunnerState.Stop);
                 context.ServiceScope.Dispose();
-                _tasks.TryRemove(context.GameId, out _);
+                _tasks.TryRemove(request.GameId, out _);
                 context = await PrepareContextAsync(request, cancellation).ConfigureAwait(false);
-                _tasks.TryAdd(context.GameId, context);
+                _tasks.TryAdd(request.GameId, context);
             }
         }
         else
@@ -79,7 +82,7 @@ public class GameInstallRunner
             context = await PrepareContextAsync(request, cancellation).ConfigureAwait(false);
             _logger.LogInformation("Create game install task, GameBiz: {game_biz}, Operation: {operation}, path: {path}", context.GameId.GameBiz, context.Operation, context.InstallPath);
             context.State = RunnerState.Queue;
-            _tasks.TryAdd(context.GameId, context);
+            _tasks.TryAdd(request.GameId, context);
         }
         return GameInstallProgress.FromContext(context);
     }
@@ -191,6 +194,12 @@ public class GameInstallRunner
                 context.CategoryScenario = await gameConfigService.GetCategoryScenarioAsync(context.GameId, context.InstallPath, cancellation);
             }
             Directory.CreateDirectory(request.InstallPath);
+            bool isHdd = Helper.IsDeviceSeekPenalty(context.InstallPath) ?? false;
+            int cpuCount = Environment.ProcessorCount;
+            context.IsHddStorage = isHdd;
+            context.DownloadParallelism = isHdd ? 2 : cpuCount;
+            context.PatchParallelism = isHdd ? 1 : cpuCount;
+            _logger.LogInformation("Storage type: {storageType}, download parallelism: {downloadParallelism}, patch parallelism: {patchParallelism}.", isHdd ? "HDD" : "SSD or unknown", context.DownloadParallelism, context.PatchParallelism);
             return context;
         }
         catch
@@ -259,7 +268,26 @@ public class GameInstallRunner
         List<StepBase> steps = new();
         bool chunkMode = context.GameConfig.DefaultDownloadMode is DownloadMode.DOWNLOAD_MODE_CHUNK;
 
-        steps.Add(new PrepareStep(context, context.ServiceScope.ServiceProvider));
+        if (context.Operation is GameInstallOperation.PreMerge)
+        {
+            steps.Add(new PreMergeStep(context, context.ServiceScope.ServiceProvider));
+        }
+        else
+        {
+            steps.Add(new PrepareStep(context, context.ServiceScope.ServiceProvider));
+        }
+
+        if (context.Operation is GameInstallOperation.PreMerge)
+        {
+            await Parallel.ForEachAsync(steps, cancellation, async (step, token) =>
+            {
+                await step.PrepareAsync(token).ConfigureAwait(false);
+            }).ConfigureAwait(false);
+            context.StepList = steps.Where(x => !x.SkipStep).ToList();
+            context.TotalStep = context.StepList.Count;
+            return;
+        }
+
         if (context.GameId.GameBiz.Game is GameBiz.hk4e && context.Operation is GameInstallOperation.HotUpdate)
         {
             steps.Add(new GenshinHotUpdateStep(context, context.ServiceScope.ServiceProvider));
@@ -347,7 +375,8 @@ public class GameInstallRunner
         {
             context.RefreshSpeed();
             list.Add(GameInstallProgress.FromContext(context).ToDTO());
-            if (context.State is RunnerState.Stop or RunnerState.Finish)
+            if (context.State is RunnerState.Stop or RunnerState.Finish
+                || (context.Operation is GameInstallOperation.PreMerge && context.State is RunnerState.Error))
             {
                 context.ServiceScope.Dispose();
                 _tasks.TryRemove(context.GameId, out _);
