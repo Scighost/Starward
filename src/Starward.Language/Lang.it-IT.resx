@@ -1895,9 +1895,8 @@ Accetti il rischio e desideri continuare a usarlo?</value>
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>Questo strumento viene utilizzato per aggiornare le immagini degli oggetti nei record gacha di Zenless Zone Zero.
-Fai clic su "Miyoushe" o "HoYoLAB" nell'angolo in alto a sinistra, accedi e attendi il recupero dei dati. Se accedi tramite HoYoLAB, devi anche fare clic su "Recupera dati per tutte le lingue".
-Dopo aver recuperato i dati, puoi salvarli nel database in qualsiasi lingua o esportarli in una cartella.
-Sei invitato a inviare i dati esportati al seguente repository:</value>
+Fai clic su "Miyoushe" o "HoYoLAB" nell'angolo in alto a sinistra, accedi e attendi il recupero dei dati.
+Dopo aver recuperato i dati, puoi salvarli nel database in qualsiasi lingua o esportarli in una cartella.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Cassetta degli attrezzi</value>
@@ -3118,5 +3117,65 @@ Sei invitato a inviare i dati esportati al seguente repository:</value>
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
     <value>È già una versione installata o è in esecuzione su un dispositivo di archiviazione rimovibile, quindi la conversione non è necessaria.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Profilo del Pianeta</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Sblocca il limite di movimento del mouse in Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Unisci file pre-download</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Unisce i file pre-download nella cartella staging senza modificare il gioco installato.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Caricamento giochi...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Nuova versione completa</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>Solo nuovi file</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Avvia unione</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Attività in corso</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Chiudendo la finestra verrà interrotta l'attività corrente. Continuare?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Chiudi e interrompi</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>Nessun gioco installato è attualmente in pre-download.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>Nessuna risorsa pre-download disponibile.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Versione installata</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Versione pre-download</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Modalità di unione</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Scritto</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Velocità</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Rimanente</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Unione completata</value>
   </data>
 </root>
