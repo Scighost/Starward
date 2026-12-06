@@ -42,7 +42,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -58,7 +58,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -72,7 +72,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -100,25 +100,25 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="{x:Bind BeginTime.LocalDateTime.ToString('yyyy-MM-dd', x:Null)}" />
+                        <TextBlock Text="{x:Bind BeginTime.LocalDateTime.ToString('yyyy-MM-dd', x:Null), Mode=OneTime}" />
                         <StackPanel Grid.Row="1" Orientation="Horizontal">
                             <Image Height="20"
                                    HorizontalAlignment="Left"
-                                   Source="{x:Bind MaxRating, Converter={StaticResource ZZZRarityToIconConverter}}"
+                                   Source="{x:Bind MaxRating, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}"
                                    Stretch="UniformToFill" />
                             <TextBlock Margin="6,0,0,2"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        Visibility="{x:Bind local:ShiyuDefensePage.V1VersionVisibility(Version)}">
                                 <Run Text="x" />
-                                <Run Text="{x:Bind MaxRatingTimes}" />
+                                <Run Text="{x:Bind MaxRatingTimes, Mode=OneTime}" />
                             </TextBlock>
                             <TextBlock Margin="2,0,0,2"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        Visibility="{x:Bind local:ShiyuDefensePage.V2VersionVisibility(Version)}">
                                 <Run Text="" />
-                                <Run Text="{x:Bind V2Score}" />
+                                <Run Text="{x:Bind V2Score, Mode=OneTime}" />
                             </TextBlock>
                         </StackPanel>
                     </Grid>
@@ -135,7 +135,7 @@
                 <Grid>
                     <!--  统计周期  -->
                     <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentShiyuDefense.BeginTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -231,7 +231,7 @@
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis">
-                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_HighestStageCleared}" />
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_HighestStageCleared, Mode=OneTime}" />
                             <Run Text="" />
                             <Run Text="{x:Bind CurrentShiyuDefense.MaxLayer}" />
                         </TextBlock>
@@ -241,7 +241,7 @@
                                    Grid.Column="1"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center">
-                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_47LayerClearTime}" />
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_47LayerClearTime, Mode=OneTime}" />
                             <Run Text="" />
                             <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(CurrentShiyuDefense.BattleTime47)}" />
                         </TextBlock>
@@ -283,7 +283,7 @@
                                     <!--  名称  -->
                                     <TextBlock FontWeight="Bold"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                               Text="{x:Bind ZoneName}" />
+                                               Text="{x:Bind ZoneName, Mode=OneTime}" />
                                     <!--  buff  -->
                                     <Button Margin="-2,0,0,0"
                                             Padding="2"
@@ -291,7 +291,7 @@
                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects, Mode=OneTime}" />
                                             <TextBlock Margin="2,1,0,0"
                                                        VerticalAlignment="Center"
                                                        FontFamily="{ThemeResource SegoeFluentIcons}"
@@ -302,17 +302,17 @@
                                         <Button.Flyout>
                                             <Flyout>
                                                 <Grid MaxWidth="320">
-                                                    <ItemsRepeater ItemsSource="{x:Bind Buffs}">
+                                                    <ItemsRepeater ItemsSource="{x:Bind Buffs, Mode=OneTime}">
                                                         <ItemsRepeater.Layout>
                                                             <StackLayout Spacing="8" />
                                                         </ItemsRepeater.Layout>
                                                         <ItemsRepeater.ItemTemplate>
                                                             <DataTemplate x:DataType="scgzs:ShiyuDefenseBuff">
                                                                 <StackPanel Spacing="4">
-                                                                    <TextBlock Text="{x:Bind Title}" />
+                                                                    <TextBlock Text="{x:Bind Title, Mode=OneTime}" />
                                                                     <sc:ColorfulTextBlock FontSize="12"
                                                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                          Text="{x:Bind Text}"
+                                                                                          Text="{x:Bind Text, Mode=OneTime}"
                                                                                           TextWrapping="Wrap" />
                                                                 </StackPanel>
                                                             </DataTemplate>
@@ -334,12 +334,12 @@
                                     <Image Width="24"
                                            Height="24"
                                            HorizontalAlignment="Right"
-                                           Source="{x:Bind Rating, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                           Source="{x:Bind Rating, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                     <!--  通关时间  -->
                                     <TextBlock HorizontalAlignment="Right"
                                                FontSize="12"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                               Text="{x:Bind FloorChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                               Text="{x:Bind FloorChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                 </StackPanel>
 
                                 <MenuFlyoutSeparator Grid.Row="1" Grid.ColumnSpan="3" />
@@ -362,7 +362,7 @@
                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails, Mode=OneTime}" />
                                             <TextBlock Margin="2,1,0,0"
                                                        VerticalAlignment="Center"
                                                        FontFamily="{ThemeResource SegoeFluentIcons}"
@@ -372,7 +372,7 @@
                                         <Button.Flyout>
                                             <Flyout>
                                                 <Grid MaxWidth="320">
-                                                    <ItemsRepeater ItemsSource="{x:Bind Node1.MonsterInfo.List}">
+                                                    <ItemsRepeater ItemsSource="{x:Bind Node1.MonsterInfo.List, Mode=OneTime}">
                                                         <ItemsRepeater.Layout>
                                                             <StackLayout Spacing="8" />
                                                         </ItemsRepeater.Layout>
@@ -386,19 +386,19 @@
                                                                     <!--  怪物图片  -->
                                                                     <sc:CachedImage Width="68"
                                                                                     CornerRadius="8"
-                                                                                    Source="{x:Bind BgIcon}" />
+                                                                                    Source="{x:Bind BgIcon, Mode=OneTime}" />
                                                                     <sc:CachedImage Width="68"
                                                                                     CornerRadius="8"
-                                                                                    Source="{x:Bind IconUrl}" />
+                                                                                    Source="{x:Bind IconUrl, Mode=OneTime}" />
                                                                     <sc:CachedImage Width="28"
                                                                                     HorizontalAlignment="Right"
                                                                                     VerticalAlignment="Bottom"
-                                                                                    Source="{x:Bind RaceIcon}" />
+                                                                                    Source="{x:Bind RaceIcon, Mode=OneTime}" />
                                                                     <!--  名称  -->
                                                                     <TextBlock Grid.Column="1"
                                                                                Margin="0,0,0,60"
                                                                                VerticalAlignment="Center"
-                                                                               Text="{x:Bind Name}" />
+                                                                               Text="{x:Bind Name, Mode=OneTime}" />
                                                                     <!--  弱点  -->
                                                                     <StackPanel Grid.Column="1"
                                                                                 VerticalAlignment="Center"
@@ -407,7 +407,7 @@
                                                                         <TextBlock Margin="0,0,8,0"
                                                                                    VerticalAlignment="Center"
                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Weakness}" />
+                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Weakness, Mode=OneTime}" />
                                                                         <Image Width="20"
                                                                                Source="ms-appx:///Assets/Image/attribute-ice-icon.5c85742d.png"
                                                                                Visibility="{x:Bind local:ShiyuDefensePage.ElementWeaknessVisibility(IceWeakness, 1)}" />
@@ -433,7 +433,7 @@
                                                                         <TextBlock Margin="0,0,8,0"
                                                                                    VerticalAlignment="Center"
                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Resistance}" />
+                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Resistance, Mode=OneTime}" />
                                                                         <Image Width="20"
                                                                                Source="ms-appx:///Assets/Image/attribute-ice-icon.5c85742d.png"
                                                                                Visibility="{x:Bind local:ShiyuDefensePage.ElementWeaknessVisibility(IceWeakness, -1)}" />
@@ -466,7 +466,7 @@
                                             Orientation="Horizontal"
                                             Spacing="8">
                                     <!--  角色  -->
-                                    <ItemsControl ItemsSource="{x:Bind Node1.Avatars}">
+                                    <ItemsControl ItemsSource="{x:Bind Node1.Avatars, Mode=OneTime}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -492,7 +492,7 @@
                                                                     Margin="2,2,2,2"
                                                                     VerticalAlignment="Top"
                                                                     CornerRadius="8,8,0,0"
-                                                                    Source="{x:Bind RoleSquareUrl}"
+                                                                    Source="{x:Bind RoleSquareUrl, Mode=OneTime}"
                                                                     Stretch="UniformToFill" />
                                                     <!--  等级  -->
                                                     <TextBlock Margin="0,0,0,2"
@@ -501,7 +501,7 @@
                                                                FontSize="12"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                IsTextScaleFactorEnabled="False">
-                                                        <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                     </TextBlock>
                                                     <!--  稀有度  -->
                                                     <Border Width="22"
@@ -514,19 +514,19 @@
                                                                Height="16"
                                                                HorizontalAlignment="Center"
                                                                VerticalAlignment="Center"
-                                                               Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                               Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                                     </Border>
                                                     <!--  影画  -->
                                                     <Border HorizontalAlignment="Right"
                                                             VerticalAlignment="Top"
                                                             Background="#A0000000"
                                                             CornerRadius="0,8,0,4"
-                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                         <TextBlock Margin="4,2,4,2"
                                                                    FontSize="14"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False"
-                                                                   Text="{x:Bind Rank}" />
+                                                                   Text="{x:Bind Rank, Mode=OneTime}" />
                                                     </Border>
                                                 </Grid>
                                             </DataTemplate>
@@ -559,7 +559,7 @@
                                                             HorizontalAlignment="Left"
                                                             VerticalAlignment="Top"
                                                             CornerRadius="8,8,0,0"
-                                                            Source="{x:Bind Node1.Buddy.RectangleUrl}"
+                                                            Source="{x:Bind Node1.Buddy.RectangleUrl, Mode=OneTime}"
                                                             Stretch="UniformToFill" />
                                         </Border>
                                         <!--  等级  -->
@@ -569,7 +569,7 @@
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    IsTextScaleFactorEnabled="False">
-                                            <Run Text="Lv." /><Run Text="{x:Bind Node1.Buddy.Level}" />
+                                            <Run Text="Lv." /><Run Text="{x:Bind Node1.Buddy.Level, Mode=OneTime}" />
                                         </TextBlock>
                                         <!--  稀有度  -->
                                         <Border Width="20"
@@ -582,7 +582,7 @@
                                                    Height="16"
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
-                                                   Source="{x:Bind Node1.Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                   Source="{x:Bind Node1.Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                         </Border>
                                     </Grid>
                                 </StackPanel>
@@ -592,7 +592,7 @@
                                            Grid.Column="0"
                                            Margin="2,0,0,0"
                                            FontSize="12">
-                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime}" />
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime, Mode=OneTime}" />
                                     <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(Node1.BattleTime)}" />
                                 </TextBlock>
 
@@ -619,7 +619,7 @@
                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails, Mode=OneTime}" />
                                             <TextBlock Margin="2,1,0,0"
                                                        VerticalAlignment="Center"
                                                        FontFamily="{ThemeResource SegoeFluentIcons}"
@@ -629,7 +629,7 @@
                                         <Button.Flyout>
                                             <Flyout>
                                                 <Grid MaxWidth="320">
-                                                    <ItemsRepeater ItemsSource="{x:Bind Node2.MonsterInfo.List}">
+                                                    <ItemsRepeater ItemsSource="{x:Bind Node2.MonsterInfo.List, Mode=OneTime}">
                                                         <ItemsRepeater.Layout>
                                                             <StackLayout Spacing="8" />
                                                         </ItemsRepeater.Layout>
@@ -643,19 +643,19 @@
                                                                     <!--  怪物图片  -->
                                                                     <sc:CachedImage Width="68"
                                                                                     CornerRadius="8"
-                                                                                    Source="{x:Bind BgIcon}" />
+                                                                                    Source="{x:Bind BgIcon, Mode=OneTime}" />
                                                                     <sc:CachedImage Width="68"
                                                                                     CornerRadius="8"
-                                                                                    Source="{x:Bind IconUrl}" />
+                                                                                    Source="{x:Bind IconUrl, Mode=OneTime}" />
                                                                     <sc:CachedImage Width="28"
                                                                                     HorizontalAlignment="Right"
                                                                                     VerticalAlignment="Bottom"
-                                                                                    Source="{x:Bind RaceIcon}" />
+                                                                                    Source="{x:Bind RaceIcon, Mode=OneTime}" />
                                                                     <!--  名称  -->
                                                                     <TextBlock Grid.Column="1"
                                                                                Margin="0,0,0,60"
                                                                                VerticalAlignment="Center"
-                                                                               Text="{x:Bind Name}" />
+                                                                               Text="{x:Bind Name, Mode=OneTime}" />
                                                                     <!--  弱点  -->
                                                                     <StackPanel Grid.Column="1"
                                                                                 VerticalAlignment="Center"
@@ -664,7 +664,7 @@
                                                                         <TextBlock Margin="0,0,8,0"
                                                                                    VerticalAlignment="Center"
                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Weakness}" />
+                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Weakness, Mode=OneTime}" />
                                                                         <Image Width="20"
                                                                                Source="ms-appx:///Assets/Image/attribute-ice-icon.5c85742d.png"
                                                                                Visibility="{x:Bind local:ShiyuDefensePage.ElementWeaknessVisibility(IceWeakness, 1)}" />
@@ -690,7 +690,7 @@
                                                                         <TextBlock Margin="0,0,8,0"
                                                                                    VerticalAlignment="Center"
                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Resistance}" />
+                                                                                   Text="{x:Bind lang:Lang.ShiyuDefensePage_Resistance, Mode=OneTime}" />
                                                                         <Image Width="20"
                                                                                Source="ms-appx:///Assets/Image/attribute-ice-icon.5c85742d.png"
                                                                                Visibility="{x:Bind local:ShiyuDefensePage.ElementWeaknessVisibility(IceWeakness, -1)}" />
@@ -723,7 +723,7 @@
                                             Orientation="Horizontal"
                                             Spacing="8">
                                     <!--  角色  -->
-                                    <ItemsControl ItemsSource="{x:Bind Node2.Avatars}">
+                                    <ItemsControl ItemsSource="{x:Bind Node2.Avatars, Mode=OneTime}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -749,7 +749,7 @@
                                                                     Margin="2,2,2,2"
                                                                     VerticalAlignment="Top"
                                                                     CornerRadius="8,8,0,0"
-                                                                    Source="{x:Bind RoleSquareUrl}"
+                                                                    Source="{x:Bind RoleSquareUrl, Mode=OneTime}"
                                                                     Stretch="UniformToFill" />
                                                     <!--  等级  -->
                                                     <TextBlock Margin="0,0,0,2"
@@ -758,7 +758,7 @@
                                                                FontSize="12"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                IsTextScaleFactorEnabled="False">
-                                                        <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                     </TextBlock>
                                                     <!--  稀有度  -->
                                                     <Border Width="22"
@@ -771,19 +771,19 @@
                                                                Height="16"
                                                                HorizontalAlignment="Center"
                                                                VerticalAlignment="Center"
-                                                               Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                               Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                                     </Border>
                                                     <!--  影画  -->
                                                     <Border HorizontalAlignment="Right"
                                                             VerticalAlignment="Top"
                                                             Background="#A0000000"
                                                             CornerRadius="0,8,0,4"
-                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                         <TextBlock Margin="4,2,4,2"
                                                                    FontSize="14"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False"
-                                                                   Text="{x:Bind Rank}" />
+                                                                   Text="{x:Bind Rank, Mode=OneTime}" />
                                                     </Border>
                                                 </Grid>
                                             </DataTemplate>
@@ -816,7 +816,7 @@
                                                             HorizontalAlignment="Left"
                                                             VerticalAlignment="Top"
                                                             CornerRadius="8,8,0,0"
-                                                            Source="{x:Bind Node2.Buddy.RectangleUrl}"
+                                                            Source="{x:Bind Node2.Buddy.RectangleUrl, Mode=OneTime}"
                                                             Stretch="UniformToFill" />
                                         </Border>
                                         <!--  等级  -->
@@ -826,7 +826,7 @@
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    IsTextScaleFactorEnabled="False">
-                                            <Run Text="Lv." /><Run Text="{x:Bind Node2.Buddy.Level}" />
+                                            <Run Text="Lv." /><Run Text="{x:Bind Node2.Buddy.Level, Mode=OneTime}" />
                                         </TextBlock>
                                         <!--  稀有度  -->
                                         <Border Width="20"
@@ -839,7 +839,7 @@
                                                    Height="16"
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
-                                                   Source="{x:Bind Node2.Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                   Source="{x:Bind Node2.Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                         </Border>
                                     </Grid>
                                 </StackPanel>
@@ -849,7 +849,7 @@
                                            Grid.Column="3"
                                            Margin="2,0,0,0"
                                            FontSize="12">
-                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime}" />
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime, Mode=OneTime}" />
                                     <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(Node2.BattleTime)}" />
                                 </TextBlock>
 
@@ -870,7 +870,7 @@
                 <Grid>
                     <!--  统计周期  -->
                     <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentShiyuDefenseV2.BeginTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -896,7 +896,7 @@
                     <Grid>
 
                         <StackPanel>
-                            <TextBlock FontWeight="Bold" Text="{x:Bind lang:Lang.ShiyuDefensePage_CriticalNodeFifthFrontier}" />
+                            <TextBlock FontWeight="Bold" Text="{x:Bind lang:Lang.ShiyuDefensePage_CriticalNodeFifthFrontier, Mode=OneTime}" />
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <TextBlock FontSize="28"
                                            FontWeight="Bold"
@@ -930,7 +930,7 @@
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    Visibility="{x:Bind CurrentShiyuDefenseV2.Brief.BattleTime, Converter={StaticResource Int32NotZeroToVisibilityConverter}}">
-                            <Run Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime}" />
+                            <Run Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime, Mode=OneTime}" />
                             <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(CurrentShiyuDefenseV2.Brief.BattleTime)}" />
                         </TextBlock>
 
@@ -967,17 +967,17 @@
                                                     Grid.Column="1"
                                                     HorizontalAlignment="Right"
                                                     CornerRadius="8"
-                                                    Source="{x:Bind MonsterPic}" />
+                                                    Source="{x:Bind MonsterPic, Mode=OneTime}" />
 
                                     <!--  关卡得分，通关时间  -->
                                     <StackPanel Margin="16,12,0,0">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <TextBlock FontSize="24"
                                                        FontWeight="Bold"
-                                                       Text="{x:Bind Score}" />
+                                                       Text="{x:Bind Score, Mode=OneTime}" />
                                             <Image Width="24"
                                                    Height="24"
-                                                   Source="{x:Bind Rating, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                   Source="{x:Bind Rating, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                         </StackPanel>
                                         <!--  buff  -->
                                         <Button Margin="-2,2,0,0"
@@ -986,7 +986,7 @@
                                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects, Mode=OneTime}" />
                                                 <TextBlock Margin="2,1,0,0"
                                                            VerticalAlignment="Center"
                                                            FontFamily="{ThemeResource SegoeFluentIcons}"
@@ -998,10 +998,10 @@
                                                 <Flyout>
                                                     <Grid MaxWidth="320">
                                                         <StackPanel Spacing="4">
-                                                            <TextBlock Text="{x:Bind Buff.Title}" />
+                                                            <TextBlock Text="{x:Bind Buff.Title, Mode=OneTime}" />
                                                             <sc:ColorfulTextBlock FontSize="12"
                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                  Text="{x:Bind Buff.Text}"
+                                                                                  Text="{x:Bind Buff.Text, Mode=OneTime}"
                                                                                   TextWrapping="Wrap" />
                                                         </StackPanel>
                                                     </Grid>
@@ -1012,8 +1012,8 @@
                                         <TextBlock Margin="0,4,0,0"
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                   Visibility="{x:Bind BattleTime, Converter={StaticResource Int32NotZeroToVisibilityConverter}}">
-                                            <Run Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime}" />
+                                                   Visibility="{x:Bind BattleTime, Converter={StaticResource Int32NotZeroToVisibilityConverter}, Mode=OneTime}">
+                                            <Run Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime, Mode=OneTime}" />
                                             <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(BattleTime)}" />
                                         </TextBlock>
                                         <!--  通关时刻  -->
@@ -1021,8 +1021,8 @@
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    Visibility="{x:Bind local:ShiyuDefensePage.ChallengeTimeVisibility(ChallengeTime)}">
-                                            <Run Text="{x:Bind lang:Lang.ClearedAt}" />
-                                            <Run Text="{x:Bind ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                            <Run Text="{x:Bind lang:Lang.ClearedAt, Mode=OneTime}" />
+                                            <Run Text="{x:Bind ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                         </TextBlock>
                                     </StackPanel>
 
@@ -1034,7 +1034,7 @@
                                                 Orientation="Horizontal"
                                                 Spacing="16">
                                         <!--  角色  -->
-                                        <ItemsRepeater ItemsSource="{x:Bind AvatarList}">
+                                        <ItemsRepeater ItemsSource="{x:Bind AvatarList, Mode=OneTime}">
                                             <ItemsRepeater.Layout>
                                                 <StackLayout Orientation="Horizontal" Spacing="16" />
                                             </ItemsRepeater.Layout>
@@ -1058,7 +1058,7 @@
                                                                         Margin="2,2,2,2"
                                                                         VerticalAlignment="Top"
                                                                         CornerRadius="8,8,0,0"
-                                                                        Source="{x:Bind RoleSquareUrl}"
+                                                                        Source="{x:Bind RoleSquareUrl, Mode=OneTime}"
                                                                         Stretch="UniformToFill" />
                                                         <!--  等级  -->
                                                         <TextBlock Margin="0,0,0,2"
@@ -1067,7 +1067,7 @@
                                                                    FontSize="12"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False">
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                         <!--  稀有度  -->
                                                         <Border Width="22"
@@ -1080,19 +1080,19 @@
                                                                    Height="16"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center"
-                                                                   Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                                   Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                                         </Border>
                                                         <!--  影画  -->
                                                         <Border HorizontalAlignment="Right"
                                                                 VerticalAlignment="Top"
                                                                 Background="#A0000000"
                                                                 CornerRadius="0,8,0,4"
-                                                                Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                                Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                             <TextBlock Margin="4,2,4,2"
                                                                        FontSize="14"
                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                        IsTextScaleFactorEnabled="False"
-                                                                       Text="{x:Bind Rank}" />
+                                                                       Text="{x:Bind Rank, Mode=OneTime}" />
                                                         </Border>
                                                     </Grid>
                                                 </DataTemplate>
@@ -1125,7 +1125,7 @@
                                                                 HorizontalAlignment="Left"
                                                                 VerticalAlignment="Top"
                                                                 CornerRadius="8,8,0,0"
-                                                                Source="{x:Bind Buddy.RectangleUrl}"
+                                                                Source="{x:Bind Buddy.RectangleUrl, Mode=OneTime}"
                                                                 Stretch="UniformToFill" />
                                             </Border>
                                             <!--  等级  -->
@@ -1135,7 +1135,7 @@
                                                        FontSize="12"
                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                        IsTextScaleFactorEnabled="False">
-                                                <Run Text="Lv." /><Run Text="{x:Bind Buddy.Level}" />
+                                                <Run Text="Lv." /><Run Text="{x:Bind Buddy.Level, Mode=OneTime}" />
                                             </TextBlock>
                                             <!--  稀有度  -->
                                             <Border Width="20"
@@ -1148,7 +1148,7 @@
                                                        Height="16"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
-                                                       Source="{x:Bind Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                       Source="{x:Bind Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                             </Border>
                                         </Grid>
                                     </StackPanel>
@@ -1180,7 +1180,7 @@
                     <!--  通关评分  -->
                     <Grid>
                         <StackPanel>
-                            <TextBlock FontWeight="Bold" Text="{x:Bind lang:Lang.ShiyuDefensePage_CriticalNodeFourthFrontier}" />
+                            <TextBlock FontWeight="Bold" Text="{x:Bind lang:Lang.ShiyuDefensePage_CriticalNodeFourthFrontier, Mode=OneTime}" />
                             <!--  buff  -->
                             <Button Margin="-2,2,0,0"
                                     Padding="2"
@@ -1188,7 +1188,7 @@
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_FrontierEffects, Mode=OneTime}" />
                                     <TextBlock Margin="2,1,0,0"
                                                VerticalAlignment="Center"
                                                FontFamily="{ThemeResource SegoeFluentIcons}"
@@ -1252,8 +1252,8 @@
                                     <!--  通关时长  -->
                                     <TextBlock Margin="2,0,0,0"
                                                FontSize="12"
-                                               Visibility="{x:Bind BattleTime, Converter={StaticResource Int32NotZeroToVisibilityConverter}}">
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime}" />
+                                               Visibility="{x:Bind BattleTime, Converter={StaticResource Int32NotZeroToVisibilityConverter}, Mode=OneTime}">
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ShiyuDefensePage_ClearTime, Mode=OneTime}" />
                                         <Run Text="{x:Bind local:ShiyuDefensePage.PerformancesTime(BattleTime)}" />
                                     </TextBlock>
 
@@ -1262,7 +1262,7 @@
                                                 Orientation="Horizontal"
                                                 Spacing="8">
                                         <!--  角色  -->
-                                        <ItemsControl ItemsSource="{x:Bind AvatarList}">
+                                        <ItemsControl ItemsSource="{x:Bind AvatarList, Mode=OneTime}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
                                                     <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -1288,7 +1288,7 @@
                                                                         Margin="2,2,2,2"
                                                                         VerticalAlignment="Top"
                                                                         CornerRadius="8,8,0,0"
-                                                                        Source="{x:Bind RoleSquareUrl}"
+                                                                        Source="{x:Bind RoleSquareUrl, Mode=OneTime}"
                                                                         Stretch="UniformToFill" />
                                                         <!--  等级  -->
                                                         <TextBlock Margin="0,0,0,2"
@@ -1297,7 +1297,7 @@
                                                                    FontSize="12"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False">
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                         <!--  稀有度  -->
                                                         <Border Width="22"
@@ -1310,19 +1310,19 @@
                                                                    Height="16"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center"
-                                                                   Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                                   Source="{x:Bind Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                                         </Border>
                                                         <!--  影画  -->
                                                         <Border HorizontalAlignment="Right"
                                                                 VerticalAlignment="Top"
                                                                 Background="#A0000000"
                                                                 CornerRadius="0,8,0,4"
-                                                                Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                                Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                             <TextBlock Margin="4,2,4,2"
                                                                        FontSize="14"
                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                        IsTextScaleFactorEnabled="False"
-                                                                       Text="{x:Bind Rank}" />
+                                                                       Text="{x:Bind Rank, Mode=OneTime}" />
                                                         </Border>
                                                     </Grid>
                                                 </DataTemplate>
@@ -1355,7 +1355,7 @@
                                                                 HorizontalAlignment="Left"
                                                                 VerticalAlignment="Top"
                                                                 CornerRadius="8,8,0,0"
-                                                                Source="{x:Bind Buddy.RectangleUrl}"
+                                                                Source="{x:Bind Buddy.RectangleUrl, Mode=OneTime}"
                                                                 Stretch="UniformToFill" />
                                             </Border>
                                             <!--  等级  -->
@@ -1365,7 +1365,7 @@
                                                        FontSize="12"
                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                        IsTextScaleFactorEnabled="False">
-                                                <Run Text="Lv." /><Run Text="{x:Bind Buddy.Level}" />
+                                                <Run Text="Lv." /><Run Text="{x:Bind Buddy.Level, Mode=OneTime}" />
                                             </TextBlock>
                                             <!--  稀有度  -->
                                             <Border Width="20"
@@ -1378,7 +1378,7 @@
                                                        Height="16"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
-                                                       Source="{x:Bind Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}}" />
+                                                       Source="{x:Bind Buddy.Rarity, Converter={StaticResource ZZZRarityToIconConverter}, Mode=OneTime}" />
                                             </Border>
                                         </Grid>
                                     </StackPanel>

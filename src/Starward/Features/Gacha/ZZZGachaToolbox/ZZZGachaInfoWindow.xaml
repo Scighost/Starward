@@ -28,21 +28,21 @@
                     Spacing="8">
             <Button x:Name="Button_Miyoushe"
                     Command="{x:Bind NavigateToMiyousheCommand}"
-                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_Miyoushe}" />
+                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_Miyoushe, Mode=OneTime}" />
             <Button x:Name="Button_Hoyolab"
                     Command="{x:Bind NavigateToHoYoLABCommand}"
                     Content="HoYoLAB" />
             <Button x:Name="Button_GetAllLanguages"
                     Command="{x:Bind GetAllLanguagesInfoCommand}"
-                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_FetchDataForAllLanguages}"
+                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_FetchDataForAllLanguages, Mode=OneTime}"
                     IsEnabled="False" />
             <Button x:Name="Button_SaveToDatabase"
                     Command="{x:Bind SaveToDatabaseCommand}"
-                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_SaveToDatabase}"
+                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_SaveToDatabase, Mode=OneTime}"
                     IsEnabled="False" />
             <Button x:Name="Button_ExportFiles"
                     Command="{x:Bind ExportToFolderCommand}"
-                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_ExportToFolder}"
+                    Content="{x:Bind lang:Lang.ZZZGachaInfoWindow_ExportToFolder, Mode=OneTime}"
                     IsEnabled="False" />
 
         </StackPanel>
@@ -60,7 +60,7 @@
                         <TextBlock Margin="12,0,12,0"
                                    VerticalAlignment="Center"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind}" />
+                                   Text="{x:Bind Mode=OneTime}" />
                     </Border>
                 </DataTemplate>
             </GridView.ItemTemplate>
@@ -72,7 +72,7 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Spacing="4">
-            <TextBlock Text="{x:Bind lang:Lang.ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide}" TextWrapping="Wrap" />
+            <TextBlock Text="{x:Bind lang:Lang.ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide, Mode=OneTime}" TextWrapping="Wrap" />
         </StackPanel>
 
 

@@ -30,7 +30,7 @@
         <StackPanel Spacing="20">
             <TextBlock FontSize="20"
                        FontWeight="Bold"
-                       Text="{x:Bind lang:Lang.DX12IntroDialog_DX12EffectDetails}" />
+                       Text="{x:Bind lang:Lang.DX12IntroDialog_DX12EffectDetails, Mode=OneTime}" />
 
             <StackPanel HorizontalAlignment="Center"
                         Orientation="Horizontal"
@@ -45,7 +45,7 @@
                         <TextBlock HorizontalAlignment="Center"
                                    FontWeight="Bold"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.DX12IntroDialog_RegularGraphics}" />
+                                   Text="{x:Bind lang:Lang.DX12IntroDialog_RegularGraphics, Mode=OneTime}" />
                     </Border>
                 </Grid>
                 <Grid Width="300"
@@ -58,7 +58,7 @@
                         <TextBlock HorizontalAlignment="Center"
                                    FontWeight="Bold"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.DX12IntroDialog_DX12EnhancedGraphics}" />
+                                   Text="{x:Bind lang:Lang.DX12IntroDialog_DX12EnhancedGraphics, Mode=OneTime}" />
                     </Border>
                 </Grid>
             </StackPanel>

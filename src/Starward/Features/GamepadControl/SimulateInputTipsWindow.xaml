@@ -55,7 +55,7 @@
                               Glyph="&#xE9CD;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_ControllerSimulatedInputIsActive}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_ControllerSimulatedInputIsActive, Mode=OneTime}" />
                 </StackPanel>
             </Expander.Header>
 
@@ -67,7 +67,7 @@
                               Glyph="&#xEA12;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_ShowHideButtonHints}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_ShowHideButtonHints, Mode=OneTime}" />
                 </StackPanel>
                 <!--  左摇杆，移动鼠标  -->
                 <StackPanel Orientation="Horizontal">
@@ -76,7 +76,7 @@
                               Glyph="&#xEA2B;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseMove}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseMove, Mode=OneTime}" />
                 </StackPanel>
                 <!--  右摇杆，鼠标滚轮  -->
                 <StackPanel Orientation="Horizontal">
@@ -85,7 +85,7 @@
                               Glyph="&#xEA2C;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseWheel}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseWheel, Mode=OneTime}" />
                 </StackPanel>
                 <!--  A 鼠标左键  -->
                 <StackPanel Orientation="Horizontal">
@@ -94,7 +94,7 @@
                               Glyph="&#xE992;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseLeftButton}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseLeftButton, Mode=OneTime}" />
                 </StackPanel>
                 <!--  B 鼠标右键  -->
                 <StackPanel Orientation="Horizontal">
@@ -103,7 +103,7 @@
                               Glyph="&#xE991;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseRightButton}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_MouseRightButton, Mode=OneTime}" />
                 </StackPanel>
                 <!--  X 键盘 Enter 键  -->
                 <StackPanel Orientation="Horizontal">
@@ -112,7 +112,7 @@
                               Glyph="&#xE98F;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardEnterKey}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardEnterKey, Mode=OneTime}" />
                 </StackPanel>
                 <!--  Y 键盘 Esc 键  -->
                 <StackPanel Orientation="Horizontal">
@@ -121,7 +121,7 @@
                               Glyph="&#xE990;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardEscKey}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardEscKey, Mode=OneTime}" />
                 </StackPanel>
                 <!--  DPad 键盘方向键  -->
                 <StackPanel Orientation="Horizontal">
@@ -130,7 +130,7 @@
                               Glyph="&#xE9A0;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardArrowKeys}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_KeyboardArrowKeys, Mode=OneTime}" />
                 </StackPanel>
                 <!--  LT 定位鼠标指针  -->
                 <StackPanel Orientation="Horizontal">
@@ -139,7 +139,7 @@
                               Glyph="&#xE9A3;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_LocateMousePointer}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_LocateMousePointer, Mode=OneTime}" />
                 </StackPanel>
                 <!--  LB RB 切换窗口  -->
                 <StackPanel Orientation="Horizontal">
@@ -152,7 +152,7 @@
                               Glyph="&#xE9A8;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_SwitchWindows}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_SwitchWindows, Mode=OneTime}" />
                 </StackPanel>
                 <!--  停止模拟输入  -->
                 <StackPanel Orientation="Horizontal">
@@ -168,7 +168,7 @@
                               Glyph="&#xE9C8;" />
                     <TextBlock Margin="12,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_StopSimualteInput}" />
+                               Text="{x:Bind lang:Lang.SimulateInputTipsWindow_StopSimualteInput, Mode=OneTime}" />
                 </StackPanel>
 
             </StackPanel>

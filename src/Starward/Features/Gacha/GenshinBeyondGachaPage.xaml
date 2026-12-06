@@ -41,7 +41,7 @@
                    VerticalAlignment="Center"
                    FontSize="20"
                    FontWeight="Bold"
-                   Text="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde}" />
+                   Text="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde, Mode=OneTime}" />
 
 
         <StackPanel HorizontalAlignment="Right"
@@ -60,20 +60,20 @@
                               FontSize="14"
                               Glyph="&#xE72C;" />
                     <!--  更新记录  -->
-                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_UpdateRecords}" />
+                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_UpdateRecords, Mode=OneTime}" />
                 </StackPanel>
                 <SplitButton.Flyout>
                     <MenuFlyout>
                         <!--  更新 保存的 URL  -->
                         <MenuFlyoutItem Command="{x:Bind UpdateGachaLogCommand}"
                                         CommandParameter="cache"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateSavedURL}" />
+                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateSavedURL, Mode=OneTime}" />
                         <!--  更新 全部  -->
                         <MenuFlyoutItem Command="{x:Bind UpdateGachaLogCommand}"
                                         CommandParameter="all"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateAll}" />
+                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateAll, Mode=OneTime}" />
                         <!--  输入 URL  -->
-                        <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL}" />
+                        <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL, Mode=OneTime}" />
                     </MenuFlyout>
                 </SplitButton.Flyout>
             </SplitButton>
@@ -84,13 +84,13 @@
                               FontSize="14"
                               Glyph="&#xE713;" />
                     <!--  设置  -->
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Setting}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Setting, Mode=OneTime}" />
                 </StackPanel>
                 <Button.Flyout>
                     <Flyout>
                         <StackPanel MinWidth="200" Spacing="8">
                             <!--  其他设置  -->
-                            <TextBlock FontSize="16" Text="{x:Bind lang:Lang.GachaLogPage_OtherSettings}" />
+                            <TextBlock FontSize="16" Text="{x:Bind lang:Lang.GachaLogPage_OtherSettings, Mode=OneTime}" />
 
                             <!--  复制 URL  -->
                             <Button Margin="0,8,0,0" Command="{x:Bind CopyUrlCommand}">
@@ -98,24 +98,24 @@
                                     <FontIcon Name="FontIcon_CopyUrl"
                                               FontSize="16"
                                               Glyph="&#xE8C8;" />
-                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_CopyURL}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_CopyURL, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
 
                             <!--  总是出现 Authkey Timeout  -->
                             <TextBlock Margin="0,8,0,0"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GachaLogPage_AuthkeyTimeoutAlwaysOccurs}" />
+                                       Text="{x:Bind lang:Lang.GachaLogPage_AuthkeyTimeoutAlwaysOccurs, Mode=OneTime}" />
                             <TextBlock Margin="0,-4,0,0"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder}"
+                                       Text="{x:Bind lang:Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <Button Command="{x:Bind DeleteGachaCacheFolderCommand}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon FontSize="16" Glyph="&#xEA99;" />
                                     <!--  删除缓存文件夹  -->
-                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_DeleteCacheFolder}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_DeleteCacheFolder, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
 
@@ -123,14 +123,14 @@
                             <StackPanel Margin="0,4,0,0"
                                         Orientation="Horizontal"
                                         Spacing="8">
-                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_Language}" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_Language, Mode=OneTime}" />
                                 <Button Padding="1"
                                         VerticalAlignment="Bottom"
                                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                     <FontIcon FontSize="12" Glyph="&#xE9CE;" />
                                     <Button.Flyout>
                                         <Flyout>
-                                            <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_GachaLanguageDesc}" />
+                                            <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_GachaLanguageDesc, Mode=OneTime}" />
                                         </Flyout>
                                     </Button.Flyout>
                                 </Button>
@@ -168,7 +168,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GachaLogPage_NoGachaRecords}" />
+                       Text="{x:Bind lang:Lang.GachaLogPage_NoGachaRecords, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -244,7 +244,7 @@
                         <!--  4★ 平均  -->
                         <TextBlock Grid.Row="3" Foreground="{ThemeResource Rarity4ForegroundBrush}">
                             <Run Text="4★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="3"
                                    HorizontalAlignment="Right"
@@ -255,7 +255,7 @@
                         <!--  4★ 统计  -->
                         <TextBlock Grid.Row="4" Foreground="{ThemeResource Rarity4ForegroundBrush}">
                             <Run Text="4★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="4"
                                    HorizontalAlignment="Right"
@@ -268,7 +268,7 @@
                         <!--  3★ 统计  -->
                         <TextBlock Grid.Row="5" Foreground="{ThemeResource Rarity3ForegroundBrush}">
                             <Run Text="3★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="5"
                                    HorizontalAlignment="Right"
@@ -281,7 +281,7 @@
                         <!--  2★ 统计  -->
                         <TextBlock Grid.Row="6" Foreground="{ThemeResource Rarity2ForegroundBrush}">
                             <Run Text="2★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="6"
                                    HorizontalAlignment="Right"
@@ -311,8 +311,8 @@
                                             <Grid Name="Grid_Rarity5Item"
                                                   Height="28"
                                                   Background="Transparent"
-                                                  Tag="{x:Bind}"
-                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}">
+                                                  Tag="{x:Bind Mode=OneTime}"
+                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="36" />
                                                     <ColumnDefinition />
@@ -322,21 +322,21 @@
                                                                 Width="28"
                                                                 Height="28"
                                                                 HorizontalAlignment="Left"
-                                                                Source="{x:Bind Icon}" />
+                                                                Source="{x:Bind Icon, Mode=OneTime}" />
                                                 <Border Grid.Column="1"
                                                         Height="24"
                                                         VerticalAlignment="Center"
-                                                        Background="{x:Bind Converter={StaticResource GenshinBeyondGachaPityProgressBackgroundBrushConverter}}" />
+                                                        Background="{x:Bind Converter={StaticResource GenshinBeyondGachaPityProgressBackgroundBrushConverter}, Mode=OneTime}" />
                                                 <TextBlock Grid.Column="1"
                                                            Margin="4,0,4,0"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind ItemName}"
+                                                           Text="{x:Bind ItemName, Mode=OneTime}"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="2"
                                                            HorizontalAlignment="Right"
                                                            VerticalAlignment="Center"
                                                            IsTextScaleFactorEnabled="False"
-                                                           Text="{x:Bind Pity}" />
+                                                           Text="{x:Bind Pity, Mode=OneTime}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>
@@ -350,8 +350,8 @@
                                                   Height="28"
                                                   Background="Transparent"
                                                   ColumnSpacing="8"
-                                                  Tag="{x:Bind}"
-                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}">
+                                                  Tag="{x:Bind Mode=OneTime}"
+                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="28" />
                                                     <ColumnDefinition />
@@ -360,16 +360,16 @@
                                                 <sc:CachedImage Grid.Column="0"
                                                                 Width="28"
                                                                 Height="28"
-                                                                Source="{x:Bind Icon}" />
+                                                                Source="{x:Bind Icon, Mode=OneTime}" />
                                                 <TextBlock Grid.Column="1"
                                                            Margin="4,0,4,0"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind ItemName}"
+                                                           Text="{x:Bind ItemName, Mode=OneTime}"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="2"
                                                            HorizontalAlignment="Right"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind Pity}" />
+                                                           Text="{x:Bind Pity, Mode=OneTime}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>
@@ -447,7 +447,7 @@
                         <!--  5★ 平均  -->
                         <TextBlock Grid.Row="3" Foreground="{ThemeResource Rarity5ForegroundBrush}">
                             <Run Text="5★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="3"
                                    HorizontalAlignment="Right"
@@ -458,7 +458,7 @@
                         <!--  5★ 统计  -->
                         <TextBlock Grid.Row="4" Foreground="{ThemeResource Rarity5ForegroundBrush}">
                             <Run Text="5★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="4"
                                    HorizontalAlignment="Right"
@@ -471,7 +471,7 @@
                         <!--  4★ 统计  -->
                         <TextBlock Grid.Row="5" Foreground="{ThemeResource Rarity4ForegroundBrush}">
                             <Run Text="4★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="5"
                                    HorizontalAlignment="Right"
@@ -484,7 +484,7 @@
                         <!--  3★ 统计  -->
                         <TextBlock Grid.Row="6" Foreground="{ThemeResource Rarity3ForegroundBrush}">
                             <Run Text="3★" />
-                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+                            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
                         </TextBlock>
                         <TextBlock Grid.Row="6"
                                    HorizontalAlignment="Right"
@@ -514,8 +514,8 @@
                                             <Grid Name="Grid_Rarity5Item"
                                                   Height="28"
                                                   Background="Transparent"
-                                                  Tag="{x:Bind}"
-                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}">
+                                                  Tag="{x:Bind Mode=OneTime}"
+                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="36" />
                                                     <ColumnDefinition />
@@ -525,21 +525,21 @@
                                                                 Width="28"
                                                                 Height="28"
                                                                 HorizontalAlignment="Left"
-                                                                Source="{x:Bind Icon}" />
+                                                                Source="{x:Bind Icon, Mode=OneTime}" />
                                                 <Border Grid.Column="1"
                                                         Height="24"
                                                         VerticalAlignment="Center"
-                                                        Background="{x:Bind Converter={StaticResource GenshinBeyondGachaPityProgressBackgroundBrushConverter}}" />
+                                                        Background="{x:Bind Converter={StaticResource GenshinBeyondGachaPityProgressBackgroundBrushConverter}, Mode=OneTime}" />
                                                 <TextBlock Grid.Column="1"
                                                            Margin="4,0,4,0"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind ItemName}"
+                                                           Text="{x:Bind ItemName, Mode=OneTime}"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="2"
                                                            HorizontalAlignment="Right"
                                                            VerticalAlignment="Center"
                                                            IsTextScaleFactorEnabled="False"
-                                                           Text="{x:Bind Pity}" />
+                                                           Text="{x:Bind Pity, Mode=OneTime}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>
@@ -553,8 +553,8 @@
                                                   Height="28"
                                                   Background="Transparent"
                                                   ColumnSpacing="8"
-                                                  Tag="{x:Bind}"
-                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}">
+                                                  Tag="{x:Bind Mode=OneTime}"
+                                                  ToolTipService.ToolTip="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="28" />
                                                     <ColumnDefinition />
@@ -563,16 +563,16 @@
                                                 <sc:CachedImage Grid.Column="0"
                                                                 Width="28"
                                                                 Height="28"
-                                                                Source="{x:Bind Icon}" />
+                                                                Source="{x:Bind Icon, Mode=OneTime}" />
                                                 <TextBlock Grid.Column="1"
                                                            Margin="4,0,4,0"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind ItemName}"
+                                                           Text="{x:Bind ItemName, Mode=OneTime}"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="2"
                                                            HorizontalAlignment="Right"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind Pity}" />
+                                                           Text="{x:Bind Pity, Mode=OneTime}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>
@@ -615,18 +615,18 @@
                                 <Grid Width="80"
                                       Height="97"
                                       Margin="4,2,4,2">
-                                    <sc:CachedImage Source="{x:Bind RankType, Converter={StaticResource RarityToGIBgConverter}}" />
+                                    <sc:CachedImage Source="{x:Bind RankType, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
                                     <sc:CachedImage Height="80"
                                                     VerticalAlignment="Top"
                                                     CornerRadius="0,0,16,0"
-                                                    Source="{x:Bind Icon}" />
+                                                    Source="{x:Bind Icon, Mode=OneTime}" />
                                     <TextBlock Margin="0,0,0,1"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Bottom"
                                                FontSize="12"
                                                Foreground="#84603D">
-                                        <Run Text="{x:Bind Count}" />
-                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times}" />
+                                        <Run Text="{x:Bind Count, Mode=OneTime}" />
+                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times, Mode=OneTime}" />
                                     </TextBlock>
                                 </Grid>
                             </DataTemplate>

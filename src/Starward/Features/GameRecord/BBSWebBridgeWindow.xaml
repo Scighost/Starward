@@ -46,7 +46,7 @@
                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <FontIcon FontSize="16" Glyph="&#xE74E;" />
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Save}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Save, Mode=OneTime}" />
                         </StackPanel>
                     </Button>
                     <!--  复制  -->
@@ -55,7 +55,7 @@
                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <FontIcon FontSize="16" Glyph="&#xE8C8;" />
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Copy}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Copy, Mode=OneTime}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>

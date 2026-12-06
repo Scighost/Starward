@@ -48,43 +48,43 @@
                               FontSize="14"
                               Glyph="&#xE72C;" />
                     <!--  更新记录  -->
-                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_UpdateRecords}" />
+                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_UpdateRecords, Mode=OneTime}" />
                 </StackPanel>
                 <SplitButton.Flyout>
                     <MenuFlyout>
                         <!--  更新 保存的 URL  -->
                         <MenuFlyoutItem Command="{x:Bind UpdateGachaLogCommand}"
                                         CommandParameter="cache"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateSavedURL}" />
+                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateSavedURL, Mode=OneTime}" />
                         <!--  更新 全部  -->
                         <MenuFlyoutItem Command="{x:Bind UpdateGachaLogCommand}"
                                         CommandParameter="all"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateAll}" />
+                                        Text="{x:Bind lang:Lang.GachaLogPage_UpdateAll, Mode=OneTime}" />
                         <!--  从 米游社 同步  -->
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_SyncFromMiyoushe"
                                         Command="{x:Bind SyncFromMiyousheCommand}"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromMiyoushe}"
+                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromMiyoushe, Mode=OneTime}"
                                         Visibility="Collapsed" />
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_SyncFromMiyousheAll"
                                         Command="{x:Bind SyncFromMiyousheCommand}"
                                         CommandParameter="all"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromMiyousheAll}"
+                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromMiyousheAll, Mode=OneTime}"
                                         Visibility="Collapsed" />
                         <!--  从 HoYoLAB 同步  -->
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_SyncFromHoYoLAB"
                                         Command="{x:Bind SyncFromMiyousheCommand}"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromHoYoLAB}"
+                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncFromHoYoLAB, Mode=OneTime}"
                                         Visibility="Collapsed" />
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_SyncFromHoYoLABAll"
                                         Command="{x:Bind SyncFromMiyousheCommand}"
                                         CommandParameter="all"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncAllFromHoYoLAB}"
+                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncAllFromHoYoLAB, Mode=OneTime}"
                                         Visibility="Collapsed" />
                         <!--  输入 URL  -->
-                        <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL}" />
+                        <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL, Mode=OneTime}" />
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_CloudGame"
                                         Command="{x:Bind OpenCloudGameWindowCommand}"
-                                        Text="{x:Bind lang:Lang.GachaLogPage_ViaCloudGame}" />
+                                        Text="{x:Bind lang:Lang.GachaLogPage_ViaCloudGame, Mode=OneTime}" />
                     </MenuFlyout>
                 </SplitButton.Flyout>
             </SplitButton>
@@ -95,13 +95,13 @@
                               FontSize="14"
                               Glyph="&#xE713;" />
                     <!--  设置  -->
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Setting}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Setting, Mode=OneTime}" />
                 </StackPanel>
                 <Button.Flyout>
                     <Flyout>
                         <StackPanel MinWidth="200" Spacing="8">
                             <!--  其他设置  -->
-                            <TextBlock FontSize="16" Text="{x:Bind lang:Lang.GachaLogPage_OtherSettings}" />
+                            <TextBlock FontSize="16" Text="{x:Bind lang:Lang.GachaLogPage_OtherSettings, Mode=OneTime}" />
 
                             <!--  复制 URL  -->
                             <Button Margin="0,8,0,0" Command="{x:Bind CopyUrlCommand}">
@@ -109,24 +109,24 @@
                                     <FontIcon Name="FontIcon_CopyUrl"
                                               FontSize="16"
                                               Glyph="&#xE8C8;" />
-                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_CopyURL}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_CopyURL, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
 
                             <!--  总是出现 Authkey Timeout  -->
                             <TextBlock Margin="0,8,0,0"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GachaLogPage_AuthkeyTimeoutAlwaysOccurs}" />
+                                       Text="{x:Bind lang:Lang.GachaLogPage_AuthkeyTimeoutAlwaysOccurs, Mode=OneTime}" />
                             <TextBlock Margin="0,-4,0,0"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder}"
+                                       Text="{x:Bind lang:Lang.GachaLogPage_RestartGameAfterDeletingTheCacheFolder, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <Button Command="{x:Bind DeleteGachaCacheFolderCommand}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon FontSize="16" Glyph="&#xEA99;" />
                                     <!--  删除缓存文件夹  -->
-                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_DeleteCacheFolder}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_DeleteCacheFolder, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
 
@@ -134,14 +134,14 @@
                             <StackPanel Margin="0,4,0,0"
                                         Orientation="Horizontal"
                                         Spacing="8">
-                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_Language}" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_Language, Mode=OneTime}" />
                                 <Button Padding="1"
                                         VerticalAlignment="Bottom"
                                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                     <FontIcon FontSize="12" Glyph="&#xE9CE;" />
                                     <Button.Flyout>
                                         <Flyout>
-                                            <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_GachaLanguageDesc}" />
+                                            <TextBlock Text="{x:Bind lang:Lang.GachaLogPage_GachaLanguageDesc, Mode=OneTime}" />
                                         </Flyout>
                                     </Button.Flyout>
                                 </Button>
@@ -159,7 +159,7 @@
                                         <FontIcon Margin="0,2,0,0"
                                                   FontSize="16"
                                                   Glyph="&#xE8FB;" />
-                                        <TextBlock Text="{x:Bind lang:Lang.Common_Apply}" />
+                                        <TextBlock Text="{x:Bind lang:Lang.Common_Apply, Mode=OneTime}" />
                                     </StackPanel>
                                 </Button>
                             </Grid>
@@ -168,7 +168,7 @@
                             <MenuFlyoutSeparator />
 
                             <!--  导入导出  -->
-                            <Button HorizontalAlignment="Stretch" Content="{x:Bind lang:Lang.GachaLogPage_ImportAndExport}">
+                            <Button HorizontalAlignment="Stretch" Content="{x:Bind lang:Lang.GachaLogPage_ImportAndExport, Mode=OneTime}">
                                 <Button.Flyout>
                                     <Flyout>
                                         <StackPanel MinWidth="200" Spacing="8">
@@ -176,7 +176,7 @@
                                             <StackPanel Margin="0,8,0,0"
                                                         Orientation="Horizontal"
                                                         Spacing="8">
-                                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_ExportAs}" />
+                                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GachaLogPage_ExportAs, Mode=OneTime}" />
                                                 <Button Padding="1"
                                                         VerticalAlignment="Bottom"
                                                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
@@ -236,7 +236,7 @@
                             </Button>
 
                             <!--  隐藏卡池  -->
-                            <Button HorizontalAlignment="Stretch" Content="{x:Bind lang:Lang.GachaLogPage_HideGachaBanners}">
+                            <Button HorizontalAlignment="Stretch" Content="{x:Bind lang:Lang.GachaLogPage_HideGachaBanners, Mode=OneTime}">
                                 <Button.Flyout>
                                     <Flyout>
                                         <ListView x:Name="ListView_GachaBanners"
@@ -245,7 +245,7 @@
                                                   SelectionMode="Multiple">
                                             <ListView.ItemTemplate>
                                                 <DataTemplate x:DataType="local:GachaBanner">
-                                                    <TextBlock Text="{x:Bind ToLocalization()}" />
+                                                    <TextBlock Text="{x:Bind ToLocalization(), Mode=OneTime}" />
                                                 </DataTemplate>
                                             </ListView.ItemTemplate>
                                         </ListView>
@@ -259,16 +259,16 @@
                                     <FontIcon FontSize="14"
                                               Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                               Glyph="&#xE74D;" />
-                                    <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}" Text="{x:Bind lang:Lang.GachaLogPage_DeleteRecords}" />
+                                    <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}" Text="{x:Bind lang:Lang.GachaLogPage_DeleteRecords, Mode=OneTime}" />
                                 </StackPanel>
                                 <Button.Flyout>
                                     <MenuFlyout>
                                         <MenuFlyoutItem Command="{x:Bind DeleteUidCommand}"
                                                         FontSize="14"
-                                                        Text="{x:Bind lang:Lang.GachaLogPage_DeleteAll}" />
+                                                        Text="{x:Bind lang:Lang.GachaLogPage_DeleteAll, Mode=OneTime}" />
                                         <MenuFlyoutItem Command="{x:Bind DeleteUidByTimeCommand}"
                                                         FontSize="14"
-                                                        Text="{x:Bind lang:Lang.GachaLogPage_SpecificTimePeriod}" />
+                                                        Text="{x:Bind lang:Lang.GachaLogPage_SpecificTimePeriod, Mode=OneTime}" />
                                     </MenuFlyout>
                                 </Button.Flyout>
                             </Button>
@@ -301,7 +301,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GachaLogPage_NoGachaRecords}" />
+                       Text="{x:Bind lang:Lang.GachaLogPage_NoGachaRecords, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -333,7 +333,7 @@
                             <DataTemplate x:DataType="local:GachaTypeStats">
                                 <local:GachaStatsCard Loaded="GachaStatsCard_Loaded"
                                                       Unloaded="GachaStatsCard_Unloaded"
-                                                      WarpTypeStats="{x:Bind}" />
+                                                      WarpTypeStats="{x:Bind Mode=OneTime}" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -349,7 +349,7 @@
                             <DataTemplate x:DataType="local:GachaTypeStats">
                                 <local:ZZZGachaStatsCard Loaded="GachaStatsCard_Loaded"
                                                          Unloaded="GachaStatsCard_Unloaded"
-                                                         WarpTypeStats="{x:Bind}" />
+                                                         WarpTypeStats="{x:Bind Mode=OneTime}" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -380,7 +380,7 @@
                                                FontSize="12"
                                                Foreground="#84603D">
                                         <Run Text="{x:Bind ItemCount}" />
-                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times}" />
+                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times, Mode=OneTime}" />
                                     </TextBlock>
                                 </Grid>
                             </DataTemplate>
@@ -413,7 +413,7 @@
                                                    VerticalAlignment="Center"
                                                    FontSize="12">
                                             <Run Text="{x:Bind ItemCount}" />
-                                            <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times}" />
+                                            <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times, Mode=OneTime}" />
                                         </TextBlock>
                                     </Border>
                                 </Grid>
@@ -457,7 +457,7 @@
                                                FontSize="12"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                         <Run Text="{x:Bind ItemCount}" />
-                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times}" />
+                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times, Mode=OneTime}" />
                                     </TextBlock>
                                 </Grid>
                             </DataTemplate>

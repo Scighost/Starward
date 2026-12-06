@@ -16,20 +16,20 @@
         <StackPanel Padding="0,0,24,0">
 
             <!--  转换为安装版  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.AdvancedSetting_ConvertToInstallation}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.AdvancedSetting_ConvertToInstallation, Mode=OneTime}" />
             <TextBlock Margin="0,12,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded}"
+                       Text="{x:Bind lang:Lang.AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded, Mode=OneTime}"
                        Visibility="{x:Bind ShowPortableMigration, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
             <StackPanel Visibility="{x:Bind ShowPortableMigration}">
                 <TextBlock Margin="0,12,0,0"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.AdvancedSetting_MigrateDataFilesToTargetFolder}"
+                           Text="{x:Bind lang:Lang.AdvancedSetting_MigrateDataFilesToTargetFolder, Mode=OneTime}"
                            TextWrapping="Wrap" />
                 <TextBlock Margin="0,8,0,0"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            TextWrapping="Wrap">
-                    <Run Text="{x:Bind lang:Lang.AdvancedSetting_TargetFolder}" />
+                    <Run Text="{x:Bind lang:Lang.AdvancedSetting_TargetFolder, Mode=OneTime}" />
                     <Run Text="{x:Bind MigrationTargetFolder}" />
                 </TextBlock>
                 <StackPanel Margin="0,12,0,0"
@@ -43,7 +43,7 @@
                             Style="{ThemeResource AccentButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon FontSize="16" Glyph="&#xE8B5;" />
-                            <TextBlock Text="{x:Bind lang:Lang.AdvancedSetting_MigrateData}" />
+                            <TextBlock Text="{x:Bind lang:Lang.AdvancedSetting_MigrateData, Mode=OneTime}" />
                         </StackPanel>
                     </Button>
                     <ProgressRing Width="20"

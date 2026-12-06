@@ -24,7 +24,7 @@
                    VerticalAlignment="Center"
                    FontSize="14"
                    IsTextScaleFactorEnabled="False"
-                   Text="{x:Bind lang:Lang.Widget_BackgroundCharacterImages}"
+                   Text="{x:Bind lang:Lang.Widget_BackgroundCharacterImages, Mode=OneTime}"
                    TextTrimming="CharacterEllipsis" />
 
         <!--  角色与提示  -->
@@ -39,7 +39,7 @@
             <TextBlock FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.Widget_BackgroundSelectionHint}"
+                       Text="{x:Bind lang:Lang.Widget_BackgroundSelectionHint, Mode=OneTime}"
                        TextWrapping="Wrap" />
         </StackPanel>
 
@@ -63,7 +63,7 @@
                         <Grid Background="{ThemeResource ControlAltFillColorTertiaryBrush}" CornerRadius="4">
                             <sc:CachedImage HorizontalAlignment="Center"
                                             VerticalAlignment="Top"
-                                            Source="{x:Bind Url}"
+                                            Source="{x:Bind Url, Mode=OneTime}"
                                             Stretch="UniformToFill" />
                         </Grid>
                     </DataTemplate>
@@ -86,7 +86,7 @@
                 <TextBlock HorizontalAlignment="Center"
                            FontSize="14"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.Widget_NoBackgroundImagesAvailable}" />
+                           Text="{x:Bind lang:Lang.Widget_NoBackgroundImagesAvailable, Mode=OneTime}" />
             </StackPanel>
 
             <!--  加载失败  -->
@@ -101,7 +101,7 @@
                            TextWrapping="Wrap" />
                 <Button HorizontalAlignment="Center"
                         Click="Button_Retry_Click"
-                        Content="{x:Bind lang:Lang.DownloadGamePage_Retry}" />
+                        Content="{x:Bind lang:Lang.DownloadGamePage_Retry, Mode=OneTime}" />
             </StackPanel>
         </Grid>
 
@@ -117,12 +117,12 @@
             <Button Grid.Column="1"
                     MinWidth="96"
                     Click="Button_Save_Click"
-                    Content="{x:Bind lang:Lang.Common_Save}"
+                    Content="{x:Bind lang:Lang.Common_Save, Mode=OneTime}"
                     Style="{ThemeResource AccentButtonStyle}" />
             <Button Grid.Column="2"
                     MinWidth="96"
                     Click="Button_Cancel_Click"
-                    Content="{x:Bind lang:Lang.Common_Cancel}" />
+                    Content="{x:Bind lang:Lang.Common_Cancel, Mode=OneTime}" />
         </Grid>
     </Grid>
 

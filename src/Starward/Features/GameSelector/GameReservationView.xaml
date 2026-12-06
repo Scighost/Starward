@@ -45,7 +45,7 @@
                         <Grid>
                             <!--  图片  -->
                             <sc:CachedImage x:Name="CachedImage_MediaImage"
-                                            Source="{x:Bind Cover.Url}"
+                                            Source="{x:Bind Cover.Url, Mode=OneTime}"
                                             Stretch="UniformToFill" />
                             <!--  视频  -->
                             <MediaPlayerElement x:Name="MediaPlayer_Video"
@@ -121,7 +121,7 @@
                         <Grid>
                             <sc:CachedImage Width="112"
                                             Height="63"
-                                            Source="{x:Bind Cover.Url}"
+                                            Source="{x:Bind Cover.Url, Mode=OneTime}"
                                             Stretch="UniformToFill" />
                             <Border Background="#60000000" />
                             <FontIcon HorizontalAlignment="Center"
@@ -158,7 +158,7 @@
                         <Border Padding="10,6,10,6"
                                 Background="{ThemeResource ControlFillColorDefaultBrush}"
                                 CornerRadius="8">
-                            <TextBlock IsTextScaleFactorEnabled="False" Text="{x:Bind Name}" />
+                            <TextBlock IsTextScaleFactorEnabled="False" Text="{x:Bind Name, Mode=OneTime}" />
                         </Border>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>
@@ -193,7 +193,7 @@
                            VerticalAlignment="Center"
                            FontSize="18"
                            FontWeight="Bold"
-                           Text="{x:Bind lang:Lang.GameReservationView_PreRegister}" />
+                           Text="{x:Bind lang:Lang.GameReservationView_PreRegister, Mode=OneTime}" />
             </Grid>
         </Button>
 
@@ -220,7 +220,7 @@
                             PointerExited="Button_MediaIcon_PointerExited"
                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                         <!--  icon  -->
-                        <sc:CachedImage Source="{x:Bind Icon.Url}" />
+                        <sc:CachedImage Source="{x:Bind Icon.Url, Mode=OneTime}" />
                         <!--  二维码  -->
                         <ToolTipService.ToolTip>
                             <ToolTip x:Name="ToolTip_QrImage"
@@ -231,7 +231,7 @@
                                      Visibility="Collapsed">
                                 <sc:CachedImage Width="160"
                                                 Height="160"
-                                                Source="{x:Bind QrImage.Url}" />
+                                                Source="{x:Bind QrImage.Url, Mode=OneTime}" />
                             </ToolTip>
                         </ToolTipService.ToolTip>
                     </Button>

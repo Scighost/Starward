@@ -43,7 +43,7 @@
 
             <!--  显示器信息  -->
             <StackPanel Margin="48,48,0,0" Spacing="4">
-                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MonitorInformation}" />
+                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MonitorInformation, Mode=OneTime}" />
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind DisplayInfomation}" />
             </StackPanel>
 
@@ -55,24 +55,24 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <!--  保存  -->
                     <Button Command="{x:Bind SaveCommand}"
-                            Content="{x:Bind lang:Lang.Common_Save}"
+                            Content="{x:Bind lang:Lang.Common_Save, Mode=OneTime}"
                             Style="{ThemeResource AccentButtonStyle}" />
                     <!--  取消  -->
-                    <Button Command="{x:Bind CloseCommand}" Content="{x:Bind lang:Lang.Common_Cancel}" />
+                    <Button Command="{x:Bind CloseCommand}" Content="{x:Bind lang:Lang.Common_Cancel, Mode=OneTime}" />
                     <AppBarSeparator />
                     <!--  适应显示器亮度  -->
                     <Button Command="{x:Bind AutoAdjustCommand}"
-                            Content="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_AdaptToMonitorBrightness}"
+                            Content="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_AdaptToMonitorBrightness, Mode=OneTime}"
                             IsEnabled="{x:Bind HDREnabled}" />
                     <!--  恢复默认值  -->
-                    <Button Command="{x:Bind ResetCommand}" Content="{x:Bind lang:Lang.Common_RestoreDefaults}" />
+                    <Button Command="{x:Bind ResetCommand}" Content="{x:Bind lang:Lang.Common_RestoreDefaults, Mode=OneTime}" />
                 </StackPanel>
-                <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_TheCurrentMonitorDoesNotSupportHDR}"
+                <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_TheCurrentMonitorDoesNotSupportHDR, Mode=OneTime}"
                          IsClosable="False"
                          IsOpen="True"
                          Severity="Warning"
                          Visibility="{x:Bind HDRNotSupported}" />
-                <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_WindowsHDRIsNotTurnedOn}"
+                <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_WindowsHDRIsNotTurnedOn, Mode=OneTime}"
                          IsClosable="False"
                          IsOpen="True"
                          Severity="Warning"
@@ -98,7 +98,7 @@
                     <RowDefinition />
                 </Grid.RowDefinitions>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MaxLuminance}" />
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MaxLuminance, Mode=OneTime}" />
                     <ToggleButton Padding="2"
                                   VerticalAlignment="Center"
                                   IsChecked="{x:Bind MoraVisibility, Mode=TwoWay}">
@@ -155,7 +155,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <!--  场景亮度  -->
-                <TextBlock Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_SceneryBrightness}" />
+                <TextBlock Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_SceneryBrightness, Mode=OneTime}" />
                 <NumberBox Grid.Column="2"
                            MinWidth="80"
                            VerticalAlignment="Center"
@@ -173,7 +173,7 @@
                         Minimum="100"
                         Value="{x:Bind SceneLuminance, Mode=TwoWay}" />
                 <!--  UI亮度  -->
-                <TextBlock Grid.Row="1" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_UIBrightness}" />
+                <TextBlock Grid.Row="1" Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_UIBrightness, Mode=OneTime}" />
                 <NumberBox Grid.Row="1"
                            Grid.Column="2"
                            MinWidth="80"

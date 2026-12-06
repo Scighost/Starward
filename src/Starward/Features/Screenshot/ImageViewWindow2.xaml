@@ -71,7 +71,7 @@
                     <TextBlock VerticalAlignment="Center"
                                FontSize="12"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.Common_Edit}" />
+                               Text="{x:Bind lang:Lang.Common_Edit, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <!--  打开菜单  -->
@@ -91,7 +91,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenNewFile"
                                         Click="MenuFlyoutItem_OpenNewFile_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenNewFiles}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenNewFiles, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE8E5;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -100,7 +100,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenInExplorer"
                                         Click="MenuFlyoutItem_OpenInExplorer_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xEC50;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -109,7 +109,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenWithDefault"
                                         Click="MenuFlyoutItem_OpenWithDefault_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWithDefaultApp}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWithDefaultApp, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE91B;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -118,7 +118,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenWith"
                                         Click="MenuFlyoutItem_OpenWith_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE7AC;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -142,7 +142,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyFile"
                                         Click="MenuFlyoutItem_CopyFile_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xF413;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -151,7 +151,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyPath"
                                         Click="MenuFlyoutItem_CopyPath_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyPath}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyPath, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE62F;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -160,7 +160,7 @@
                         <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyImage"
                                         Click="MenuFlyoutItem_CopyImage_Click"
                                         IsTextScaleFactorEnabled="False"
-                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyImage}">
+                                        Text="{x:Bind lang:Lang.ImageViewWindow2_CopyImage, Mode=OneTime}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE8B9;" IsTextScaleFactorEnabled="False" />
                             </MenuFlyoutItem.Icon>
@@ -173,7 +173,7 @@
                     Height="36"
                     Padding="0"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Delete}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE74D;"
@@ -182,11 +182,11 @@
                     <Flyout x:Name="Flyout_DeleteImage" Placement="BottomEdgeAlignedLeft">
                         <StackPanel Spacing="12">
                             <TextBlock IsTextScaleFactorEnabled="False"
-                                       Text="{x:Bind lang:Lang.ImageViewWindow2_DeleteImageFile}"
+                                       Text="{x:Bind lang:Lang.ImageViewWindow2_DeleteImageFile, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <Button x:Name="Button_DeleteImage"
                                     Click="Button_DeleteImage_Click"
-                                    Content="{x:Bind lang:Lang.LauncherPage_ConfirmDelete}"
+                                    Content="{x:Bind lang:Lang.LauncherPage_ConfirmDelete, Mode=OneTime}"
                                     IsTextScaleFactorEnabled="False" />
                         </StackPanel>
                     </Flyout>
@@ -210,7 +210,7 @@
                     Padding="0"
                     Click="Button_OpenFullScreen_Click"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameSettingPage_FullScreen}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameSettingPage_FullScreen, Mode=OneTime}">
                 <FontIcon FontSize="14"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE740;"
@@ -256,7 +256,7 @@
                 Click="Button_PreviousImage_Click"
                 CornerRadius="0"
                 Opacity="0"
-                ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_Previous}"
+                ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_Previous, Mode=OneTime}"
                 Visibility="{x:Bind local:ImageViewWindow2.ObjectToVisibility(ScreenshotCollection)}">
             <FontIcon Glyph="&#xE76B;" IsTextScaleFactorEnabled="False" />
             <Button.Resources>
@@ -299,7 +299,7 @@
                 Click="Button_NextImage_Click"
                 CornerRadius="0"
                 Opacity="0"
-                ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_Next}"
+                ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_Next, Mode=OneTime}"
                 Visibility="{x:Bind local:ImageViewWindow2.ObjectToVisibility(ScreenshotCollection)}">
             <FontIcon Glyph="&#xE76C;" IsTextScaleFactorEnabled="False" />
             <Button.Resources>
@@ -340,11 +340,11 @@
             <TextBlock HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.ImageViewWindow2_NoImageToDisplay}" />
+                       Text="{x:Bind lang:Lang.ImageViewWindow2_NoImageToDisplay, Mode=OneTime}" />
             <Button x:Name="Button_OpenFiles"
                     HorizontalAlignment="Center"
                     Click="MenuFlyoutItem_OpenNewFile_Click"
-                    Content="{x:Bind lang:Lang.Common_OpenFiles}"
+                    Content="{x:Bind lang:Lang.Common_OpenFiles, Mode=OneTime}"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     IsTextScaleFactorEnabled="False" />
         </StackPanel>
@@ -367,7 +367,7 @@
             <TextBlock HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.ImageViewWindow2_FailedToDisplayImage}" />
+                       Text="{x:Bind lang:Lang.ImageViewWindow2_FailedToDisplayImage, Mode=OneTime}" />
             <TextBlock x:Name="TextBlock_DisplayImageError"
                        HorizontalAlignment="Center"
                        FontSize="12"
@@ -502,7 +502,7 @@
                           Padding="0"
                           IsEnabled="{x:Bind local:ImageViewWindow2.ObjectToBool(ScreenshotCollection)}"
                           Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                          ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_ShowGallery}">
+                          ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_ShowGallery, Mode=OneTime}">
                 <Grid>
                     <FontIcon FontFamily="{ThemeResource PhotoFluentIcons}"
                               FontSize="16"
@@ -570,7 +570,7 @@
                     Padding="0"
                     Click="Button_ZoomToFitFactor_Click"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_FitToWindow}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_FitToWindow, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE9A6;"
@@ -590,7 +590,7 @@
                     Padding="0"
                     Click="Button_ZoomOut_Click"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomOut}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomOut, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE71F;"
@@ -614,7 +614,7 @@
                     Padding="0"
                     Click="Button_ZoomIn_Click"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomIn}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomIn, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE8A3;"
@@ -636,10 +636,10 @@
                 <StackPanel>
                     <TextBlock Margin="0,0,0,20"
                                FontSize="20"
-                               Text="{x:Bind lang:Lang.ImageViewWindow2_EditImage}" />
+                               Text="{x:Bind lang:Lang.ImageViewWindow2_EditImage, Mode=OneTime}" />
                     <!--  显示模式  -->
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ImageViewWindow2_DisplayMode}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ImageViewWindow2_DisplayMode, Mode=OneTime}" />
                         <cwc:Segmented x:Name="Segmented_DisplayMode"
                                        IsTextScaleFactorEnabled="False"
                                        SelectedIndex="{x:Bind DisplayMode, Mode=TwoWay}">
@@ -651,7 +651,7 @@
                     <!--  SDK 映射亮度  -->
                     <TextBlock Margin="0,12,0,0"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.ImageViewWindow2_SDRMappedLuminance}" />
+                               Text="{x:Bind lang:Lang.ImageViewWindow2_SDRMappedLuminance, Mode=OneTime}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock MinWidth="60"
                                    VerticalAlignment="Center"
@@ -673,13 +673,13 @@
                             Style="{ThemeResource AccentButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon FontSize="16" Glyph="&#xE792;" />
-                            <TextBlock Text="{x:Bind lang:Lang.ImageViewWindow2_ExportImage}" />
+                            <TextBlock Text="{x:Bind lang:Lang.ImageViewWindow2_ExportImage, Mode=OneTime}" />
                         </StackPanel>
                     </Button>
                     <!--  分割线  -->
                     <MenuFlyoutSeparator Margin="0,12,0,12" />
                     <!--  图像信息  -->
-                    <TextBlock IsTextScaleFactorEnabled="False" Text="{x:Bind lang:Lang.ImageViewWindow2_ImageInformation}" />
+                    <TextBlock IsTextScaleFactorEnabled="False" Text="{x:Bind lang:Lang.ImageViewWindow2_ImageInformation, Mode=OneTime}" />
                     <TextBlock Margin="0,4,0,0"
                                FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -688,7 +688,7 @@
                     <!--  显示器信息  -->
                     <TextBlock Margin="0,12,0,0"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MonitorInformation}" />
+                               Text="{x:Bind lang:Lang.GenshinHDRLuminanceSettingDialog_MonitorInformation, Mode=OneTime}" />
                     <TextBlock Margin="0,4,0,0"
                                FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"

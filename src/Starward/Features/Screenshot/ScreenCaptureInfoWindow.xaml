@@ -117,7 +117,7 @@
                            FontSize="12"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.Common_Open}" />
+                           Text="{x:Bind lang:Lang.Common_Open, Mode=OneTime}" />
             </StackPanel>
         </Button>
 
@@ -138,12 +138,12 @@
                     Visibility="{x:Bind IsError}">
             <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.ScreenCaptureInfoWindow_ScreenshotFailed}"
+                       Text="{x:Bind lang:Lang.ScreenCaptureInfoWindow_ScreenshotFailed, Mode=OneTime}"
                        TextWrapping="Wrap" />
             <TextBlock FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.ScreenCaptureInfoWindow_CheckTheLogForMoreInformation}"
+                       Text="{x:Bind lang:Lang.ScreenCaptureInfoWindow_CheckTheLogForMoreInformation, Mode=OneTime}"
                        TextWrapping="Wrap" />
         </StackPanel>
         <!--  打开  -->
@@ -163,7 +163,7 @@
                            FontSize="12"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.Common_Open}" />
+                           Text="{x:Bind lang:Lang.Common_Open, Mode=OneTime}" />
             </StackPanel>
         </Button>
 

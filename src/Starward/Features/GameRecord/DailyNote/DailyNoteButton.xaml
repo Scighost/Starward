@@ -124,7 +124,7 @@
                             <!--  体力恢复时间  -->
                             <TextBlock FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_BH3_TimeNeededForRecovery}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_BH3_TimeNeededForRecovery, Mode=OneTime}" />
                             <TextBlock>
                                 <Run Text="{x:Bind BH3DailyNote.StaminaRecoverTime.Hours}" /><Run Text="h" />
                                 <Run Text="{x:Bind BH3DailyNote.StaminaRecoverTime.Minutes}" /><Run Text="m" />
@@ -134,7 +134,7 @@
                             <TextBlock Margin="0,8,0,0"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_BH3_DailyBP}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_BH3_DailyBP, Mode=OneTime}" />
                             <TextBlock>
                                 <Run Text="{x:Bind BH3DailyNote.CurrentTrainScore}" /><Run Text="/" /><Run Text="{x:Bind BH3DailyNote.MaxTrainScore}" />
                             </TextBlock>
@@ -184,7 +184,7 @@
                                             Spacing="1"
                                             Visibility="{x:Bind GenshinDailyNote.ResinFull, Converter={StaticResource BoolToVisibilityReversedConverter}}">
                                     <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime}" />
+                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime, Mode=OneTime}" />
                                         <Run Text="{x:Bind GenshinDailyNote.ResinFullTime.Hour.ToString('D2', x:Null)}" /><Run Text=":" /><Run Text="{x:Bind GenshinDailyNote.ResinFullTime.Minute.ToString('D2', x:Null)}" />
                                     </TextBlock>
                                     <TextBlock FontSize="12"
@@ -194,7 +194,7 @@
                                 </StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered}"
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered, Mode=OneTime}"
                                            Visibility="{x:Bind GenshinDailyNote.ResinFull}" />
                             </StackPanel>
                         </StackPanel>
@@ -211,7 +211,7 @@
                                    HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
                                    FontSize="12"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_DailyCommissionRewards}" />
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_DailyCommissionRewards, Mode=OneTime}" />
                         <FontIcon Grid.Row="1"
                                   Grid.Column="2"
                                   HorizontalAlignment="Right"
@@ -250,7 +250,7 @@
                             <TextBlock VerticalAlignment="Center"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_DailyCommission}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_DailyCommission, Mode=OneTime}" />
                             <ItemsControl Grid.Column="1"
                                           VerticalAlignment="Center"
                                           ItemsSource="{x:Bind GenshinDailyNote.DailyTask.TaskRewards}">
@@ -269,17 +269,17 @@
                                                    Height="16"
                                                    Opacity="0.6"
                                                    Source="ms-appx:///Assets/Image/UI_NPCTopIcon_QuestEvent_64.png"
-                                                   Visibility="{x:Bind IsUnfinished}" />
+                                                   Visibility="{x:Bind IsUnfinished, Mode=OneTime}" />
                                             <FontIcon FontSize="12"
                                                       FontWeight="Bold"
                                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                       Glyph="&#xE8FB;"
-                                                      Visibility="{x:Bind IsTakenAward}" />
+                                                      Visibility="{x:Bind IsTakenAward, Mode=OneTime}" />
                                             <FontIcon FontSize="12"
                                                       FontWeight="Bold"
                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                       Glyph="&#xE8FB;"
-                                                      Visibility="{x:Bind IsFinished}" />
+                                                      Visibility="{x:Bind IsFinished, Mode=OneTime}" />
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -290,7 +290,7 @@
                                        VerticalAlignment="Center"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_EncounterPoints}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_EncounterPoints, Mode=OneTime}"
                                        Visibility="{x:Bind GenshinDailyNote.DailyTask.AttendanceVisible}" />
                             <ItemsControl Grid.Row="1"
                                           Grid.Column="1"
@@ -315,7 +315,7 @@
                                                         Foreground="#C1B09F"
                                                         ShowAsMonochrome="True"
                                                         UriSource="ms-appx:///Assets/Image/UI_Icon_Gift.png"
-                                                        Visibility="{x:Bind IsUnfinished}" />
+                                                        Visibility="{x:Bind IsUnfinished, Mode=OneTime}" />
                                             <BitmapIcon Width="16"
                                                         Height="16"
                                                         HorizontalAlignment="Center"
@@ -323,26 +323,26 @@
                                                         Foreground="#FF8066"
                                                         ShowAsMonochrome="True"
                                                         UriSource="ms-appx:///Assets/Image/UI_Icon_Gift.png"
-                                                        Visibility="{x:Bind IsWaitTaken}" />
+                                                        Visibility="{x:Bind IsWaitTaken, Mode=OneTime}" />
                                             <FontIcon HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       FontSize="10"
                                                       FontWeight="Bold"
                                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                       Glyph="&#xE8FB;"
-                                                      Visibility="{x:Bind IsTakenAward}" />
+                                                      Visibility="{x:Bind IsTakenAward, Mode=OneTime}" />
                                             <FontIcon HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       FontSize="12"
                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                       Glyph="&#xE733;"
-                                                      Visibility="{x:Bind IsForbid}" />
+                                                      Visibility="{x:Bind IsForbid, Mode=OneTime}" />
                                             <ProgressRing Width="20"
                                                           Height="20"
                                                           IsIndeterminate="False"
                                                           Maximum="2000"
-                                                          Visibility="{x:Bind IsUnfinishedOrWaitTaken}"
-                                                          Value="{x:Bind Progress}" />
+                                                          Visibility="{x:Bind IsUnfinishedOrWaitTaken, Mode=OneTime}"
+                                                          Value="{x:Bind Progress, Mode=OneTime}" />
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -364,7 +364,7 @@
                                    HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
                                    FontSize="12"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_RealmCurrency}" />
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_RealmCurrency, Mode=OneTime}" />
                         <TextBlock Grid.Row="3"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
@@ -386,7 +386,7 @@
                                    HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
                                    FontSize="12"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_Expedition}" />
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_Genshin_Expedition, Mode=OneTime}" />
                         <TextBlock Grid.Row="4"
                                    Grid.Column="2"
                                    HorizontalAlignment="Right"
@@ -409,7 +409,7 @@
                                    HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
                                    FontSize="12"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_ToTemperThyselfAndJourneyFar}"
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_ToTemperThyselfAndJourneyFar, Mode=OneTime}"
                                    Visibility="{x:Bind GenshinDailyNote.WeekActiveProgress.IsDisplay}" />
                         <TextBlock Grid.Row="6"
                                    Grid.Column="1"
@@ -417,7 +417,7 @@
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_PeriodProgress}"
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_PeriodProgress, Mode=OneTime}"
                                    Visibility="{x:Bind GenshinDailyNote.WeekActiveProgress.IsDisplay}" />
                         <TextBlock Grid.Row="6"
                                    Grid.Column="2"
@@ -434,7 +434,7 @@
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.DailyNoteButton_WeekProgress}"
+                                   Text="{x:Bind lang:Lang.DailyNoteButton_WeekProgress, Mode=OneTime}"
                                    Visibility="{x:Bind GenshinDailyNote.WeekActiveProgress.IsDisplay}" />
                         <TextBlock Grid.Row="7"
                                    Grid.Column="2"
@@ -479,7 +479,7 @@
                                             Spacing="1"
                                             Visibility="{x:Bind StarRailDailyNote.IsStaminaFull, Converter={StaticResource BoolToVisibilityReversedConverter}}">
                                     <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime}" />
+                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime, Mode=OneTime}" />
                                         <Run Text="{x:Bind StarRailDailyNote.StaminaFullTime.LocalDateTime.ToString('HH\:mm', x:Null)}" />
                                     </TextBlock>
                                     <TextBlock FontSize="12"
@@ -489,7 +489,7 @@
                                 </StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered}"
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered, Mode=OneTime}"
                                            Visibility="{x:Bind StarRailDailyNote.IsStaminaFull}" />
                             </StackPanel>
                         </StackPanel>
@@ -505,7 +505,7 @@
                                 <TextBlock Text="{x:Bind StarRailDailyNote.CurrentReserveStamina}" />
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_ReservedTrailblazePower}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_ReservedTrailblazePower, Mode=OneTime}" />
                             </StackPanel>
                         </StackPanel>
 
@@ -519,7 +519,7 @@
                             <StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_DailyTraining}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_DailyTraining, Mode=OneTime}" />
                                 <TextBlock>
                                     <Run Text="{x:Bind StarRailDailyNote.CurrentTrainScore}" /><Run Text="/" /><Run Text="{x:Bind StarRailDailyNote.MaxTrainScore}" />
                                 </TextBlock>
@@ -529,7 +529,7 @@
                             <StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_EchoOfWar}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_EchoOfWar, Mode=OneTime}" />
                                 <TextBlock>
                                     <Run Text="{x:Bind StarRailDailyNote.WeeklyCocoonCnt}" /><Run Text="/" /><Run Text="{x:Bind StarRailDailyNote.WeeklyCocoonLimit}" />
                                 </TextBlock>
@@ -539,7 +539,7 @@
                             <StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_AccumulatedPoints}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_AccumulatedPoints, Mode=OneTime}" />
                                 <TextBlock>
                                     <Run Text="{x:Bind StarRailDailyNote.PeriodScore}" /><Run Text="/" /><Run Text="{x:Bind StarRailDailyNote.PeriodMaxScore}" />
                                 </TextBlock>
@@ -576,7 +576,7 @@
                                             Spacing="1"
                                             Visibility="{x:Bind ZZZDailyNote.Energy.IsFull, Converter={StaticResource BoolToVisibilityReversedConverter}}">
                                     <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime}" />
+                                        <Run Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullTime, Mode=OneTime}" />
                                         <Run Text="{x:Bind ZZZDailyNote.Energy.Hour.ToString('D2', x:Null)}" /><Run Text=":" /><Run Text="{x:Bind ZZZDailyNote.Energy.Minute.ToString('D2', x:Null)}" />
                                     </TextBlock>
                                     <TextBlock FontSize="12"
@@ -586,7 +586,7 @@
                                 </StackPanel>
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered}"
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_StarRail_FullyRecovered, Mode=OneTime}"
                                            Visibility="{x:Bind ZZZDailyNote.Energy.IsFull}" />
                             </StackPanel>
                         </StackPanel>
@@ -603,7 +603,7 @@
                                 <ColumnDefinition />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_InterKnotMembership}" />
+                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_InterKnotMembership, Mode=OneTime}" />
                             <TextBlock Grid.Row="1"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -613,7 +613,7 @@
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_PolychromesUnclaimed}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_PolychromesUnclaimed, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.MemberCard.PolychromesClaimed, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
                             <TextBlock Grid.RowSpan="2"
                                        Grid.Column="1"
@@ -621,7 +621,7 @@
                                        VerticalAlignment="Center"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_PolychromesClaimed}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_PolychromesClaimed, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.MemberCard.PolychromesClaimed}" />
                         </Grid>
 
@@ -641,7 +641,7 @@
                             </Grid.ColumnDefinitions>
 
                             <!--  每日任务  -->
-                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_DailyMissions}" />
+                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_DailyMissions, Mode=OneTime}" />
                             <FontIcon Grid.Column="1"
                                       HorizontalAlignment="Right"
                                       FontSize="14"
@@ -653,7 +653,7 @@
                             <TextBlock Grid.Row="1"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_EngagementToday}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_EngagementToday, Mode=OneTime}" />
                             <TextBlock Grid.Row="1"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
@@ -666,47 +666,47 @@
                             <TextBlock Grid.Row="2"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_ScratchCardMania}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_ScratchCardMania, Mode=OneTime}" />
                             <TextBlock Grid.Row="2"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_Complete}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_Complete, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.IsCardSignDone}" />
                             <TextBlock Grid.Row="2"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
                                        FontSize="12"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_Incomplete}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_Incomplete, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.IsCardSignNo}" />
 
                             <!--  录像店经营  -->
                             <TextBlock Grid.Row="3"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_VideoStoreManagement}" />
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_VideoStoreManagement, Mode=OneTime}" />
                             <TextBlock Grid.Row="3"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
                                        FontSize="12"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_WaitingToOpen}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_WaitingToOpen, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.VhsSale.IsSaleStateNo}" />
                             <TextBlock Grid.Row="3"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_CurrentlyOpen}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_CurrentlyOpen, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.VhsSale.IsSaleStateDoing}" />
                             <TextBlock Grid.Row="3"
                                        Grid.Column="1"
                                        HorizontalAlignment="Right"
                                        FontSize="12"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RevenueAvailable}"
+                                       Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RevenueAvailable, Mode=OneTime}"
                                        Visibility="{x:Bind ZZZDailyNote.VhsSale.IsSaleStateDone}" />
 
                         </Grid>
@@ -726,13 +726,13 @@
                             </Grid.ColumnDefinitions>
 
                             <!--  周期任务  -->
-                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_SeasonMissions}" />
+                            <TextBlock Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_SeasonMissions, Mode=OneTime}" />
 
                             <!--  悬赏委托进度  -->
                             <StackPanel Grid.Row="1">
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_BountyCommissionProgress}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_BountyCommissionProgress, Mode=OneTime}" />
                                 <TextBlock FontSize="10"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            Text="-"
@@ -740,7 +740,7 @@
                                 <TextBlock FontSize="10"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            Visibility="{x:Bind ZZZDailyNote.BountyCommission, Converter={StaticResource ObjectToVisibilityConverter}}">
-                                    <Run Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RemainingRefreshTime}" />
+                                    <Run Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RemainingRefreshTime, Mode=OneTime}" />
                                     <Run Text="" />
                                     <Run Text="{x:Bind ZZZDailyNote.BountyCommission.RefreshTime.Days.ToString('D2', x:Null)}" /><Run Text="d" />
                                     <Run Text="{x:Bind ZZZDailyNote.BountyCommission.RefreshTime.Hours.ToString('D2', x:Null)}" /><Run Text="h" />
@@ -760,7 +760,7 @@
                             <StackPanel Grid.Row="2">
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RiduWeeklyPoints}" />
+                                           Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RiduWeeklyPoints, Mode=OneTime}" />
                                 <TextBlock FontSize="10"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            Text="-"
@@ -768,7 +768,7 @@
                                 <TextBlock FontSize="10"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            Visibility="{x:Bind ZZZDailyNote.WeeklyTask, Converter={StaticResource ObjectToVisibilityConverter}}">
-                                    <Run Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RemainingRefreshTime}" />
+                                    <Run Text="{x:Bind lang:Lang.DailyNoteButton_ZZZ_RemainingRefreshTime, Mode=OneTime}" />
                                     <Run Text="" />
                                     <Run Text="{x:Bind ZZZDailyNote.WeeklyTask.RefreshTime.Days.ToString('D2', x:Null)}" /><Run Text="d" />
                                     <Run Text="{x:Bind ZZZDailyNote.WeeklyTask.RefreshTime.Hours.ToString('D2', x:Null)}" /><Run Text="h" />

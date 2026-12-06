@@ -48,7 +48,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -64,7 +64,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -78,7 +78,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -107,7 +107,7 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="{x:Bind BeginTime.ToString('yyyy-MM-dd', x:Null)}" />
+                        <TextBlock Text="{x:Bind BeginTime.ToString('yyyy-MM-dd', x:Null), Mode=OneTime}" />
                         <StackPanel Grid.Row="1"
                                     Orientation="Horizontal"
                                     Spacing="4">
@@ -117,19 +117,19 @@
                                    Source="{StaticResource StarIcon}" />
                             <TextBlock VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind StarNum}" />
+                                       Text="{x:Bind StarNum, Mode=OneTime}" />
                             <Border Width="1"
                                     Height="12"
                                     Margin="0,3,0,0"
                                     VerticalAlignment="Center"
                                     Background="{ThemeResource TextFillColorSecondaryBrush}"
                                     Opacity="0.25"
-                                    Visibility="{x:Bind ExtraStarNum, Converter={StaticResource Int32NotZeroToVisibilityConverter}}" />
+                                    Visibility="{x:Bind ExtraStarNum, Converter={StaticResource Int32NotZeroToVisibilityConverter}, Mode=OneTime}" />
                             <Image Width="20"
                                    Height="20"
                                    VerticalAlignment="Center"
                                    Source="{StaticResource StarwardModeStarIcon}"
-                                   Visibility="{x:Bind ExtraStarNum, Converter={StaticResource Int32NotZeroToVisibilityConverter}}" />
+                                   Visibility="{x:Bind ExtraStarNum, Converter={StaticResource Int32NotZeroToVisibilityConverter}, Mode=OneTime}" />
                         </StackPanel>
                     </Grid>
                 </DataTemplate>
@@ -146,7 +146,7 @@
                 <Grid>
                     <!--  统计周期  -->
                     <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentPureFiction.BeginTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -203,7 +203,7 @@
                                VerticalAlignment="Center"
                                IsTextTrimmedChanged="TextBlock_Deepest_IsTextTrimmedChanged"
                                TextTrimming="CharacterEllipsis">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ForgottenHallPage_FarthestStage}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ForgottenHallPage_FarthestStage, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentPureFiction.MaxFloor}" />
                     </TextBlock>
@@ -212,7 +212,7 @@
                                Grid.Column="2"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ForgottenHallPage_TimesChallenged}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ForgottenHallPage_TimesChallenged, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentPureFiction.BattleNum}" />
                     </TextBlock>
@@ -257,11 +257,11 @@
                                     <!--  名称，回合数  -->
                                     <StackPanel VerticalAlignment="Center" Spacing="2">
                                         <TextBlock FontWeight="Bold"
-                                                   Text="{x:Bind Name}"
+                                                   Text="{x:Bind Name, Mode=OneTime}"
                                                    TextTrimming="CharacterEllipsis" />
                                         <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                            <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed}" />
-                                            <Run Text="{x:Bind RoundNum}" />
+                                            <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed, Mode=OneTime}" />
+                                            <Run Text="{x:Bind RoundNum, Mode=OneTime}" />
                                         </TextBlock>
                                     </StackPanel>
 
@@ -272,7 +272,7 @@
                                         <StackPanel HorizontalAlignment="Right"
                                                     Orientation="Horizontal"
                                                     Spacing="2">
-                                            <ItemsControl ItemsSource="{x:Bind linq:Enumerable.Range(0, NormalStarNum)}">
+                                            <ItemsControl ItemsSource="{x:Bind linq:Enumerable.Range(0, NormalStarNum), Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" />
@@ -299,7 +299,7 @@
                                             <!--  额外星星  -->
                                             <ItemsControl x:Name="ExtraStarsControl"
                                                           x:Load="{x:Bind local:PureFictionPage.FloorHasExtraStar(StarNum)}"
-                                                          ItemsSource="{x:Bind linq:Enumerable.Range(0, ExtraStarNum)}">
+                                                          ItemsSource="{x:Bind linq:Enumerable.Range(0, ExtraStarNum), Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" />
@@ -318,9 +318,9 @@
                                         <!--  总分  -->
                                         <TextBlock HorizontalAlignment="Right"
                                                    FontSize="12"
-                                                   Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
-                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ApocalypticShadowPage_TotalScore}" />
-                                            <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind TotalScore}" />
+                                                   Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
+                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ApocalypticShadowPage_TotalScore, Mode=OneTime}" />
+                                            <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind TotalScore, Mode=OneTime}" />
                                         </TextBlock>
                                     </StackPanel>
 
@@ -329,27 +329,27 @@
                                                Grid.ColumnSpan="2"
                                                Margin="0,8,0,0"
                                                FontSize="12"
-                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
-                                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup}" />
+                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
+                                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup, Mode=OneTime}" />
                                         <Run Text="1" />
                                         <Run Text="" />
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node1.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node1.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                     </TextBlock>
                                     <TextBlock Grid.Row="1"
                                                Grid.ColumnSpan="2"
                                                Margin="0,8,0,0"
                                                HorizontalAlignment="Right"
                                                FontSize="12"
-                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score}" />
-                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node1.Score}" />
+                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score, Mode=OneTime}" />
+                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node1.Score, Mode=OneTime}" />
                                     </TextBlock>
 
                                     <ItemsControl Grid.Row="2"
                                                   Grid.ColumnSpan="2"
                                                   HorizontalAlignment="Center"
-                                                  ItemsSource="{x:Bind Node1.Avatars}"
-                                                  Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                                  ItemsSource="{x:Bind Node1.Avatars, Mode=OneTime}"
+                                                  Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <StackPanel Orientation="Horizontal" Spacing="12" />
@@ -358,21 +358,21 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="fic:PureFictionAvatar">
                                                 <Grid Width="72" Height="84">
-                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}}" />
+                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}, Mode=OneTime}" />
                                                     <sc:CachedImage VerticalAlignment="Top"
                                                                     CornerRadius="0,12,0,0"
-                                                                    Source="{x:Bind Icon}"
+                                                                    Source="{x:Bind Icon, Mode=OneTime}"
                                                                     Stretch="UniformToFill" />
                                                     <Border HorizontalAlignment="Right"
                                                             VerticalAlignment="Top"
                                                             Background="#A0000000"
                                                             CornerRadius="0,12,0,8"
-                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                         <TextBlock Margin="4,2,4,2"
                                                                    FontSize="14"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False"
-                                                                   Text="{x:Bind Rank}" />
+                                                                   Text="{x:Bind Rank, Mode=OneTime}" />
                                                     </Border>
                                                     <Border Height="16"
                                                             Margin="0,0,0,1.5"
@@ -381,7 +381,7 @@
                                                         <TextBlock Margin="0,0,0,1"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center">
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                     </Border>
                                                 </Grid>
@@ -393,27 +393,27 @@
                                     <TextBlock Grid.Row="3"
                                                Grid.ColumnSpan="2"
                                                FontSize="12"
-                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
-                                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup}" />
+                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
+                                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup, Mode=OneTime}" />
                                         <Run Text="2" />
                                         <Run Text="" />
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node2.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node2.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                     </TextBlock>
                                     <TextBlock Grid.Row="3"
                                                Grid.ColumnSpan="2"
                                                HorizontalAlignment="Right"
                                                FontSize="12"
-                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score}" />
-                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node2.Score}" />
+                                               Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score, Mode=OneTime}" />
+                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node2.Score, Mode=OneTime}" />
                                     </TextBlock>
 
                                     <ItemsControl Grid.Row="4"
                                                   Grid.ColumnSpan="2"
                                                   Margin="0,0,0,4"
                                                   HorizontalAlignment="Center"
-                                                  ItemsSource="{x:Bind Node2.Avatars}"
-                                                  Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                                  ItemsSource="{x:Bind Node2.Avatars, Mode=OneTime}"
+                                                  Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <StackPanel Orientation="Horizontal" Spacing="12" />
@@ -422,21 +422,21 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="fic:PureFictionAvatar">
                                                 <Grid Width="72" Height="84">
-                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}}" />
+                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}, Mode=OneTime}" />
                                                     <sc:CachedImage VerticalAlignment="Top"
                                                                     CornerRadius="0,12,0,0"
-                                                                    Source="{x:Bind Icon}"
+                                                                    Source="{x:Bind Icon, Mode=OneTime}"
                                                                     Stretch="UniformToFill" />
                                                     <Border HorizontalAlignment="Right"
                                                             VerticalAlignment="Top"
                                                             Background="#A0000000"
                                                             CornerRadius="0,12,0,8"
-                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                         <TextBlock Margin="4,2,4,2"
                                                                    FontSize="14"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False"
-                                                                   Text="{x:Bind Rank}" />
+                                                                   Text="{x:Bind Rank, Mode=OneTime}" />
                                                     </Border>
                                                     <Border Height="16"
                                                             Margin="0,0,0,1.5"
@@ -445,7 +445,7 @@
                                                         <TextBlock Margin="0,0,0,1"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center">
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                     </Border>
                                                 </Grid>
@@ -460,11 +460,11 @@
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 Spacing="8"
-                                                Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                Visibility="{x:Bind IsFast, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}">
                                         <Image Width="120" Source="ms-appx:///Assets/Image/20004.png" />
                                         <TextBlock HorizontalAlignment="Center"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                   Text="{x:Bind lang:Lang.ForgottenHallPage_QuickCleared}" />
+                                                   Text="{x:Bind lang:Lang.ForgottenHallPage_QuickCleared, Mode=OneTime}" />
                                     </StackPanel>
 
                                 </Grid>
@@ -474,7 +474,7 @@
                                       Height="132"
                                       Padding="20,0,20,0"
                                       VerticalAlignment="Top"
-                                      x:Load="{x:Bind Node3, Converter={StaticResource ObjectToBoolConverter}}">
+                                      x:Load="{x:Bind Node3, Converter={StaticResource ObjectToBoolConverter}, Mode=OneTime}">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition />
@@ -497,10 +497,10 @@
                                         <TextBlock Margin="6,3,0,0"
                                                    VerticalAlignment="Center"
                                                    FontSize="12">
-                                            <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup}" />
+                                            <Run Text="{x:Bind lang:Lang.ForgottenHallPage_TeamSetup, Mode=OneTime}" />
                                             <Run Text="3" />
                                             <Run Text="" />
-                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node3.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Node3.ChallengeTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                         </TextBlock>
                                     </StackPanel>
                                     <TextBlock Grid.Row="0"
@@ -508,15 +508,15 @@
                                                Margin="0,4,0,0"
                                                HorizontalAlignment="Right"
                                                FontSize="12">
-                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score}" />
-                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node3.Score}" />
+                                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.PureFictionPage_Score, Mode=OneTime}" />
+                                        <Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Node3.Score, Mode=OneTime}" />
                                     </TextBlock>
 
                                     <ItemsControl Grid.Row="1"
                                                   Grid.ColumnSpan="2"
                                                   Margin="0,0,0,4"
                                                   HorizontalAlignment="Center"
-                                                  ItemsSource="{x:Bind Node3.Avatars}">
+                                                  ItemsSource="{x:Bind Node3.Avatars, Mode=OneTime}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <StackPanel Orientation="Horizontal" Spacing="12" />
@@ -525,21 +525,21 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="fic:PureFictionAvatar">
                                                 <Grid Width="72" Height="84">
-                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}}" />
+                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}, Mode=OneTime}" />
                                                     <sc:CachedImage VerticalAlignment="Top"
                                                                     CornerRadius="0,12,0,0"
-                                                                    Source="{x:Bind Icon}"
+                                                                    Source="{x:Bind Icon, Mode=OneTime}"
                                                                     Stretch="UniformToFill" />
                                                     <Border HorizontalAlignment="Right"
                                                             VerticalAlignment="Top"
                                                             Background="#A0000000"
                                                             CornerRadius="0,12,0,8"
-                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                                                            Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                                                         <TextBlock Margin="4,2,4,2"
                                                                    FontSize="14"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                    IsTextScaleFactorEnabled="False"
-                                                                   Text="{x:Bind Rank}" />
+                                                                   Text="{x:Bind Rank, Mode=OneTime}" />
                                                     </Border>
                                                     <Border Height="16"
                                                             Margin="0,0,0,1.5"
@@ -548,7 +548,7 @@
                                                         <TextBlock Margin="0,0,0,1"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center">
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                     </Border>
                                                 </Grid>

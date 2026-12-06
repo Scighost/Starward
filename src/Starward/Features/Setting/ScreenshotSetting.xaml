@@ -16,12 +16,12 @@
         <StackPanel Padding="0,0,24,24">
 
             <!--  游戏截图  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.MainPage_GameScreenshot, Mode=OneTime}" />
 
             <!--  内置截图功能会将图片保存到以下文件夹  -->
             <TextBlock Margin="0,12,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder}"
+                       Text="{x:Bind lang:Lang.ScreenshotSetting_TheBuiltInScreenshotFeatureWillSaveImagesToTheFollowingFolder, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  截图文件夹  -->
@@ -40,7 +40,7 @@
                         Style="{ThemeResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE8DE;" />
-                        <TextBlock Text="{x:Bind lang:Lang.Common_ChangeFolder}" />
+                        <TextBlock Text="{x:Bind lang:Lang.Common_ChangeFolder, Mode=OneTime}" />
                     </StackPanel>
                 </Button>
                 <!--  当前截图文件夹  -->
@@ -76,12 +76,12 @@
             <!--  截图快捷键  -->
             <TextBlock Margin="0,16,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcut}" />
+                       Text="{x:Bind lang:Lang.ScreenshotSetting_ScreenshotShortcut, Mode=OneTime}" />
 
             <!--  如果注册单键快捷键 (F1-F12)，需要以管理员权限运行 Starward，否则在游戏中快捷键无法生效。  -->
             <TextBlock Margin="0,8,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  设置快捷键  -->
@@ -99,13 +99,13 @@
             <!--  其他选项  -->
             <TextBlock Margin="0,16,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.ScreenshotSetting_OtherOptions}" />
+                       Text="{x:Bind lang:Lang.ScreenshotSetting_OtherOptions, Mode=OneTime}" />
 
             <!--  图像格式和质量  -->
             <StackPanel Margin="0,8,0,0"
                         Orientation="Horizontal"
                         Spacing="12">
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ScreenshotSetting_FormatAndQuality}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ScreenshotSetting_FormatAndQuality, Mode=OneTime}" />
                 <cwc:Segmented x:Name="Segmented_ScreenshotFormat"
                                VerticalAlignment="Center"
                                SelectedIndex="{x:Bind ScreenshotForamt, Mode=TwoWay}">
@@ -117,9 +117,9 @@
                                VerticalAlignment="Center"
                                SelectedIndex="{x:Bind ScreenshotQuality, Mode=TwoWay}"
                                Visibility="{x:Bind ScreenshotQualityVisibility}">
-                    <cwc:SegmentedItem MinWidth="80" Content="{x:Bind lang:Lang.GameSettingPage_Medium}" />
-                    <cwc:SegmentedItem Content="{x:Bind lang:Lang.GameSettingPage_High}" />
-                    <cwc:SegmentedItem Content="{x:Bind lang:Lang.ScreenshotSetting_Lossless}" />
+                    <cwc:SegmentedItem MinWidth="80" Content="{x:Bind lang:Lang.GameSettingPage_Medium, Mode=OneTime}" />
+                    <cwc:SegmentedItem Content="{x:Bind lang:Lang.GameSettingPage_High, Mode=OneTime}" />
+                    <cwc:SegmentedItem Content="{x:Bind lang:Lang.ScreenshotSetting_Lossless, Mode=OneTime}" />
                 </cwc:Segmented>
             </StackPanel>
 
@@ -127,39 +127,39 @@
             <TextBlock Margin="0,6,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotSetting_HighQualityAVIFAndJPEGXLImageFormatsSaveApproximately85OfStorageSpace}"
+                       Text="{x:Bind lang:Lang.ScreenshotSetting_HighQualityAVIFAndJPEGXLImageFormatsSaveApproximately85OfStorageSpace, Mode=OneTime}"
                        TextWrapping="NoWrap" />
 
             <!--  截图色彩管理  -->
             <ToggleSwitch Margin="0,4,0,0"
                           IsOn="{x:Bind EnableScreenshotColorManagement, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_ColorManagement}"
-                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_ColorManagement}" />
+                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_ColorManagement, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_ColorManagement, Mode=OneTime}" />
 
             <!--  自动复制截图文件  -->
             <ToggleSwitch Margin="0,-4,0,0"
                           IsOn="{x:Bind AutoCopyScreenshotToClipboard, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFile}"
-                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFile}" />
+                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFile, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_AutoCopyScreenshotFile, Mode=OneTime}" />
 
             <!--  自动转换为 SDR 图片  -->
             <ToggleSwitch Margin="0,-4,0,0"
                           IsOn="{x:Bind AutoConvertScreenshotToSDR, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_AutoConvertToSDRImage}"
-                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_AutoConvertToSDRImage}" />
+                          OffContent="{x:Bind lang:Lang.ScreenshotSetting_AutoConvertToSDRImage, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.ScreenshotSetting_AutoConvertToSDRImage, Mode=OneTime}" />
 
             <!--  如果截图为 HDR 图像，将同时保存 SDR 图片。  -->
             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotSetting_WhenCapturingHDRImagesSDRVersionWillAlsoBeSaved}"
+                       Text="{x:Bind lang:Lang.ScreenshotSetting_WhenCapturingHDRImagesSDRVersionWillAlsoBeSaved, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <StackPanel Margin="0,12,0,0"
                         Orientation="Horizontal"
                         Spacing="12">
                 <!--  测试截图  -->
-                <Button Command="{x:Bind TestCaptureCommand}" Content="{x:Bind lang:Lang.ScreenshotSetting_TestScreenshot}" />
+                <Button Command="{x:Bind TestCaptureCommand}" Content="{x:Bind lang:Lang.ScreenshotSetting_TestScreenshot, Mode=OneTime}" />
                 <!--  清除缩略图缓存  -->
-                <Button Command="{x:Bind ClearThumbnailCacheCommand}" Content="{x:Bind lang:Lang.ScreenshotSetting_ClearThumbnailCache}" />
+                <Button Command="{x:Bind ClearThumbnailCacheCommand}" Content="{x:Bind lang:Lang.ScreenshotSetting_ClearThumbnailCache, Mode=OneTime}" />
             </StackPanel>
 
             <!--  截图错误  -->

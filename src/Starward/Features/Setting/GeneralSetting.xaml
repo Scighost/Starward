@@ -16,7 +16,7 @@
 
 
             <!--  语言  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_Language}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_Language, Mode=OneTime}" />
             <ComboBox Name="ComboBox_Language"
                       Height="36"
                       MinWidth="260"
@@ -29,7 +29,7 @@
             <!--  帮助翻译  -->
             <TextBlock Margin="0,12,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://github.com/Scighost/Starward/blob/main/docs/Localization.md" UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_HelpUsTranslateStarward}" />
+                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_HelpUsTranslateStarward, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 
@@ -37,20 +37,20 @@
             <!--  关闭窗口选项  -->
             <TextBlock Margin="0,20,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.ExperienceSettingPage_CloseWindowOption}" />
+                       Text="{x:Bind lang:Lang.ExperienceSettingPage_CloseWindowOption, Mode=OneTime}" />
             <StackPanel Margin="0,12,0,0"
                         Orientation="Horizontal"
                         Spacing="24">
                 <RadioButton Name="RadioButton_CloseWindowOption_Hide"
                              Checked="RadioButton_CloseWindowOption_Checked"
-                             Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToSystemTray}"
+                             Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToSystemTray, Mode=OneTime}"
                              GroupName="CloseWindowOption"
-                             Tag="{x:Bind sfv:MainWindowCloseOption.Hide}" />
+                             Tag="{x:Bind sfv:MainWindowCloseOption.Hide, Mode=OneTime}" />
                 <RadioButton Name="RadioButton_CloseWindowOption_Exit"
                              Checked="RadioButton_CloseWindowOption_Checked"
-                             Content="{x:Bind lang:Lang.ExperienceSettingPage_ExitCompletely}"
+                             Content="{x:Bind lang:Lang.ExperienceSettingPage_ExitCompletely, Mode=OneTime}"
                              GroupName="CloseWindowOption"
-                             Tag="{x:Bind sfv:MainWindowCloseOption.Exit}" />
+                             Tag="{x:Bind sfv:MainWindowCloseOption.Exit, Mode=OneTime}" />
             </StackPanel>
 
             <MenuFlyoutSeparator Margin="0,20,0,0" />
@@ -58,20 +58,20 @@
             <!--  透明/动画效果  -->
             <TextBlock Margin="0,20,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.SettingPage_ForABetterExperiencePleaseEnableTheFollowingFeaturesInSystemSettings}"
+                       Text="{x:Bind lang:Lang.SettingPage_ForABetterExperiencePleaseEnableTheFollowingFeaturesInSystemSettings, Mode=OneTime}"
                        TextWrapping="Wrap" />
             <TextBlock Margin="0,12,0,0" HorizontalAlignment="Left">
                 <Hyperlink Click="Hyperlink_VisualEffects_Click"
                            NavigateUri="ms-settings:easeofaccess-visualeffects"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_TransparencyEffects}" />
+                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_TransparencyEffects, Mode=OneTime}" />
                 </Hyperlink>
                 <Run Text="" />
                 <Run Text="" />
                 <Hyperlink Click="Hyperlink_VisualEffects_Click"
                            NavigateUri="ms-settings:easeofaccess-visualeffects"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_AnimationEffects}" />
+                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_AnimationEffects, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 

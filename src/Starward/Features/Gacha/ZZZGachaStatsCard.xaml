@@ -100,7 +100,7 @@
         <!--  5★ 平均  -->
         <TextBlock Grid.Row="3" Foreground="{ThemeResource Rarity2ForegroundBrush}">
             <Run Text="S" />
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average}" />
+            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Average, Mode=OneTime}" />
             <Run Text="{x:Bind WarpTypeStats.Avarage_5_Desc_Text}" />
         </TextBlock>
         <TextBlock Grid.Row="3"
@@ -114,7 +114,7 @@
         <!--  5★ 统计  -->
         <TextBlock Grid.Row="4" Foreground="{ThemeResource Rarity5ForegroundBrush}">
             <Run Text="S" />
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
         </TextBlock>
         <TextBlock Grid.Row="4"
                    HorizontalAlignment="Right"
@@ -127,7 +127,7 @@
         <!--  4★ 统计  -->
         <TextBlock Grid.Row="5" Foreground="{ThemeResource Rarity4ForegroundBrush}">
             <Run Text="A" />
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
         </TextBlock>
         <TextBlock Grid.Row="5"
                    HorizontalAlignment="Right"
@@ -140,7 +140,7 @@
         <!--  3★ 统计  -->
         <TextBlock Grid.Row="6" Foreground="{ThemeResource Rarity3ForegroundBrush}">
             <Run Text="B" />
-            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats}" />
+            <Run Text="{x:Bind lang:Lang.GachaStatsCard_Stats, Mode=OneTime}" />
         </TextBlock>
         <TextBlock Grid.Row="6"
                    HorizontalAlignment="Right"

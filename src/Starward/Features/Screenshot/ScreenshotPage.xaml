@@ -41,7 +41,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotPage_ScreenshotFolderDoesNotExist}" />
+                       Text="{x:Bind lang:Lang.ScreenshotPage_ScreenshotFolderDoesNotExist, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -50,7 +50,7 @@
                   Grid.Row="0"
                   Grid.RowSpan="2"
                   Padding="24,0,12,12"
-                  CanDragItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}}"
+                  CanDragItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}, Mode=OneTime}"
                   DragItemsStarting="GridView_Images_DragItemsStarting"
                   IsItemClickEnabled="True"
                   ItemClick="GridView_Images_ItemClick"
@@ -143,7 +143,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_Open"
                                                 Click="MenuFlyoutItem_Open_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.Common_Open}">
+                                                Text="{x:Bind lang:Lang.Common_Open, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE8A7;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -152,7 +152,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyFile"
                                                 Click="MenuFlyoutItem_CopyFile_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE8C8;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -161,7 +161,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyAsJPG"
                                                 Click="MenuFlyoutItem_CopyAsJPG_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyAsJPG}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyAsJPG, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xF413;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -171,7 +171,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenInExplorer"
                                                 Click="MenuFlyoutItem_OpenInExplorer_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xEC50;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -180,7 +180,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenWithDefault"
                                                 Click="MenuFlyoutItem_OpenWithDefault_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWithDefaultApp}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWithDefaultApp, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE91B;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -189,7 +189,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenWith"
                                                 Click="MenuFlyoutItem_OpenWith_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE7AC;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -200,7 +200,7 @@
                                                 Click="MenuFlyoutItem_Delete_Click"
                                                 Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.Common_Delete}">
+                                                Text="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE74D;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -261,12 +261,12 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        Text="{x:Bind SelectCountText}" />
             <ToggleButton x:Name="ToggleButton_MultiSelect"
-                          Content="{x:Bind lang:Lang.ScreenshotPage_MultiSelect}"
+                          Content="{x:Bind lang:Lang.ScreenshotPage_MultiSelect, Mode=OneTime}"
                           IsChecked="{x:Bind MutliSelect, Mode=TwoWay}" />
             <Button x:Name="Button_BatchConvert"
                     Command="{x:Bind OpenImageBatchConvertWindowCommand}"
-                    Content="{x:Bind lang:Lang.ScreenshotPage_BatchConvert}" />
-            <Button Command="{x:Bind ManageScreenshotFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_ManageScreenshotFolders}" />
+                    Content="{x:Bind lang:Lang.ScreenshotPage_BatchConvert, Mode=OneTime}" />
+            <Button Command="{x:Bind ManageScreenshotFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_ManageScreenshotFolders, Mode=OneTime}" />
         </StackPanel>
 
 

@@ -17,7 +17,7 @@
         <TextBlock Margin="24,12,0,0"
                    FontSize="20"
                    IsTextScaleFactorEnabled="False"
-                   Text="{x:Bind lang:Lang.FindGamesDialog_FindInstalledGames}" />
+                   Text="{x:Bind lang:Lang.FindGamesDialog_FindInstalledGames, Mode=OneTime}" />
 
         <Button Width="32"
                 Height="32"
@@ -60,7 +60,7 @@
                     <FontIcon Glyph="&#xE945;" IsTextScaleFactorEnabled="False" />
                     <TextBlock FontSize="16"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.FindGamesDialog_QuickSearch}" />
+                               Text="{x:Bind lang:Lang.FindGamesDialog_QuickSearch, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 
@@ -73,7 +73,7 @@
                     <FontIcon Glyph="&#xE838;" IsTextScaleFactorEnabled="False" />
                     <TextBlock FontSize="16"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.SelectDirectoryPage_SelectFolder}" />
+                               Text="{x:Bind lang:Lang.SelectDirectoryPage_SelectFolder, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 
@@ -86,7 +86,7 @@
                     <FontIcon Glyph="&#xF246;" IsTextScaleFactorEnabled="False" />
                     <TextBlock FontSize="16"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.FindGamesDialog_ScanAllDrives}" />
+                               Text="{x:Bind lang:Lang.FindGamesDialog_ScanAllDrives, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 
@@ -98,7 +98,7 @@
                        HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.FindGamesDialog_NoGameFilesWereFound}"
+                       Text="{x:Bind lang:Lang.FindGamesDialog_NoGameFilesWereFound, Mode=OneTime}"
                        TextTrimming="CharacterEllipsis"
                        TextWrapping="Wrap"
                        Visibility="Collapsed" />
@@ -206,19 +206,19 @@
                                             <TextBlock Width="480"
                                                        VerticalAlignment="Center"
                                                        IsTextScaleFactorEnabled="False"
-                                                       Text="{x:Bind InstallPath}"
+                                                       Text="{x:Bind InstallPath, Mode=OneTime}"
                                                        TextTrimming="CharacterEllipsis" />
                                             <TextBlock Width="40"
                                                        Margin="20,0,0,0"
                                                        VerticalAlignment="Center"
                                                        IsTextScaleFactorEnabled="False"
-                                                       Text="{x:Bind Version}"
+                                                       Text="{x:Bind Version, Mode=OneTime}"
                                                        TextTrimming="CharacterEllipsis" />
                                             <TextBlock Width="80"
                                                        VerticalAlignment="Center"
                                                        HorizontalTextAlignment="Right"
                                                        IsTextScaleFactorEnabled="False"
-                                                       Text="{x:Bind SizeText}"
+                                                       Text="{x:Bind SizeText, Mode=OneTime}"
                                                        TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -238,11 +238,11 @@
                         Spacing="24">
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.FindGamesDialog_SelectTheGamesToAdd}" />
+                           Text="{x:Bind lang:Lang.FindGamesDialog_SelectTheGamesToAdd, Mode=OneTime}" />
                 <Button Padding="16,8,16,8"
                         BorderThickness="0"
                         Command="{x:Bind AddGamesCommand}"
-                        Content="{x:Bind lang:Lang.FindGamesDialog_AddGames}"
+                        Content="{x:Bind lang:Lang.FindGamesDialog_AddGames, Mode=OneTime}"
                         Style="{ThemeResource AccentButtonStyle}" />
             </StackPanel>
 

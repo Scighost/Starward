@@ -57,7 +57,7 @@
                     Command="{x:Bind ChangeGameAccountCommand}"
                     CornerRadius="20,0,0,20"
                     IsEnabled="{x:Bind CanChangeGameAccount}">
-                <TextBlock Margin="8,0,0,0" Text="{x:Bind lang:Lang.LauncherPage_SwitchAccount}" />
+                <TextBlock Margin="8,0,0,0" Text="{x:Bind lang:Lang.LauncherPage_SwitchAccount, Mode=OneTime}" />
             </Button>
             <!--  编辑  -->
             <Button Grid.Column="1"
@@ -76,12 +76,12 @@
                                     Spacing="4">
                             <TextBlock FontSize="16"
                                        FontWeight="SemiBold"
-                                       Text="{x:Bind lang:Lang.LauncherPage_AccountInformation}" />
+                                       Text="{x:Bind lang:Lang.LauncherPage_AccountInformation, Mode=OneTime}" />
                             <Button Width="0"
                                     Height="0"
                                     IsHitTestVisible="False" />
                             <!--  昵称  -->
-                            <TextBlock Text="{x:Bind lang:Lang.LauncherPage_Nickname}" />
+                            <TextBlock Text="{x:Bind lang:Lang.LauncherPage_Nickname, Mode=OneTime}" />
                             <TextBox Name="TextBox_Nickname"
                                      IsSpellCheckEnabled="False"
                                      Text="{x:Bind SelectGameAccount.Name, Mode=TwoWay}" />
@@ -96,7 +96,7 @@
                             <TextBlock Margin="4,8,0,0"
                                        FontSize="12"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GameAccountSwitcher_TheCurrentlyLoggedInAccountIsNotSaved}"
+                                       Text="{x:Bind lang:Lang.GameAccountSwitcher_TheCurrentlyLoggedInAccountIsNotSaved, Mode=OneTime}"
                                        TextWrapping="Wrap"
                                        Visibility="{x:Bind SelectGameAccount.IsSaved, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
                             <!--  保存和删除  -->
@@ -118,7 +118,7 @@
                                         <FontIcon Name="FontIcon_SaveGameAccount"
                                                   FontSize="16"
                                                   Glyph="&#xE74E;" />
-                                        <TextBlock Text="{x:Bind lang:Lang.Common_Save}" />
+                                        <TextBlock Text="{x:Bind lang:Lang.Common_Save, Mode=OneTime}" />
                                     </StackPanel>
                                 </Button>
                                 <!--  删除  -->
@@ -131,11 +131,11 @@
                                         <MenuFlyout>
                                             <MenuFlyoutItem Command="{x:Bind DeleteGameAccountCommand}"
                                                             Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                                            Text="{x:Bind lang:Lang.LauncherPage_ConfirmDelete}" />
+                                                            Text="{x:Bind lang:Lang.LauncherPage_ConfirmDelete, Mode=OneTime}" />
                                         </MenuFlyout>
                                     </Button.Flyout>
                                     <StackPanel Orientation="Horizontal" Spacing="12">
-                                        <TextBlock Text="{x:Bind lang:Lang.Common_Delete}" />
+                                        <TextBlock Text="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}" />
                                         <FontIcon FontSize="16" Glyph="&#xE74D;" />
                                     </StackPanel>
                                 </Button>

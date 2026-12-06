@@ -68,26 +68,26 @@
                 <NavigationViewItem Name="NavigationViewItem_Launcher"
                                     IsSelected="True"
                                     Tag="GameLauncherPage"
-                                    ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_Launcer}">
+                                    ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_Launcer, Mode=OneTime}">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE80F;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <Border Height="40">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_Launcer}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_Launcer, Mode=OneTime}" />
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
                 <!--  游戏截图  -->
                 <NavigationViewItem Name="NavigationViewItem_Screenshot"
                                     Tag="ScreenshotPage"
-                                    ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_GameScreenshot}">
+                                    ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_GameScreenshot, Mode=OneTime}">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE91B;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <Border Height="40">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_GameScreenshot, Mode=OneTime}" />
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
@@ -116,26 +116,26 @@
                 <!--  账号记录  -->
                 <NavigationViewItem Name="NavigationViewItem_SelfQuery"
                                     Tag="SelfQueryPage"
-                                    ToolTipService.ToolTip="{x:Bind lang:Lang.SelfQueryPage_AccountRecords}">
+                                    ToolTipService.ToolTip="{x:Bind lang:Lang.SelfQueryPage_AccountRecords, Mode=OneTime}">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE8C7;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <Border Height="40">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.SelfQueryPage_AccountRecords}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.SelfQueryPage_AccountRecords, Mode=OneTime}" />
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
                 <!--  千星奇域颂愿  -->
                 <NavigationViewItem Name="NavigationViewItem_GenshinBeyondGacha"
                                     Tag="GenshinBeyondGachaPage"
-                                    ToolTipService.ToolTip="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde}">
+                                    ToolTipService.ToolTip="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde, Mode=OneTime}">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE776;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <Border Height="40">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GenshinBeyondGachaPage_MiliastraWonderlandOde, Mode=OneTime}" />
                         </Border>
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
@@ -226,14 +226,14 @@
                                             <TextBlock FontSize="12"
                                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                                        IsTextScaleFactorEnabled="False"
-                                                       Text="{x:Bind lang:Lang.MainView_LogInAgain}" />
+                                                       Text="{x:Bind lang:Lang.MainView_LogInAgain, Mode=OneTime}" />
                                         </Button>
                                         <!--  登录  -->
                                         <Button Margin="0,16,0,0"
                                                 HorizontalAlignment="Center"
                                                 BorderThickness="0"
                                                 Command="{x:Bind HypLoginCommand}"
-                                                Content="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn}"
+                                                Content="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn, Mode=OneTime}"
                                                 IsTextScaleFactorEnabled="False"
                                                 Visibility="{x:Bind CurrentPassportUser, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
                                     </StackPanel>
@@ -249,7 +249,7 @@
                                                 Padding="0"
                                                 BorderThickness="0"
                                                 Command="{x:Bind HypLoginCommand}"
-                                                ToolTipService.ToolTip="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn}"
+                                                ToolTipService.ToolTip="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn, Mode=OneTime}"
                                                 Visibility="{x:Bind CurrentPassportUser, Converter={StaticResource ObjectToVisibilityConverter}}">
                                             <FontIcon FontSize="16"
                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -263,7 +263,7 @@
                                                 Padding="0"
                                                 BorderThickness="0"
                                                 Command="{x:Bind HypLogoutCommand}"
-                                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_LogOut}"
+                                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_LogOut, Mode=OneTime}"
                                                 Visibility="Collapsed">
                                             <FontIcon FontSize="16"
                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -321,7 +321,7 @@
                                                             Padding="0"
                                                             Click="Button_HypLogout_Click"
                                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                                                            ToolTipService.ToolTip="{x:Bind lang:Lang.Common_LogOut}">
+                                                            ToolTipService.ToolTip="{x:Bind lang:Lang.Common_LogOut, Mode=OneTime}">
                                                         <FontIcon FontSize="16"
                                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                                   Glyph="&#xE7E8;"
@@ -341,8 +341,8 @@
                                             CornerRadius="8">
                                         <ToggleSwitch IsOn="{x:Bind AuthLoginGameByPassportAccount, Mode=TwoWay}"
                                                       IsTextScaleFactorEnabled="False"
-                                                      OffContent="{x:Bind lang:Lang.MainView_UseTheCurrentAccountToLogIntoTheGame}"
-                                                      OnContent="{x:Bind lang:Lang.MainView_UseTheCurrentAccountToLogIntoTheGame}" />
+                                                      OffContent="{x:Bind lang:Lang.MainView_UseTheCurrentAccountToLogIntoTheGame, Mode=OneTime}"
+                                                      OnContent="{x:Bind lang:Lang.MainView_UseTheCurrentAccountToLogIntoTheGame, Mode=OneTime}" />
                                     </Border>
 
                                 </Grid>

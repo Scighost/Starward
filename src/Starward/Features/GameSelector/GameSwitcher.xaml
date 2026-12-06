@@ -26,7 +26,7 @@
         <!--  游戏图标  -->
         <ListView Grid.Column="1"
                   AllowDrop="True"
-                  CanReorderItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}}"
+                  CanReorderItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}, Mode=OneTime}"
                   ItemsSource="{x:Bind PinnedGameIcons}"
                   ScrollViewer.HorizontalScrollBarVisibility="Hidden"
                   ScrollViewer.HorizontalScrollMode="Auto"

@@ -29,12 +29,12 @@
             <TextBlock FontSize="24"
                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.WelcomeView_DearPlayerWelcomeToStarward}" />
+                       Text="{x:Bind lang:Lang.WelcomeView_DearPlayerWelcomeToStarward, Mode=OneTime}" />
             <TextBlock Margin="0,20,0,0"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.WelcomeView_WelcomeToStarwardDescription}"
+                       Text="{x:Bind lang:Lang.WelcomeView_WelcomeToStarwardDescription, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  数据文件夹  -->
@@ -42,7 +42,7 @@
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.WelcomeView_SelectUserDataFolderDescription}"
+                       Text="{x:Bind lang:Lang.WelcomeView_SelectUserDataFolderDescription, Mode=OneTime}"
                        TextWrapping="Wrap" />
             <StackPanel Margin="0,12,0,0"
                         Orientation="Horizontal"
@@ -62,7 +62,7 @@
                         Spacing="12">
                 <Button BorderThickness="0"
                         Command="{x:Bind ChangeUserDataFolderCommand}"
-                        Content="{x:Bind lang:Lang.SelectDirectoryPage_SelectFolder}"
+                        Content="{x:Bind lang:Lang.SelectDirectoryPage_SelectFolder, Mode=OneTime}"
                         IsTextScaleFactorEnabled="False"
                         Style="{ThemeResource AccentButtonStyle}" />
                 <TextBlock VerticalAlignment="Center"
@@ -78,7 +78,7 @@
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.WelcomeView_BeforeStartingSomeNecessaryEnvironmentChecksAreRequired}" />
+                       Text="{x:Bind lang:Lang.WelcomeView_BeforeStartingSomeNecessaryEnvironmentChecksAreRequired, Mode=OneTime}" />
 
 
             <!--  WebView2  -->
@@ -103,11 +103,11 @@
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource SystemFillColorCautionBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.WelcomeView_NotInstalled}"
+                           Text="{x:Bind lang:Lang.WelcomeView_NotInstalled, Mode=OneTime}"
                            Visibility="{x:Bind sh:BindConverter.ObjectToVisibilityReversed(WebView2Version)}" />
                 <HyperlinkButton Padding="8,4,8,4"
                                  VerticalAlignment="Center"
-                                 Content="{x:Bind lang:Lang.WelcomeView_InstallNow}"
+                                 Content="{x:Bind lang:Lang.WelcomeView_InstallNow, Mode=OneTime}"
                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                  IsTextScaleFactorEnabled="False"
                                  NavigateUri="https://developer.microsoft.com/microsoft-edge/webview2"
@@ -131,16 +131,16 @@
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.WelcomeView_Installed}"
+                           Text="{x:Bind lang:Lang.WelcomeView_Installed, Mode=OneTime}"
                            Visibility="{x:Bind WebpDecoderSupport}" />
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource SystemFillColorCautionBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.WelcomeView_NotInstalled}"
+                           Text="{x:Bind lang:Lang.WelcomeView_NotInstalled, Mode=OneTime}"
                            Visibility="{x:Bind sh:BindConverter.BoolToVisibilityReversed(WebpDecoderSupport)}" />
                 <HyperlinkButton Padding="8,4,8,4"
                                  VerticalAlignment="Center"
-                                 Content="{x:Bind lang:Lang.WelcomeView_InstallNow}"
+                                 Content="{x:Bind lang:Lang.WelcomeView_InstallNow, Mode=OneTime}"
                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                  IsTextScaleFactorEnabled="False"
                                  NavigateUri="https://apps.microsoft.com/detail/9pg2dk419drg"
@@ -151,20 +151,20 @@
             <TextBlock Margin="0,32,0,0"
                        HorizontalAlignment="Left"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.SettingPage_ForABetterExperiencePleaseEnableTheFollowingFeaturesInSystemSettings}"
+                       Text="{x:Bind lang:Lang.SettingPage_ForABetterExperiencePleaseEnableTheFollowingFeaturesInSystemSettings, Mode=OneTime}"
                        TextWrapping="Wrap" />
             <TextBlock Margin="0,12,0,0" HorizontalAlignment="Left">
                 <Hyperlink Click="Hyperlink_Click"
                            NavigateUri="ms-settings:easeofaccess-visualeffects"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_TransparencyEffects}" />
+                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_TransparencyEffects, Mode=OneTime}" />
                 </Hyperlink>
                 <Run Text="" />
                 <Run Text="" />
                 <Hyperlink Click="Hyperlink_Click"
                            NavigateUri="ms-settings:easeofaccess-visualeffects"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_AnimationEffects}" />
+                    <Run Text="{x:Bind lang:Lang.AppearanceSettingPage_AnimationEffects, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 
@@ -172,7 +172,7 @@
             <TextBlock Margin="0,20,0,0"
                        HorizontalAlignment="Left"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.WelcomeView_IfStarwardTakesALongTimeToStartItIsRecommendedToDisableSmartAppControlInWindowsSecurity}"
+                       Text="{x:Bind lang:Lang.WelcomeView_IfStarwardTakesALongTimeToStartItIsRecommendedToDisableSmartAppControlInWindowsSecurity, Mode=OneTime}"
                        TextWrapping="Wrap"
                        Visibility="{x:Bind IsWin11}" />
             <TextBlock Margin="0,12,0,0"
@@ -181,14 +181,14 @@
                 <Hyperlink Click="Hyperlink_Click"
                            NavigateUri="windowsdefender://smartapp"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.WelcomeView_OpenWindowsSecurity}" />
+                    <Run Text="{x:Bind lang:Lang.WelcomeView_OpenWindowsSecurity, Mode=OneTime}" />
                 </Hyperlink>
                 <Run Text="" />
                 <Run Text="" />
                 <Hyperlink Click="Hyperlink_Click"
                            NavigateUri="https://github.com/Scighost/Starward/issues/1388"
                            UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.WelcomeView_LearnMore}" />
+                    <Run Text="{x:Bind lang:Lang.WelcomeView_LearnMore, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 
@@ -209,7 +209,7 @@
             <TextBlock Margin="4,0,8,0"
                        FontSize="14"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.WelcomeView_StarwardStart}" />
+                       Text="{x:Bind lang:Lang.WelcomeView_StarwardStart, Mode=OneTime}" />
         </Button>
 
 

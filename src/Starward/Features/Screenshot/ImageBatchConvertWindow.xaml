@@ -7,7 +7,7 @@
                xmlns:local="using:Starward.Features.Screenshot"
                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                xmlns:sf="using:Starward.Features"
-               Title="{x:Bind lang:Lang.ImageBatchConvertWindow_ImageBatchConvert}"
+               Title="{x:Bind lang:Lang.ImageBatchConvertWindow_ImageBatchConvert, Mode=OneTime}"
                x:DefaultBindMode="OneWay"
                mc:Ignorable="d">
 
@@ -24,7 +24,7 @@
         <TextBlock Margin="12,0,0,0"
                    VerticalAlignment="Center"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="{x:Bind lang:Lang.ImageBatchConvertWindow_ImageBatchConvert}" />
+                   Text="{x:Bind lang:Lang.ImageBatchConvertWindow_ImageBatchConvert, Mode=OneTime}" />
 
         <Grid Grid.Row="1" Margin="12,4,12,0">
             <StackPanel VerticalAlignment="Center"
@@ -34,13 +34,13 @@
                 <Button x:Name="Button_Import"
                         VerticalAlignment="Center"
                         Click="Button_Import_Click"
-                        Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Import}" />
+                        Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Import, Mode=OneTime}" />
                 <!--  输出格式  -->
                 <ComboBox x:Name="ComboBox_OutputFormat"
                           MinWidth="100"
                           Padding="18.5,0,0,0"
                           VerticalAlignment="Center"
-                          PlaceholderText="{x:Bind lang:Lang.ImageBatchConvertWindow_SelectOutputFormat}">
+                          PlaceholderText="{x:Bind lang:Lang.ImageBatchConvertWindow_SelectOutputFormat, Mode=OneTime}">
                     <ComboBoxItem Content="JPEG" />
                     <ComboBoxItem Content="PNG" />
                     <ComboBoxItem Content="AVIF" />
@@ -51,13 +51,13 @@
                           MinWidth="120"
                           Padding="18.5,0,0,0"
                           VerticalAlignment="Center"
-                          PlaceholderText="{x:Bind lang:Lang.ImageBatchConvertWindow_IfOutputFileExists}">
-                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_SkipDefault}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_Overwrite}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_Rename}" />
+                          PlaceholderText="{x:Bind lang:Lang.ImageBatchConvertWindow_IfOutputFileExists, Mode=OneTime}">
+                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_SkipDefault, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_Overwrite, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.ImageBatchConvertWindow_Rename, Mode=OneTime}" />
                 </ComboBox>
                 <!--  质量  -->
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ImageBatchConvertWindow_Quality}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ImageBatchConvertWindow_Quality, Mode=OneTime}" />
                 <Slider x:Name="Slider_Quality"
                         Width="120"
                         VerticalAlignment="Center"
@@ -72,7 +72,7 @@
                 <Button x:Name="Button_StartConvert"
                         VerticalAlignment="Center"
                         Click="Button_StartConvert_Click"
-                        Content="{x:Bind lang:Lang.ImageBatchConvertWindow_StartConvert}" />
+                        Content="{x:Bind lang:Lang.ImageBatchConvertWindow_StartConvert, Mode=OneTime}" />
                 <ProgressRing Width="24"
                               Height="24"
                               IsIndeterminate="True"
@@ -81,11 +81,11 @@
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            Visibility="{x:Bind DisplayInfo}">
-                    <Run Text="{x:Bind lang:Lang.Common_Success}" />
+                    <Run Text="{x:Bind lang:Lang.Common_Success, Mode=OneTime}" />
                     <Run Text="{x:Bind SuccessCount}" /><Run Text="/" /><Run Text="{x:Bind TotalCount}" />
                     <Run Text="" />
                     <Run Text="" />
-                    <Run Text="{x:Bind lang:Lang.Common_Failed}" />
+                    <Run Text="{x:Bind lang:Lang.Common_Failed, Mode=OneTime}" />
                     <Run Text="{x:Bind ErrorCount}" />
                     <Run Text="" />
                     <Run Text="" />
@@ -102,12 +102,12 @@
                 <!--  停止  -->
                 <Button x:Name="Button_Stop"
                         Click="Button_Stop_Click"
-                        Content="{x:Bind lang:Lang.DownloadGamePage_Stop}" />
+                        Content="{x:Bind lang:Lang.DownloadGamePage_Stop, Mode=OneTime}" />
 
                 <!--  清除  -->
                 <Button x:Name="Button_Clear"
                         Click="Button_Clear_Click"
-                        Content="{x:Bind lang:Lang.Common_Clear}" />
+                        Content="{x:Bind lang:Lang.Common_Clear, Mode=OneTime}" />
             </StackPanel>
         </Grid>
 
@@ -121,7 +121,7 @@
             </Grid.ColumnDefinitions>
             <Button x:Name="Button_OutputFolder"
                     Click="Button_OutputFolder_Click"
-                    Content="{x:Bind lang:Lang.ImageBatchConvertWindow_OutputFolder}" />
+                    Content="{x:Bind lang:Lang.ImageBatchConvertWindow_OutputFolder, Mode=OneTime}" />
             <TextBlock Grid.Column="1"
                        VerticalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"

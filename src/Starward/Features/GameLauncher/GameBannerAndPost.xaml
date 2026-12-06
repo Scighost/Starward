@@ -47,7 +47,7 @@
                                         VerticalAlignment="Center"
                                         sh:PointerCursor.CursorShape="Hand"
                                         IsRightTapEnabled="False"
-                                        Source="{x:Bind Image.Url}"
+                                        Source="{x:Bind Image.Url, Mode=OneTime}"
                                         Stretch="UniformToFill"
                                         Tapped="Image_Banner_Tapped" />
                     </DataTemplate>
@@ -81,7 +81,7 @@
                     <DataTemplate x:DataType="local:GamePostGroup">
                         <TextBlock FontSize="16"
                                    FontWeight="Bold"
-                                   Text="{x:Bind Header}" />
+                                   Text="{x:Bind Header, Mode=OneTime}" />
                     </DataTemplate>
                 </Pivot.HeaderTemplate>
                 <Pivot.RightHeader>
@@ -89,7 +89,7 @@
                             Margin="0,0,8,0"
                             Command="{x:Bind OpenGameNoticeWindowCommand}"
                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                            ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_GameNotices}"
+                            ToolTipService.ToolTip="{x:Bind lang:Lang.MainPage_GameNotices, Mode=OneTime}"
                             Visibility="Collapsed">
                         <Grid>
                             <FontIcon FontSize="18"
@@ -111,7 +111,7 @@
                             <ScrollViewer Margin="0,0,-12,0"
                                           HorizontalScrollBarVisibility="Disabled"
                                           VerticalScrollBarVisibility="Auto">
-                                <ItemsRepeater Margin="0,0,16,8" ItemsSource="{x:Bind List}">
+                                <ItemsRepeater Margin="0,0,16,8" ItemsSource="{x:Bind List, Mode=OneTime}">
                                     <ItemsRepeater.Layout>
                                         <StackLayout Spacing="8" />
                                     </ItemsRepeater.Layout>
@@ -124,15 +124,15 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock VerticalAlignment="Center" TextTrimming="WordEllipsis">
                                                     <Hyperlink Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                                               NavigateUri="{x:Bind Link}"
+                                                               NavigateUri="{x:Bind Link, Mode=OneTime}"
                                                                UnderlineStyle="None">
-                                                        <Run Text="{x:Bind Title}" />
+                                                        <Run Text="{x:Bind Title, Mode=OneTime}" />
                                                     </Hyperlink>
                                                 </TextBlock>
                                                 <TextBlock Grid.Column="1"
                                                            VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                           Text="{x:Bind Date}" />
+                                                           Text="{x:Bind Date, Mode=OneTime}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>

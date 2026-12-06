@@ -44,7 +44,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -68,7 +68,7 @@
                                   Glyph="&#xE72C;"
                                   Visibility="{x:Bind InitializeDataCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
                     </Grid>
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -87,7 +87,7 @@
                                   Glyph="&#xEA37;"
                                   Visibility="{x:Bind GetDataDetailsCommand.IsRunning, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
                     </Grid>
-                    <TextBlock Text="{x:Bind lang:Lang.TravelersDiaryPage_GetDetails}" />
+                    <TextBlock Text="{x:Bind lang:Lang.TravelersDiaryPage_GetDetails, Mode=OneTime}" />
                 </StackPanel>
                 <Button.Flyout>
                     <MenuFlyout x:Name="MenuFlyout_GetDetails" Placement="RightEdgeAlignedTop" />
@@ -120,7 +120,7 @@
                             <RowDefinition />
                         </Grid.RowDefinitions>
                         <TextBlock FontSize="16">
-                            <Run Text="{x:Bind Year}" /><Run Text="-" /><Run Text="{x:Bind Month.ToString('D2', x:Null)}" />
+                            <Run Text="{x:Bind Year, Mode=OneTime}" /><Run Text="-" /><Run Text="{x:Bind Month.ToString('D2', x:Null), Mode=OneTime}" />
                         </TextBlock>
                         <Image Grid.Row="1"
                                Width="20"
@@ -130,7 +130,7 @@
                         <TextBlock Grid.Row="1"
                                    Margin="24,0,0,0"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind CurrentPrimogems}" />
+                                   Text="{x:Bind CurrentPrimogems, Mode=OneTime}" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
@@ -145,7 +145,7 @@
                 <!--  Real-Time Data  -->
                 <TextBlock FontSize="16"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.TravelersDiaryPage_RealTimeData}"
+                           Text="{x:Bind lang:Lang.TravelersDiaryPage_RealTimeData, Mode=OneTime}"
                            Visibility="{x:Bind CurrentSummary, Converter={StaticResource ObjectToVisibilityConverter}}" />
                 <Grid Padding="24,8,24,8"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
@@ -169,7 +169,7 @@
                     <TextBlock Grid.Row="0"
                                Grid.Column="0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisDay}" />
+                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisDay, Mode=OneTime}" />
                     <StackPanel Grid.Row="0"
                                 Grid.Column="1"
                                 Orientation="Horizontal"
@@ -188,7 +188,7 @@
                     <TextBlock Grid.Row="1"
                                Grid.Column="0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisMonth}" />
+                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisMonth, Mode=OneTime}" />
                     <StackPanel Grid.Row="1"
                                 Grid.Column="1"
                                 Orientation="Horizontal"
@@ -207,7 +207,7 @@
                     <TextBlock Grid.Row="2"
                                Margin="0,8,0,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.TravelersDiaryPage_PrimogemsObtained}" />
+                               Text="{x:Bind lang:Lang.TravelersDiaryPage_PrimogemsObtained, Mode=OneTime}" />
                     <sc:ColorRectChart Grid.Row="3"
                                        Grid.ColumnSpan="3"
                                        Height="20"
@@ -248,7 +248,7 @@
                            FontSize="16"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            Visibility="{x:Bind SelectMonthData, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Run Text="{x:Bind lang:Lang.TravelersDiaryPage_HistoricalData}" />
+                    <Run Text="{x:Bind lang:Lang.TravelersDiaryPage_HistoricalData, Mode=OneTime}" />
                     <Run Text="" />
                     <Run Text="{x:Bind SelectMonthData.Year}" /><Run Text="-" /><Run Text="{x:Bind SelectMonthData.Month.ToString('D2', x:Null)}" />
                 </TextBlock>
@@ -274,7 +274,7 @@
                     <TextBlock Grid.Row="1"
                                Grid.Column="0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisMonth}" />
+                               Text="{x:Bind lang:Lang.TravelersDiaryPage_AcquiredThisMonth, Mode=OneTime}" />
                     <StackPanel Grid.Row="1"
                                 Grid.Column="1"
                                 Orientation="Horizontal"
@@ -293,7 +293,7 @@
                     <TextBlock Grid.Row="2"
                                Margin="0,8,0,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.TravelersDiaryPage_PrimogemsObtained}" />
+                               Text="{x:Bind lang:Lang.TravelersDiaryPage_PrimogemsObtained, Mode=OneTime}" />
                     <sc:ColorRectChart Grid.Row="3"
                                        Grid.ColumnSpan="3"
                                        Height="20"
@@ -334,7 +334,7 @@
                            FontSize="16"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            Visibility="{x:Bind SelectMonthData, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Run Text="{x:Bind lang:Lang.HoyolabToolboxPage_DailyData}" />
+                    <Run Text="{x:Bind lang:Lang.HoyolabToolboxPage_DailyData, Mode=OneTime}" />
                     <Run Text="" />
                     <Run Text="{x:Bind SelectMonthData.Year}" /><Run Text="-" /><Run Text="{x:Bind SelectMonthData.Month.ToString('D2', x:Null)}" />
                 </TextBlock>

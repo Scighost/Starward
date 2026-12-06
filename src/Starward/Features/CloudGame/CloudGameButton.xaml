@@ -43,7 +43,7 @@
                                VerticalAlignment="Bottom"
                                FontSize="16"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.CloudGameButton_CloudGame}" />
+                               Text="{x:Bind lang:Lang.CloudGameButton_CloudGame, Mode=OneTime}" />
 
                     <Border x:Name="Button_StartGame"
                             Grid.Row="1"
@@ -57,7 +57,7 @@
                                 VerticalAlignment="Stretch"
                                 Command="{x:Bind StartGameCommand}"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_StartGame}" />
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_StartGame, Mode=OneTime}" />
                         </Button>
                     </Border>
 
@@ -73,7 +73,7 @@
                                 VerticalAlignment="Stretch"
                                 Command="{x:Bind InstallGameCommand}"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
-                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_InstallGame}" />
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_InstallGame, Mode=OneTime}" />
                         </Button>
                     </Border>
 

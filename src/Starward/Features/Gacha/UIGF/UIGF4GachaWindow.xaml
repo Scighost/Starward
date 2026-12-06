@@ -22,7 +22,7 @@
         <TextBlock Margin="12,0,0,0"
                    VerticalAlignment="Center"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-            <Run Text="{x:Bind lang:Lang.ToolboxSetting_GachaRecordsImportExport}" />
+            <Run Text="{x:Bind lang:Lang.ToolboxSetting_GachaRecordsImportExport, Mode=OneTime}" />
             <Run Text="(UIGF v4.2)" />
         </TextBlock>
 
@@ -39,7 +39,7 @@
             </Pivot.Resources>
 
             <!--  导出  -->
-            <PivotItem Header="{x:Bind lang:Lang.GachaImportAndExportWindow_Export}">
+            <PivotItem Header="{x:Bind lang:Lang.GachaImportAndExportWindow_Export, Mode=OneTime}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -51,10 +51,10 @@
                     <StackPanel Margin="12,0,0,0"
                                 Orientation="Horizontal"
                                 Spacing="12">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectTheGachaRecordsToExport}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectTheGachaRecordsToExport, Mode=OneTime}" />
                         <Button x:Name="Button_Export"
                                 Command="{x:Bind ExportCommand}"
-                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Export}" />
+                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Export, Mode=OneTime}" />
                         <TextBlock VerticalAlignment="Center"
                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                    Text="{x:Bind ExportError}" />
@@ -63,7 +63,7 @@
                     <TextBlock Grid.Row="1"
                                Margin="296,8,0,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TheLastGachaPull}" />
+                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TheLastGachaPull, Mode=OneTime}" />
 
                     <StackPanel Grid.Row="2"
                                 Margin="92,0,0,0"
@@ -76,17 +76,17 @@
                         <TextBlock Width="80"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Count}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Count, Mode=OneTime}" />
                         <TextBlock Width="160"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeServerTimeZone}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeServerTimeZone, Mode=OneTime}" />
                         <TextBlock Width="200"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Name}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Name, Mode=OneTime}" />
                     </StackPanel>
 
                     <ListView x:Name="ListView_Export"
@@ -122,7 +122,7 @@
             </PivotItem>
 
             <!--  导入  -->
-            <PivotItem Header="{x:Bind lang:Lang.GachaImportAndExportWindow_Import}">
+            <PivotItem Header="{x:Bind lang:Lang.GachaImportAndExportWindow_Import, Mode=OneTime}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -135,13 +135,13 @@
                     <StackPanel Margin="12,0,0,0"
                                 Orientation="Horizontal"
                                 Spacing="12">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectTheFileToImport}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectTheFileToImport, Mode=OneTime}" />
                         <Button x:Name="Button_SelectFile"
                                 Command="{x:Bind SelectFileCommand}"
-                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectFile}" />
+                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_SelectFile, Mode=OneTime}" />
                         <Button x:Name="Button_Import"
                                 Command="{x:Bind ImportCommand}"
-                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Import}" />
+                                Content="{x:Bind lang:Lang.GachaImportAndExportWindow_Import, Mode=OneTime}" />
                         <TextBlock VerticalAlignment="Center"
                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                    Text="{x:Bind ImportError}" />
@@ -150,13 +150,13 @@
                     <TextBlock Grid.Row="1"
                                Margin="12,8,0,0"
                                Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffsetWarning}"
+                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffsetWarning, Mode=OneTime}"
                                TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="2"
                                Margin="296,8,0,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TheLastGachaPull}" />
+                               Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TheLastGachaPull, Mode=OneTime}" />
 
                     <StackPanel Grid.Row="3"
                                 Margin="92,0,0,0"
@@ -169,27 +169,27 @@
                         <TextBlock Width="80"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Count}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Count, Mode=OneTime}" />
                         <TextBlock Width="160"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeServerTimeZone}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeServerTimeZone, Mode=OneTime}" />
                         <TextBlock Width="200"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Name}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_Name, Mode=OneTime}" />
                         <TextBlock Width="160"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffset}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_TimeZoneOffset, Mode=OneTime}" />
                         <TextBlock Width="160"
                                    VerticalAlignment="Bottom"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_OffsetTime}" />
+                                   Text="{x:Bind lang:Lang.GachaImportAndExportWindow_OffsetTime, Mode=OneTime}" />
                     </StackPanel>
 
 

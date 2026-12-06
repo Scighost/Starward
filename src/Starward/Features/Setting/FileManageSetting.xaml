@@ -16,10 +16,10 @@
 
 
             <!--  用户数据文件夹  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.FileSettingPage_DataFolder}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.FileSettingPage_DataFolder, Mode=OneTime}" />
             <TextBlock Margin="0,12,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.FileSettingPage_DataFolderIsImportant}"
+                       Text="{x:Bind lang:Lang.FileSettingPage_DataFolderIsImportant, Mode=OneTime}"
                        TextWrapping="Wrap" />
             <Grid Margin="0,12,0,0">
                 <Grid.ColumnDefinitions>
@@ -36,7 +36,7 @@
                         Style="{ThemeResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE8DE;" />
-                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_ReselectDataFolder}" />
+                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_ReselectDataFolder, Mode=OneTime}" />
                     </StackPanel>
                 </Button>
                 <!--  当前用户数据文件夹  -->
@@ -56,7 +56,7 @@
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextTrimmedChanged="TextBlock_IsTextTrimmedChanged"
                                    MaxLines="2"
-                                   Text="{x:Bind s:AppConfig.UserDataFolder}"
+                                   Text="{x:Bind s:AppConfig.UserDataFolder, Mode=OneTime}"
                                    TextTrimming="CharacterEllipsis"
                                    TextWrapping="Wrap" />
                         <FontIcon Grid.Column="1"
@@ -82,7 +82,7 @@
                         Style="{ThemeResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xF413;" />
-                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_BackupDatabase}" />
+                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_BackupDatabase, Mode=OneTime}" />
                     </StackPanel>
                 </Button>
                 <ProgressRing Width="28"
@@ -118,7 +118,7 @@
                     Style="{ThemeResource AccentButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE74D;" />
-                    <TextBlock Text="{x:Bind lang:Lang.SettingPage_DeleteAllSettings}" />
+                    <TextBlock Text="{x:Bind lang:Lang.SettingPage_DeleteAllSettings, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 
@@ -126,7 +126,7 @@
             <!--  日志  -->
             <TextBlock Margin="0,20,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.FileSettingPage_Log}" />
+                       Text="{x:Bind lang:Lang.FileSettingPage_Log, Mode=OneTime}" />
             <!--  打开日志文件夹  -->
             <Button Height="40"
                     Margin="0,8,0,0"
@@ -137,7 +137,7 @@
                     Style="{ThemeResource AccentButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE838;" />
-                    <TextBlock Text="{x:Bind lang:Lang.SettingPage_OpenLogFolder}" />
+                    <TextBlock Text="{x:Bind lang:Lang.SettingPage_OpenLogFolder, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 
@@ -145,20 +145,20 @@
             <!--  缓存  -->
             <TextBlock Margin="0,20,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.FileSettingPage_Cache}" />
+                       Text="{x:Bind lang:Lang.FileSettingPage_Cache, Mode=OneTime}" />
             <StackPanel Margin="0,8,0,0"
                         Orientation="Horizontal"
                         Spacing="20">
                 <TextBlock>
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Log}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Log, Mode=OneTime}" />
                     <LineBreak />
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Image}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Image, Mode=OneTime}" />
                     <LineBreak />
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Browser}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_Browser, Mode=OneTime}" />
                     <LineBreak />
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource, Mode=OneTime}" />
                     <LineBreak />
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileManageSetting_LauncherBackground}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileManageSetting_LauncherBackground, Mode=OneTime}" />
                 </TextBlock>
                 <TextBlock>
                     <Run Text="{x:Bind LogCacheSize}" />
@@ -184,7 +184,7 @@
                         Style="{ThemeResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xEA99;" />
-                        <TextBlock Text="{x:Bind lang:Lang.FileSettingPage_ClearCache}" />
+                        <TextBlock Text="{x:Bind lang:Lang.FileSettingPage_ClearCache, Mode=OneTime}" />
                     </StackPanel>
                 </Button>
                 <ProgressRing Width="28"
@@ -195,7 +195,7 @@
             </StackPanel>
             <!--  清理启动器背景文件  -->
             <CheckBox Margin="0,4,0,0"
-                      Content="{x:Bind lang:Lang.FileManageSetting_CleanUpLauncherBackgroundFiles}"
+                      Content="{x:Bind lang:Lang.FileManageSetting_CleanUpLauncherBackgroundFiles, Mode=OneTime}"
                       IsChecked="{x:Bind ClearLauncherBackground, Mode=TwoWay}" />
 
 

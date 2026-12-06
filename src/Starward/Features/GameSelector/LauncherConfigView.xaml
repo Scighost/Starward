@@ -43,7 +43,7 @@
                            FontSize="20"
                            FontWeight="Bold"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.LauncherConfigView_InstalledGames}" />
+                           Text="{x:Bind lang:Lang.LauncherConfigView_InstalledGames, Mode=OneTime}" />
                 <Button Padding="8"
                         VerticalAlignment="Center"
                         BorderThickness="0"
@@ -58,7 +58,7 @@
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
                            Visibility="{x:Bind ActualStorageSizeText, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Run Text="{x:Bind lang:Lang.LauncherConfigView_ActualStorageSpaceUsed}" />
+                    <Run Text="{x:Bind lang:Lang.LauncherConfigView_ActualStorageSpaceUsed, Mode=OneTime}" />
                     <Run Text="{x:Bind ActualStorageSizeText}" />
                 </TextBlock>
             </StackPanel>
@@ -141,7 +141,7 @@
                                                                FontSize="12"
                                                                IsTextScaleFactorEnabled="False"
                                                                TextWrapping="Wrap">
-                                                        <Run Text="{x:Bind lang:Lang.LauncherConfigView_ShareStorageSpaceWithOtherGamesThroughHardLinks}" />
+                                                        <Run Text="{x:Bind lang:Lang.LauncherConfigView_ShareStorageSpaceWithOtherGamesThroughHardLinks, Mode=OneTime}" />
                                                         <Run Text="{x:Bind SharedSizeText}" />
                                                     </TextBlock>
                                                     <ItemsControl Grid.Row="1" ItemsSource="{x:Bind SharedModels}">
@@ -419,7 +419,7 @@
                                 <TextBlock FontSize="12"
                                            Foreground="{ThemeResource SystemFillColorCautionBackgroundBrush}"
                                            IsTextScaleFactorEnabled="False"
-                                           Text="{x:Bind lang:Lang.LauncherConfigView_PreRegister}" />
+                                           Text="{x:Bind lang:Lang.LauncherConfigView_PreRegister, Mode=OneTime}" />
                             </Border>
                             <!--  图标  -->
                             <StackPanel x:Name="StackPanel_ViewDetails"
@@ -442,7 +442,7 @@
                                 <TextBlock HorizontalAlignment="Center"
                                            Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                            IsTextScaleFactorEnabled="False"
-                                           Text="{x:Bind lang:Lang.LauncherConfigView_ViewDetails}" />
+                                           Text="{x:Bind lang:Lang.LauncherConfigView_ViewDetails, Mode=OneTime}" />
                             </StackPanel>
                             <!--  边框  -->
                             <Rectangle x:Name="Rectangle_BorderAnimation"
@@ -533,7 +533,7 @@
                       AllowDrop="True"
                       Background="Transparent"
                       BorderThickness="0"
-                      CanReorderItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}}"
+                      CanReorderItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}, Mode=OneTime}"
                       ItemsSource="{x:Bind LauncherConfigs}"
                       SelectionChanged="ListView_LauncherConfig_SelectionChanged">
                 <ListView.ItemsPanel>
@@ -587,7 +587,7 @@
 
             <!--  操作提醒  -->
             <TeachingTip x:Name="TeachingTip_FindGames"
-                         Title="{x:Bind lang:Lang.LauncherConfigView_FindInstalledGamesOrAddChannelServers}"
+                         Title="{x:Bind lang:Lang.LauncherConfigView_FindInstalledGamesOrAddChannelServers, Mode=OneTime}"
                          CloseButtonClick="TeachingTip_FindGames_CloseButtonClick"
                          PlacementMargin="12"
                          PreferredPlacement="Right"

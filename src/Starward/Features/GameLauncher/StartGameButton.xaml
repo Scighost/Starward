@@ -242,7 +242,7 @@
                         <TextBlock FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind lang:Lang.SettingPage_Download}" />
+                                   Text="{x:Bind lang:Lang.SettingPage_Download, Mode=OneTime}" />
                     </StackPanel>
                     <Grid Margin="16,2,0,0"
                           ColumnSpacing="6"
@@ -311,7 +311,7 @@
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind lang:Lang.LauncherPage_HardLink}" />
+                                   Text="{x:Bind lang:Lang.LauncherPage_HardLink, Mode=OneTime}" />
                         <TextBlock Grid.Column="2"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"

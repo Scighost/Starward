@@ -18,14 +18,14 @@
                  HorizontalAlignment="Stretch"
                  VerticalAlignment="Top"
                  BorderThickness="0"
-                 CloseButtonCommand="{x:Bind CloseWindowCommand}"
+                 CloseButtonCommand="{x:Bind CloseWindowCommand, Mode=OneTime}"
                  CornerRadius="0"
                  IsClosable="False"
                  IsOpen="True"
                  Severity="Warning">
             <TextBlock Margin="0,0,48,0"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity}"
+                       Text="{x:Bind lang:Lang.HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity, Mode=OneTime}"
                        TextWrapping="Wrap" />
         </InfoBar>
         <ProgressRing Width="60"

@@ -14,12 +14,12 @@
         <StackPanel>
 
             <!--  快捷键  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_KeyboardShortcuts, Mode=OneTime}" />
 
             <!--  如果注册单键快捷键 (F1-F12)，需要以管理员权限运行 Starward，否则在游戏中快捷键无法生效。  -->
             <TextBlock Margin="0,12,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips}"
+                       Text="{x:Bind lang:Lang.HotkeySetting_SingleKeyShortcutsTips, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  显示主窗口  -->
@@ -28,7 +28,7 @@
                         Spacing="12">
                 <TextBlock MinWidth="200"
                            VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow}" />
+                           Text="{x:Bind lang:Lang.HotkeySetting_OpenMainWindow, Mode=OneTime}" />
                 <local:HotkeyInput x:Name="HotkeyInput_ShowMainWindow"
                                    MinWidth="200"
                                    HotkeyDeleted="HotkeyInput_HotkeyDeleted"
@@ -44,7 +44,7 @@
                         Spacing="12">
                 <TextBlock MinWidth="200"
                            VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.MainPage_GameScreenshot}" />
+                           Text="{x:Bind lang:Lang.MainPage_GameScreenshot, Mode=OneTime}" />
                 <local:HotkeyInput x:Name="HotkeyInput_ScreenshotCapture"
                                    MinWidth="200"
                                    HotkeyDeleted="HotkeyInput_HotkeyDeleted"

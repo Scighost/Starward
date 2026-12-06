@@ -36,7 +36,7 @@
                     Spacing="8">
             <TextBlock FontSize="20"
                        FontWeight="Bold"
-                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_PlaytimeStatistics}" />
+                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_PlaytimeStatistics, Mode=OneTime}" />
             <Button Padding="4"
                     VerticalAlignment="Top"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
@@ -49,7 +49,7 @@
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind lang:Lang.PlayTimeStatsDialog_StatsTip}"
+                                   Text="{x:Bind lang:Lang.PlayTimeStatsDialog_StatsTip, Mode=OneTime}"
                                    TextWrapping="Wrap" />
                     </Flyout>
                 </Button.Flyout>
@@ -59,7 +59,7 @@
                        VerticalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_DayStartsAt}" />
+                       Text="{x:Bind lang:Lang.PlayTimeStatsDialog_DayStartsAt, Mode=OneTime}" />
             <Button Padding="4"
                     VerticalAlignment="Top"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
@@ -72,7 +72,7 @@
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind lang:Lang.PlayTimeStatsDialog_SetTheOffsetRelativeToTheLocalTimeZoneToAlignTheServerTime}"
+                                   Text="{x:Bind lang:Lang.PlayTimeStatsDialog_SetTheOffsetRelativeToTheLocalTimeZoneToAlignTheServerTime, Mode=OneTime}"
                                    TextWrapping="Wrap" />
                     </Flyout>
                 </Button.Flyout>
@@ -185,19 +185,19 @@
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        IsTextScaleFactorEnabled="False"
                                        MaxLines="2"
-                                       Text="{x:Bind Title}"
+                                       Text="{x:Bind Title, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis"
                                        TextWrapping="Wrap" />
                             <TextBlock Grid.Row="1"
                                        FontSize="18"
                                        FontWeight="Bold"
                                        IsTextScaleFactorEnabled="False"
-                                       Text="{x:Bind Value}" />
+                                       Text="{x:Bind Value, Mode=OneTime}" />
                             <TextBlock Grid.Row="2"
                                        FontSize="11"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        IsTextScaleFactorEnabled="False"
-                                       Text="{x:Bind SubText}"
+                                       Text="{x:Bind SubText, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </DataTemplate>
@@ -216,16 +216,16 @@
                                    BorderThickness="0"
                                    SelectionChanged="Segmented_BarRange_SelectionChanged">
                         <cwc:SegmentedItem MinWidth="60"
-                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last15Days}"
+                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last15Days, Mode=OneTime}"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            IsSelected="True"
                                            IsTextScaleFactorEnabled="False" />
                         <cwc:SegmentedItem MinWidth="60"
-                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last12Weeks}"
+                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last12Weeks, Mode=OneTime}"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            IsTextScaleFactorEnabled="False" />
                         <cwc:SegmentedItem MinWidth="60"
-                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last12Months}"
+                                           Content="{x:Bind lang:Lang.PlayTimeStatsDialog_Last12Months, Mode=OneTime}"
                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                            IsTextScaleFactorEnabled="False" />
                     </cwc:Segmented>
@@ -237,7 +237,7 @@
                     <TextBlock FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Total}" />
+                               Text="{x:Bind lang:Lang.PlayTimeStatsDialog_Total, Mode=OneTime}" />
                     <TextBlock FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"

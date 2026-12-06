@@ -400,7 +400,7 @@
                     VerticalAlignment="Center"
                     Command="{x:Bind OpenBackgroundViewWindowCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameLauncherPage_Gallery}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameLauncherPage_Gallery, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE91B;"
@@ -412,7 +412,7 @@
                     VerticalAlignment="Center"
                     Command="{x:Bind CopyCurrentBackgroundCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Copy}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Copy, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE8C8;"
@@ -423,7 +423,7 @@
                     Padding="4"
                     Command="{x:Bind SaveCurrentBackgroundCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_SaveAs}">
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewWindow2_SaveAs, Mode=OneTime}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                           Glyph="&#xE74E;"
@@ -433,7 +433,7 @@
             <Button Padding="4"
                     Command="{x:Bind StartOrStopVideoBackgroundCommand}"
                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameLauncherPage_PlayPause}"
+                    ToolTipService.ToolTip="{x:Bind lang:Lang.GameLauncherPage_PlayPause, Mode=OneTime}"
                     Visibility="{x:Bind IsVideoGameBackground}">
                 <FontIcon FontSize="16"
                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"

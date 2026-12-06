@@ -111,7 +111,7 @@
                                         <FontIcon Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE710;" />
                                         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    IsTextScaleFactorEnabled="False"
-                                                   Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_AddCustomChannel}" />
+                                                   Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_AddCustomChannel, Mode=OneTime}" />
                                     </StackPanel>
                                 </Button>
                             </Grid>
@@ -239,11 +239,11 @@
 
 
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <CheckBox Content="{x:Bind lang:Lang.LauncherConfigSettingDialog_AuthLogin}"
+                            <CheckBox Content="{x:Bind lang:Lang.LauncherConfigSettingDialog_AuthLogin, Mode=OneTime}"
                                       IsChecked="{x:Bind EditingConfig.CanLogin, Mode=TwoWay}"
                                       IsEnabled="{x:Bind EditingConfig.IsBeta, Converter={StaticResource BoolReversedConverter}}"
                                       IsTextScaleFactorEnabled="False" />
-                            <CheckBox Content="{x:Bind lang:Lang.LauncherConfigSettingDialog_BetaServer}"
+                            <CheckBox Content="{x:Bind lang:Lang.LauncherConfigSettingDialog_BetaServer, Mode=OneTime}"
                                       IsChecked="{x:Bind EditingConfig.IsBeta, Mode=TwoWay}"
                                       IsTextScaleFactorEnabled="False" />
                         </StackPanel>
@@ -254,13 +254,13 @@
                                     IsTextScaleFactorEnabled="False">
                                 <TextBlock Margin="6,2,6,2"
                                            IsTextScaleFactorEnabled="False"
-                                           Text="{x:Bind lang:Lang.Common_Save}" />
+                                           Text="{x:Bind lang:Lang.Common_Save, Mode=OneTime}" />
                             </Button>
                             <Button x:Name="Button_DeleteConfig" Command="{x:Bind DeleteEditConfigCommand}">
                                 <TextBlock Margin="6,2,6,2"
                                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                            IsTextScaleFactorEnabled="False"
-                                           Text="{x:Bind lang:Lang.Common_Delete}" />
+                                           Text="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}" />
                             </Button>
                         </StackPanel>
 
@@ -283,7 +283,7 @@
 
         <TextBlock Margin="28,12,0,0"
                    FontSize="20"
-                   Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_LauncherChannelSetting}"
+                   Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_LauncherChannelSetting, Mode=OneTime}"
                    Visibility="{x:Bind EditingConfig, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
 
         <StackPanel Margin="24,12,0,0"
@@ -305,7 +305,7 @@
             <TextBlock VerticalAlignment="Center"
                        FontSize="20"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_AddCustomChannel}" />
+                       Text="{x:Bind lang:Lang.LauncherConfigSettingDialog_AddCustomChannel, Mode=OneTime}" />
         </StackPanel>
 
 

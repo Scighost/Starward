@@ -31,12 +31,12 @@
                     Orientation="Horizontal"
                     Spacing="12">
             <!--  打开文件夹  -->
-            <Button Command="{x:Bind OpenFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder}" />
+            <Button Command="{x:Bind OpenFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_OpenFolder, Mode=OneTime}" />
             <!--  删除重复文件  -->
-            <Button Command="{x:Bind DeleteDuplicateBgCommand}" Content="{x:Bind lang:Lang.BackgroundViewPage_DeleteDuplicateFiles}" />
+            <Button Command="{x:Bind DeleteDuplicateBgCommand}" Content="{x:Bind lang:Lang.BackgroundViewPage_DeleteDuplicateFiles, Mode=OneTime}" />
             <!--  多选  -->
             <ToggleButton x:Name="ToggleButton_MultiSelect"
-                          Content="{x:Bind lang:Lang.ScreenshotPage_MultiSelect}"
+                          Content="{x:Bind lang:Lang.ScreenshotPage_MultiSelect, Mode=OneTime}"
                           IsChecked="{x:Bind MutliSelect, Mode=TwoWay}" />
             <TextBlock x:Name="TextBlock_SelectCount"
                        VerticalAlignment="Center"
@@ -60,8 +60,8 @@
                 <Button.Flyout>
                     <Flyout>
                         <StackPanel MaxWidth="420" Spacing="8">
-                            <TextBlock Text="{x:Bind lang:Lang.BackgroundViewPage_DeleteDuplicateFilesTip}" TextWrapping="Wrap" />
-                            <TextBlock Text="{x:Bind lang:Lang.BackgroundViewPage_VP9VideoExtensionsTip}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind lang:Lang.BackgroundViewPage_DeleteDuplicateFilesTip, Mode=OneTime}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind lang:Lang.BackgroundViewPage_VP9VideoExtensionsTip, Mode=OneTime}" TextWrapping="Wrap" />
                         </StackPanel>
                     </Flyout>
                 </Button.Flyout>
@@ -72,7 +72,7 @@
                     <FontIcon Margin="0,2,0,0"
                               FontSize="14"
                               Glyph="&#xE71C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Filter}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Filter, Mode=OneTime}" />
                 </StackPanel>
                 <Button.Flyout>
                     <MenuFlyout Placement="Bottom">
@@ -80,15 +80,15 @@
                                              Click="RadioMenuFlyoutItem_FilterSort_Click"
                                              GroupName="Filter"
                                              IsChecked="True"
-                                             Text="{x:Bind lang:Lang.Common_All}" />
+                                             Text="{x:Bind lang:Lang.Common_All, Mode=OneTime}" />
                         <RadioMenuFlyoutItem x:Name="RadioMenuFlyoutItem_Filter_Image"
                                              Click="RadioMenuFlyoutItem_FilterSort_Click"
                                              GroupName="Filter"
-                                             Text="{x:Bind lang:Lang.FileSettingPage_Image}" />
+                                             Text="{x:Bind lang:Lang.FileSettingPage_Image, Mode=OneTime}" />
                         <RadioMenuFlyoutItem x:Name="RadioMenuFlyoutItem_Filter_Video"
                                              Click="RadioMenuFlyoutItem_FilterSort_Click"
                                              GroupName="Filter"
-                                             Text="{x:Bind lang:Lang.Common_Video}" />
+                                             Text="{x:Bind lang:Lang.Common_Video, Mode=OneTime}" />
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>
@@ -98,7 +98,7 @@
                     <FontIcon Margin="0,2,0,0"
                               FontSize="14"
                               Glyph="&#xE8CB;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Sort}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Sort, Mode=OneTime}" />
                 </StackPanel>
                 <Button.Flyout>
                     <MenuFlyout Placement="Bottom">
@@ -106,11 +106,11 @@
                                              Click="RadioMenuFlyoutItem_FilterSort_Click"
                                              GroupName="Sort"
                                              IsChecked="True"
-                                             Text="{x:Bind lang:Lang.Common_Time}" />
+                                             Text="{x:Bind lang:Lang.Common_Time, Mode=OneTime}" />
                         <RadioMenuFlyoutItem x:Name="RadioMenuFlyoutItem_Sort_FileSize"
                                              Click="RadioMenuFlyoutItem_FilterSort_Click"
                                              GroupName="Sort"
-                                             Text="{x:Bind lang:Lang.Common_FileSize}" />
+                                             Text="{x:Bind lang:Lang.Common_FileSize, Mode=OneTime}" />
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>
@@ -126,7 +126,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.DownloadGamePage_TheFolderDoesNotExist}" />
+                       Text="{x:Bind lang:Lang.DownloadGamePage_TheFolderDoesNotExist, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -134,7 +134,7 @@
         <GridView x:Name="GridView_Images"
                   Grid.Row="1"
                   Padding="24,0,12,12"
-                  CanDragItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}}"
+                  CanDragItems="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}, Mode=OneTime}"
                   DragItemsStarting="GridView_Images_DragItemsStarting"
                   IsItemClickEnabled="True"
                   ItemClick="GridView_Images_ItemClick"
@@ -170,7 +170,7 @@
                                         IsThumbnail="True"
                                         PngThumbnail="True"
                                         RenderTransformOrigin="0.5,0.5"
-                                        Source="{x:Bind FilePath}"
+                                        Source="{x:Bind FilePath, Mode=OneTime}"
                                         Stretch="UniformToFill">
                             <sc:CachedImage.RenderTransform>
                                 <ScaleTransform />
@@ -181,7 +181,7 @@
                               VerticalAlignment="Top"
                               Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                               CornerRadius="4,0,4,4"
-                              Visibility="{x:Bind IsVideo}">
+                              Visibility="{x:Bind IsVideo, Mode=OneTime}">
                             <FontIcon FontFamily="{StaticResource PhotoFluentIcons}"
                                       FontSize="20"
                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -201,7 +201,7 @@
                                                 FontSize="12"
                                                 IsEnabled="False"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind FileInfo}">
+                                                Text="{x:Bind FileInfo, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE946;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -211,7 +211,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_Open"
                                                 Click="MenuFlyoutItem_Open_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.Common_Open}">
+                                                Text="{x:Bind lang:Lang.Common_Open, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE8A7;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -220,7 +220,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenWith"
                                                 Click="MenuFlyoutItem_OpenWith_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenWith, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE7AC;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -229,7 +229,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_CopyFile"
                                                 Click="MenuFlyoutItem_CopyFile_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_CopyFile, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE8C8;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -239,7 +239,7 @@
                                 <MenuFlyoutItem x:Name="MenuFlyoutItem_OpenInExplorer"
                                                 Click="MenuFlyoutItem_OpenInExplorer_Click"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer}">
+                                                Text="{x:Bind lang:Lang.ImageViewWindow2_OpenInExplorer, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xEC50;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>
@@ -249,7 +249,7 @@
                                                 Click="MenuFlyoutItem_Delete_Click"
                                                 Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                                 IsTextScaleFactorEnabled="False"
-                                                Text="{x:Bind lang:Lang.Common_Delete}">
+                                                Text="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE74D;" IsTextScaleFactorEnabled="False" />
                                     </MenuFlyoutItem.Icon>

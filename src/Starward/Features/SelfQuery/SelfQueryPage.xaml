@@ -32,7 +32,7 @@
                    VerticalAlignment="Center"
                    FontSize="20"
                    FontWeight="Bold"
-                   Text="{x:Bind lang:Lang.SelfQueryPage_AccountRecords}" />
+                   Text="{x:Bind lang:Lang.SelfQueryPage_AccountRecords, Mode=OneTime}" />
 
         <StackPanel Grid.ColumnSpan="2"
                     Margin="0,0,24,0"
@@ -46,7 +46,7 @@
                       SelectedItem="{x:Bind SelectUid, Mode=TwoWay}" />
             <Button BorderThickness="0"
                     Command="{x:Bind InputURLCommand}"
-                    Content="{x:Bind lang:Lang.GachaLogPage_InputURL}"
+                    Content="{x:Bind lang:Lang.GachaLogPage_InputURL, Mode=OneTime}"
                     Style="{ThemeResource AccentButtonStyle}" />
         </StackPanel>
 
@@ -163,8 +163,8 @@
                            VerticalAlignment="Center"
                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                            Text="{x:Bind MonthSubNum, Converter={StaticResource SelfQueryStatsNumberConverter}}" />
-                <Button Command="{x:Bind DeleteCurrentMonthDataCommand}" Content="{x:Bind lang:Lang.SelfQueryPage_DeleteThisMonthSData}" />
-                <Button Command="{x:Bind UpdateAllQueryItemsCommand}" Content="{x:Bind lang:Lang.SelfQueryPage_RetrieveAllData}" />
+                <Button Command="{x:Bind DeleteCurrentMonthDataCommand}" Content="{x:Bind lang:Lang.SelfQueryPage_DeleteThisMonthSData, Mode=OneTime}" />
+                <Button Command="{x:Bind UpdateAllQueryItemsCommand}" Content="{x:Bind lang:Lang.SelfQueryPage_RetrieveAllData, Mode=OneTime}" />
             </StackPanel>
             <ListView Name="ListView_QueryItems_Genshin"
                       Grid.Row="1"
@@ -178,18 +178,18 @@
                             <TextBlock Width="160"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind DateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                       Text="{x:Bind DateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind Reason}"
+                                       Text="{x:Bind Reason, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind Name}"
-                                       Visibility="{x:Bind Name, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                       Text="{x:Bind Name, Mode=OneTime}"
+                                       Visibility="{x:Bind Name, Converter={StaticResource ObjectToVisibilityConverter}, Mode=OneTime}" />
                             <TextBlock VerticalAlignment="Center"
-                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}}"
-                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}}" />
+                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}, Mode=OneTime}"
+                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}, Mode=OneTime}" />
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>
@@ -206,22 +206,22 @@
                             <TextBlock Width="160"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                       Text="{x:Bind Time.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                             <TextBlock Width="240"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind Action}"
+                                       Text="{x:Bind Action, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind EquipmentName}"
-                                       Visibility="{x:Bind EquipmentName, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                       Text="{x:Bind EquipmentName, Mode=OneTime}"
+                                       Visibility="{x:Bind EquipmentName, Converter={StaticResource ObjectToVisibilityConverter}, Mode=OneTime}" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind RelicName}"
-                                       Visibility="{x:Bind RelicName, Converter={StaticResource ObjectToVisibilityConverter}}" />
+                                       Text="{x:Bind RelicName, Mode=OneTime}"
+                                       Visibility="{x:Bind RelicName, Converter={StaticResource ObjectToVisibilityConverter}, Mode=OneTime}" />
                             <TextBlock VerticalAlignment="Center"
-                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}}"
-                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}}" />
+                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}, Mode=OneTime}"
+                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}, Mode=OneTime}" />
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>
@@ -238,22 +238,22 @@
                             <TextBlock Width="160"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind DateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                       Text="{x:Bind DateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind Reason}"
+                                       Text="{x:Bind Reason, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind EquipName}"
-                                       Visibility="{x:Bind EquipName, Converter={StaticResource WhiteSpaceStringToVisibilityConverter}}" />
+                                       Text="{x:Bind EquipName, Mode=OneTime}"
+                                       Visibility="{x:Bind EquipName, Converter={StaticResource WhiteSpaceStringToVisibilityConverter}, Mode=OneTime}" />
                             <TextBlock Width="220"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind WeaponName}"
-                                       Visibility="{x:Bind WeaponName, Converter={StaticResource WhiteSpaceStringToVisibilityConverter}}" />
+                                       Text="{x:Bind WeaponName, Mode=OneTime}"
+                                       Visibility="{x:Bind WeaponName, Converter={StaticResource WhiteSpaceStringToVisibilityConverter}, Mode=OneTime}" />
                             <TextBlock VerticalAlignment="Center"
-                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}}"
-                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}}" />
+                                       Foreground="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberBrushConverter}, Mode=OneTime}"
+                                       Text="{x:Bind AddNum, Converter={StaticResource SelfQueryStatsNumberConverter}, Mode=OneTime}" />
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>

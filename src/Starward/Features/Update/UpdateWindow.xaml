@@ -24,7 +24,7 @@
             <StackPanel Spacing="8">
 
                 <!--  新版本  -->
-                <TextBlock FontSize="24" Text="{x:Bind lang:Lang.UpdatePage_NewVersion}" />
+                <TextBlock FontSize="24" Text="{x:Bind lang:Lang.UpdatePage_NewVersion, Mode=OneTime}" />
 
                 <!--  当前版本 -> 最新版本  -->
                 <StackPanel Margin="0,12,0,0"
@@ -32,7 +32,7 @@
                             Spacing="8">
                     <TextBlock VerticalAlignment="Bottom"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind s:AppConfig.AppVersion}" />
+                               Text="{x:Bind s:AppConfig.AppVersion, Mode=OneTime}" />
                     <FontIcon VerticalAlignment="Bottom"
                               FontSize="16"
                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -59,7 +59,7 @@
                     <TextBlock Grid.Row="0"
                                Grid.Column="0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.UpdatePage_Architecture}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_Architecture, Mode=OneTime}" />
                     <TextBlock Grid.Row="0" Grid.Column="1">
                         <Run Text="{x:Bind NewVersion.Architecture}" />
                         <Run Text="-" />
@@ -69,7 +69,7 @@
                     <TextBlock Grid.Row="1"
                                Grid.Column="0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.UpdatePage_ReleaseChannel}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_ReleaseChannel, Mode=OneTime}" />
                     <TextBlock Grid.Row="1"
                                Grid.Column="1"
                                Text="{x:Bind ChannelText}" />
@@ -77,7 +77,7 @@
                     <TextBlock Grid.Row="2"
                                Grid.Column="0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.UpdatePage_BuiltTime}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_BuiltTime, Mode=OneTime}" />
                     <TextBlock Grid.Row="2"
                                Grid.Column="1"
                                Text="{x:Bind NewVersion.BuildTime.LocalDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
@@ -92,17 +92,17 @@
                     <TextBlock Margin="0,6,0,0"
                                VerticalAlignment="Top"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.UpdatePage_Links}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_Links, Mode=OneTime}" />
                     <StackPanel Grid.Column="1" Spacing="4">
                         <HyperlinkButton Click="HyperlinkButton_Click"
-                                         Content="{x:Bind lang:Lang.UpdatePage_ReleasePage}"
+                                         Content="{x:Bind lang:Lang.UpdatePage_ReleasePage, Mode=OneTime}"
                                          Tag="release" />
                         <!--  Window 内不能用 Converter  -->
                         <HyperlinkButton Click="HyperlinkButton_Click"
                                          Tag="package"
                                          Visibility="{x:Bind local:UpdateWindow.StringToVisibility(NewVersion.PackageUrl)}">
                             <TextBlock>
-                                <Run Text="{x:Bind lang:Lang.UpdateWindow_FullPackage}" />
+                                <Run Text="{x:Bind lang:Lang.UpdateWindow_FullPackage, Mode=OneTime}" />
                                 <Run Text="" />
                                 <Run Text="(" /><Run Text="{x:Bind local:UpdateWindow.ByteLengthToString(NewVersion.PackageSize)}" /><Run Text=")" />
                             </TextBlock>
@@ -113,10 +113,10 @@
                 <MenuFlyoutSeparator />
 
                 <!--  更新后自动重启  -->
-                <CheckBox Content="{x:Bind lang:Lang.UpdateWindow_AutoRestartAfterUpdate}" IsChecked="{x:Bind AutoRestartWhenUpdateFinished, Mode=TwoWay}" />
+                <CheckBox Content="{x:Bind lang:Lang.UpdateWindow_AutoRestartAfterUpdate, Mode=OneTime}" IsChecked="{x:Bind AutoRestartWhenUpdateFinished, Mode=TwoWay}" />
                 <!--  重启后显示更新内容  -->
                 <CheckBox Margin="0,-4,0,0"
-                          Content="{x:Bind lang:Lang.UpdateWindow_DisplayUpdateContentAfterRestart}"
+                          Content="{x:Bind lang:Lang.UpdateWindow_DisplayUpdateContentAfterRestart, Mode=OneTime}"
                           IsChecked="{x:Bind ShowUpdateContentAfterUpdateRestart, Mode=TwoWay}" />
             </StackPanel>
 
@@ -169,7 +169,7 @@
                             Padding="20,0,20,0"
                             BorderThickness="0"
                             Command="{x:Bind UpdateNowCommand}"
-                            Content="{x:Bind lang:Lang.UpdatePage_UpdateNow}"
+                            Content="{x:Bind lang:Lang.UpdatePage_UpdateNow, Mode=OneTime}"
                             CornerRadius="18"
                             IsEnabled="{x:Bind IsUpdateNowEnabled}"
                             Style="{ThemeResource AccentButtonStyle}" />
@@ -179,7 +179,7 @@
                             Padding="20,0,20,0"
                             BorderThickness="0"
                             Command="{x:Bind RestartCommand}"
-                            Content="{x:Bind lang:Lang.Common_Restart}"
+                            Content="{x:Bind lang:Lang.Common_Restart, Mode=OneTime}"
                             CornerRadius="18"
                             Style="{ThemeResource AccentButtonStyle}"
                             Visibility="Collapsed" />
@@ -198,12 +198,12 @@
                                  PointerExited="Button_UpdateRemindLatter_PointerExited">
                         <TextBlock Margin="4,0,0,0"
                                    Foreground="Transparent"
-                                   Text="{x:Bind lang:Lang.UpdatePage_RemindLatter}" />
+                                   Text="{x:Bind lang:Lang.UpdatePage_RemindLatter, Mode=OneTime}" />
                         <SplitButton.Flyout>
                             <MenuFlyout Placement="Top">
                                 <MenuFlyoutItem Command="{x:Bind IgnoreThisVersionCommand}"
                                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                                Text="{x:Bind lang:Lang.UpdatePage_IgnoreThisVersion}" />
+                                                Text="{x:Bind lang:Lang.UpdatePage_IgnoreThisVersion, Mode=OneTime}" />
                             </MenuFlyout>
                         </SplitButton.Flyout>
                     </SplitButton>
@@ -212,7 +212,7 @@
                                VerticalAlignment="Center"
                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                IsHitTestVisible="False"
-                               Text="{x:Bind lang:Lang.UpdatePage_RemindLatter}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_RemindLatter, Mode=OneTime}" />
                 </Grid>
 
             </StackPanel>
@@ -234,7 +234,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.UpdateContentWindow_RecentlyUpdatedContent}" />
+                       Text="{x:Bind lang:Lang.UpdateContentWindow_RecentlyUpdatedContent, Mode=OneTime}" />
             <ProgressRing Width="32"
                           Height="32"
                           IsActive="True" />
@@ -261,7 +261,7 @@
                         CornerRadius="18">
                     <TextBlock Margin="8,0,8,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.DownloadGamePage_Retry}" />
+                               Text="{x:Bind lang:Lang.DownloadGamePage_Retry, Mode=OneTime}" />
                 </Button>
                 <SplitButton Name="Button_RemindLatter"
                              Height="36"
@@ -270,13 +270,13 @@
                              CornerRadius="18">
                     <TextBlock Margin="4,0,0,0"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.UpdatePage_RemindLatter}" />
+                               Text="{x:Bind lang:Lang.UpdatePage_RemindLatter, Mode=OneTime}" />
                     <SplitButton.Flyout>
                         <MenuFlyout>
                             <MenuFlyoutItem Name="Button_Ignore"
                                             Command="{x:Bind IgnoreThisVersionCommand}"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Text="{x:Bind lang:Lang.UpdatePage_IgnoreThisVersion}" />
+                                            Text="{x:Bind lang:Lang.UpdatePage_IgnoreThisVersion, Mode=OneTime}" />
                         </MenuFlyout>
                     </SplitButton.Flyout>
                 </SplitButton>

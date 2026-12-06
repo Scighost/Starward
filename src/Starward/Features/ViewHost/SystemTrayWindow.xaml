@@ -31,7 +31,7 @@
                     <FontIcon HorizontalAlignment="Center"
                               FontSize="16"
                               Glyph="&#xE80F;" />
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_Launcer}" />
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.MainPage_Launcer, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -43,7 +43,7 @@
                     <FontIcon HorizontalAlignment="Center"
                               FontSize="16"
                               Glyph="&#xE7E8;" />
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Exit}" />
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Exit, Mode=OneTime}" />
                 </StackPanel>
             </Button>
 

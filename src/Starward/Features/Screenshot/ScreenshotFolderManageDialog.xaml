@@ -36,7 +36,7 @@
 
         <TextBlock Margin="24,24,0,12"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery}"
+                   Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery, Mode=OneTime}"
                    TextWrapping="Wrap" />
 
 
@@ -57,7 +57,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind Folder}"
+                                   Text="{x:Bind Folder, Mode=OneTime}"
                                    TextWrapping="Wrap" />
                         <Button x:Name="Button_OpenFolder"
                                 Grid.Column="1"
@@ -66,7 +66,7 @@
                                 Padding="0"
                                 Click="Button_OpenFolder_Click"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Open}">
+                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Open, Mode=OneTime}">
                             <FontIcon FontSize="16"
                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                       Glyph="&#xE8A7;" />
@@ -79,8 +79,8 @@
                                 Padding="0"
                                 Click="Button_RemoveFolder_Click"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Remove}"
-                                Visibility="{x:Bind CanRemove}">
+                                ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Remove, Mode=OneTime}"
+                                Visibility="{x:Bind CanRemove, Mode=OneTime}">
                             <FontIcon FontSize="16"
                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                       Glyph="&#xE711;" />
@@ -93,8 +93,8 @@
                                 Padding="0"
                                 Click="Button_BackupFolder_Click"
                                 Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                                ToolTipService.ToolTip="{x:Bind lang:Lang.ScreenshotPage_BackupScreenshots}"
-                                Visibility="{x:Bind InGame}">
+                                ToolTipService.ToolTip="{x:Bind lang:Lang.ScreenshotPage_BackupScreenshots, Mode=OneTime}"
+                                Visibility="{x:Bind InGame, Mode=OneTime}">
                             <FontIcon FontSize="16"
                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                       Glyph="&#xF413;" />
@@ -116,7 +116,7 @@
                           IsIndeterminate="True" />
             <TextBlock VerticalAlignment="Center"
                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_BackingUp}" />
+                       Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_BackingUp, Mode=OneTime}" />
         </StackPanel>
 
         <!--  备份结果  -->
@@ -134,7 +134,7 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Bottom"
                 Command="{x:Bind AddFolderCommand}">
-            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_AddFolder}" />
+            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ScreenshotFolderManageDialog_AddFolder, Mode=OneTime}" />
         </Button>
 
 
@@ -145,10 +145,10 @@
                     Orientation="Horizontal"
                     Spacing="12">
             <Button Command="{x:Bind SaveCommand}"
-                    Content="{x:Bind lang:Lang.Common_Save}"
+                    Content="{x:Bind lang:Lang.Common_Save, Mode=OneTime}"
                     IsEnabled="{x:Bind CanSave}"
                     Style="{ThemeResource AccentButtonStyle}" />
-            <Button Command="{x:Bind CancelCommand}" Content="{x:Bind lang:Lang.Common_Cancel}" />
+            <Button Command="{x:Bind CancelCommand}" Content="{x:Bind lang:Lang.Common_Cancel, Mode=OneTime}" />
         </StackPanel>
 
 

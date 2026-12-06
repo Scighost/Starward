@@ -22,7 +22,7 @@
             <TextBlock FontSize="18"
                        FontWeight="Bold"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.InstallGameDialog_SelectInstallationPath}" />
+                       Text="{x:Bind lang:Lang.InstallGameDialog_SelectInstallationPath, Mode=OneTime}" />
 
 
 
@@ -77,7 +77,7 @@
                     <TextBlock FontSize="14"
                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind lang:Lang.Common_Change}" />
+                               Text="{x:Bind lang:Lang.Common_Change, Mode=OneTime}" />
                 </Button>
             </Grid>
 
@@ -91,7 +91,7 @@
                               IsIndeterminate="True" />
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.InstallGameDialog_LoadingDownloadResources}" />
+                           Text="{x:Bind lang:Lang.InstallGameDialog_LoadingDownloadResources, Mode=OneTime}" />
             </StackPanel>
 
             <!--  资源大小  -->
@@ -106,7 +106,7 @@
                         <FontIcon FontSize="16"
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                   Glyph="&#xE8EC;" />
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.InstallGameDialog_GameVersion}" />
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.InstallGameDialog_GameVersion, Mode=OneTime}" />
                         <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="{x:Bind LatestGameVersion}" />
                     </StackPanel>
                     <!--  游戏资源  -->
@@ -114,7 +114,7 @@
                         <FontIcon FontSize="16"
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                   Glyph="&#xE8B7;" />
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource}" />
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.FileSettingPage_GameResource, Mode=OneTime}" />
                         <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                    Text="{x:Bind FullGameResourceSizeText}"
                                    Visibility="{x:Bind ScenarioPackageInfo, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
@@ -171,7 +171,7 @@
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                   Glyph="&#xE8B7;" />
                         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                            <Run Text="{x:Bind lang:Lang.InstallGameDialog_VoiceoverResources}" />
+                            <Run Text="{x:Bind lang:Lang.InstallGameDialog_VoiceoverResources, Mode=OneTime}" />
                             <Run Text="(" /><Run Text="{x:Bind DefaultAudioLanguageName}" /><Run Text=")" />
                         </TextBlock>
                         <TextBlock x:Name="TextBlock_AudioResourceSize"
@@ -193,7 +193,7 @@
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
                            Text="">
-                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_DownloadResources}" />
+                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_DownloadResources, Mode=OneTime}" />
                     <Run Text="" />
                     <Run x:Name="Run_DownloadResource" Text="{x:Bind FullGameResourceSizeText}" />
                 </TextBlock>
@@ -203,7 +203,7 @@
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
                            Text="">
-                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequired}" />
+                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequired, Mode=OneTime}" />
                     <Run Text="" />
                     <Run x:Name="Run_SpaceRequired" Text="{x:Bind FullUncompressedResourceSizeText}" />
                 </TextBlock>
@@ -213,7 +213,7 @@
                            FontSize="12"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False">
-                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable}" />
+                    <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable, Mode=OneTime}" />
                     <Run Text="" />
                     <Run Text="{x:Bind AvailableSpaceText}" />
                 </TextBlock>
@@ -226,7 +226,7 @@
                       Visibility="{x:Bind GameResourceLoaded}">
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            IsTextScaleFactorEnabled="False"
-                           Text="{x:Bind lang:Lang.InstallGameDialog_AutomaticallyCreateASubfolder}" />
+                           Text="{x:Bind lang:Lang.InstallGameDialog_AutomaticallyCreateASubfolder, Mode=OneTime}" />
             </CheckBox>
 
 
@@ -244,7 +244,7 @@
                     Margin="0,16,0,0"
                     HorizontalAlignment="Right"
                     Command="{x:Bind StartInstallationCommand}"
-                    Content="{x:Bind lang:Lang.InstallGameDialog_StartInstallation}"
+                    Content="{x:Bind lang:Lang.InstallGameDialog_StartInstallation, Mode=OneTime}"
                     FontSize="14"
                     IsEnabled="False"
                     IsTextScaleFactorEnabled="False"

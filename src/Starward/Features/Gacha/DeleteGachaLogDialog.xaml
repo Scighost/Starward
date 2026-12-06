@@ -15,7 +15,7 @@
 
 
     <StackPanel Spacing="12">
-        <TextBlock FontSize="20" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_DeleteGachaRecordsForASpecificTimePeriod}" />
+        <TextBlock FontSize="20" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_DeleteGachaRecordsForASpecificTimePeriod, Mode=OneTime}" />
         <StackPanel Margin="0,8,0,0"
                     Orientation="Horizontal"
                     Spacing="12">
@@ -32,10 +32,10 @@
         <StackPanel Orientation="Horizontal" Spacing="12">
             <StackPanel Spacing="8">
                 <Border Height="32">
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_BeginTime}" />
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_BeginTime, Mode=OneTime}" />
                 </Border>
                 <Border Height="32">
-                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_EndTime}" />
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.DeleteGachaLogDialog_EndTime, Mode=OneTime}" />
                 </Border>
             </StackPanel>
             <StackPanel Spacing="8">
@@ -65,7 +65,7 @@
                    Visibility="Collapsed" />
         <TextBlock Name="TextBlock_Warning"
                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                   Text="{x:Bind lang:Lang.DeleteGachaLogDialog_6MonthsDeletingWarning}"
+                   Text="{x:Bind lang:Lang.DeleteGachaLogDialog_6MonthsDeletingWarning, Mode=OneTime}"
                    TextWrapping="Wrap"
                    Visibility="Collapsed" />
 
@@ -75,20 +75,20 @@
                     Spacing="12">
             <Button Name="Button_Delete"
                     MinWidth="100"
-                    Content="{x:Bind lang:Lang.Common_Delete}"
+                    Content="{x:Bind lang:Lang.Common_Delete, Mode=OneTime}"
                     IsEnabled="False">
                 <Button.Flyout>
                     <MenuFlyout>
                         <MenuFlyoutItem Command="{x:Bind DeleteCommand}"
                                         Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                        Text="{x:Bind lang:Lang.LauncherPage_ConfirmDelete}" />
+                                        Text="{x:Bind lang:Lang.LauncherPage_ConfirmDelete, Mode=OneTime}" />
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>
             <Button Name="Button_Cancel"
                     MinWidth="100"
                     Command="{x:Bind CancelCommand}"
-                    Content="{x:Bind lang:Lang.Common_Cancel}"
+                    Content="{x:Bind lang:Lang.Common_Cancel, Mode=OneTime}"
                     Style="{ThemeResource AccentButtonStyle}" />
         </StackPanel>
     </StackPanel>

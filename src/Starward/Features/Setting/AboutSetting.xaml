@@ -32,18 +32,18 @@
             <StackPanel Margin="0,12,0,0"
                         Orientation="Horizontal"
                         Spacing="4">
-                <TextBlock Text="{x:Bind lang:Lang.SettingPage_CurrentVersion}" />
+                <TextBlock Text="{x:Bind lang:Lang.SettingPage_CurrentVersion, Mode=OneTime}" />
                 <TextBlock FontWeight="SemiBold"
                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                           Text="{x:Bind s:AppConfig.AppVersion}" />
+                           Text="{x:Bind s:AppConfig.AppVersion, Mode=OneTime}" />
             </StackPanel>
 
 
             <!--  预览版更新  -->
             <ToggleSwitch Margin="0,12,0,0"
                           IsOn="{x:Bind EnablePreviewRelease, Mode=TwoWay}"
-                          OffContent="{x:Bind lang:Lang.SettingPage_JoinPreviewReleaseChannel}"
-                          OnContent="{x:Bind lang:Lang.SettingPage_JoinPreviewReleaseChannel}" />
+                          OffContent="{x:Bind lang:Lang.SettingPage_JoinPreviewReleaseChannel, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.SettingPage_JoinPreviewReleaseChannel, Mode=OneTime}" />
             <Grid Margin="0,4,0,0" ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -59,7 +59,7 @@
                         Style="{ThemeResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE752;" />
-                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_CheckForUpdate}" />
+                        <TextBlock Text="{x:Bind lang:Lang.SettingPage_CheckForUpdate, Mode=OneTime}" />
                     </StackPanel>
                 </Button>
                 <!--  已是最新版本  -->
@@ -67,7 +67,7 @@
                            HorizontalAlignment="Left"
                            VerticalAlignment="Center"
                            Visibility="{x:Bind LatestVersion, Converter={StaticResource ObjectToVisibilityConverter}}">
-                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.AboutSetting_UpdatedToTheLatestVersion}" />
+                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.AboutSetting_UpdatedToTheLatestVersion, Mode=OneTime}" />
                     <Run Text="" />
                     <Run Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="{x:Bind LatestVersion}" />
                 </TextBlock>
@@ -88,40 +88,40 @@
             <!--  相关链接  -->
             <TextBlock Margin="0,20,0,0"
                        FontSize="20"
-                       Text="{x:Bind lang:Lang.AboutSettingPage_Links}" />
+                       Text="{x:Bind lang:Lang.AboutSettingPage_Links, Mode=OneTime}" />
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://starward.scighost.com" UnderlineStyle="None">
                     <Run FontWeight="Bold"
                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                         Text="{x:Bind lang:Lang.SettingPage_ProjectHomepage}" />
+                         Text="{x:Bind lang:Lang.SettingPage_ProjectHomepage, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://github.com/Scighost/Starward/issues" UnderlineStyle="None">
                     <Run FontWeight="Bold"
                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                         Text="{x:Bind lang:Lang.SettingPage_ReportIssue}" />
+                         Text="{x:Bind lang:Lang.SettingPage_ReportIssue, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://github.com/Scighost/Starward/releases" UnderlineStyle="None">
                     <Run FontWeight="Bold"
                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                         Text="{x:Bind lang:Lang.SettingPage_ReleaseHistroy}" />
+                         Text="{x:Bind lang:Lang.SettingPage_ReleaseHistroy, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://github.com/Scighost/Starward/blob/main/docs/Privacy.md" UnderlineStyle="None">
                     <Run FontWeight="Bold"
                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                         Text="{x:Bind lang:Lang.SettingPage_PrivacyPolicy}" />
+                         Text="{x:Bind lang:Lang.SettingPage_PrivacyPolicy, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
                 <Hyperlink NavigateUri="https://donate.scighost.com" UnderlineStyle="None">
                     <Run FontWeight="Bold"
                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                         Text="{x:Bind lang:Lang.SettingPage_Donate}" />
+                         Text="{x:Bind lang:Lang.SettingPage_Donate, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 

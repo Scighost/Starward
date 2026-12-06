@@ -139,14 +139,14 @@
                    VerticalAlignment="Center"
                    FontSize="20"
                    FontWeight="Bold"
-                   Text="{x:Bind lang:Lang.ScreenshotPage_GameScreenshot}" />
+                   Text="{x:Bind lang:Lang.ScreenshotPage_GameScreenshot, Mode=OneTime}" />
 
 
         <StackPanel Margin="0,0,38,0"
                     HorizontalAlignment="Right"
                     Orientation="Horizontal"
                     Spacing="16">
-            <Button Command="{x:Bind ManageScreenshotFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_ManageScreenshotFolders}" />
+            <Button Command="{x:Bind ManageScreenshotFolderCommand}" Content="{x:Bind lang:Lang.ScreenshotPage_ManageScreenshotFolders, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -162,7 +162,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.ScreenshotPage_ScreenshotFolderDoesNotExist}" />
+                       Text="{x:Bind lang:Lang.ScreenshotPage_ScreenshotFolderDoesNotExist, Mode=OneTime}" />
         </StackPanel>
 
 
@@ -184,7 +184,7 @@
                     <ItemContainer>
                         <Grid Name="Grid_ImageItem"
                               ui:UIElementExtensions.ClipToBounds="True"
-                              CanDrag="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}}"
+                              CanDrag="{x:Bind s:AppConfig.IsAdmin, Converter={StaticResource BoolReversedConverter}, Mode=OneTime}"
                               CornerRadius="4"
                               DataContext="{x:Bind}"
                               DragStarting="Grid_ImageItem_DragStarting"
@@ -306,7 +306,7 @@
                                FontSize="12"
                                HorizontalTextAlignment="Center"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind Content}" />
+                               Text="{x:Bind Content, Mode=OneTime}" />
                 </DataTemplate>
             </AnnotatedScrollBar.LabelTemplate>
         </AnnotatedScrollBar>

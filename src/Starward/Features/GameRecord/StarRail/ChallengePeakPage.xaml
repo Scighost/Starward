@@ -22,21 +22,21 @@
 
         <DataTemplate x:Key="StarRailTeamDataTemplate" x:DataType="cp:ChallengePeakAvatar">
             <Grid Width="72" Height="84">
-                <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}}" />
+                <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}, Mode=OneTime}" />
                 <sc:CachedImage VerticalAlignment="Top"
                                 CornerRadius="0,12,0,0"
-                                Source="{x:Bind Icon}"
+                                Source="{x:Bind Icon, Mode=OneTime}"
                                 Stretch="UniformToFill" />
                 <Border HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         Background="#A0000000"
                         CornerRadius="0,12,0,8"
-                        Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank)}">
+                        Visibility="{x:Bind sfgr:AvatarRankHelper.RankToVisibility(Rank), Mode=OneTime}">
                     <TextBlock Margin="4,2,4,2"
                                FontSize="14"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
-                               Text="{x:Bind Rank}" />
+                               Text="{x:Bind Rank, Mode=OneTime}" />
                 </Border>
                 <Border Height="16"
                         Margin="0,0,0,1.5"
@@ -46,7 +46,7 @@
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center">
                         <Run Text="Lv." />
-                        <Run Text="{x:Bind Level}" />
+                        <Run Text="{x:Bind Level, Mode=OneTime}" />
                     </TextBlock>
                 </Border>
             </Grid>
@@ -78,7 +78,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -94,7 +94,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -108,7 +108,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -142,26 +142,26 @@
                                         Height="60"
                                         Margin="0,-8,-8,-8"
                                         HorizontalAlignment="Right"
-                                        Source="{x:Bind BossIcon}"
+                                        Source="{x:Bind BossIcon, Mode=OneTime}"
                                         Stretch="Uniform" />
                         <TextBlock Margin="2,0,0,0"
                                    FontSize="16"
                                    FontWeight="SemiBold"
-                                   Text="{x:Bind GameVersion}" />
+                                   Text="{x:Bind GameVersion, Mode=OneTime}" />
                         <StackPanel Grid.Row="1" Orientation="Horizontal">
                             <Image Width="20"
                                    Height="20"
                                    Source="ms-appx:///Assets/Image/boss_star.ae0258cf.png" />
                             <TextBlock Margin="0,0,0,2"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind BossStars}" />
+                                       Text="{x:Bind BossStars, Mode=OneTime}" />
                             <Image Width="20"
                                    Height="20"
                                    Margin="4,0,0,0"
                                    Source="ms-appx:///Assets/Image/normal_star.751a6e2d.png" />
                             <TextBlock Margin="0,0,0,2"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind MobStars}" />
+                                       Text="{x:Bind MobStars, Mode=OneTime}" />
                         </StackPanel>
                     </Grid>
                 </DataTemplate>
@@ -176,7 +176,7 @@
 
                 <!--  统计周期  -->
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                    <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                    <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                     <Run Text="" />
                     <Run Text="{x:Bind CurrentChallengePeakRecord.Group.BeginTime.ToString('yyyy/MM/dd', x:Null)}" />
                     <Run Text=" - " />
@@ -233,7 +233,7 @@
                                 Spacing="4">
                         <TextBlock FontSize="16" Text="{x:Bind CurrentChallengePeakRecord.Group.NameMi18n}" />
                         <TextBlock>
-                            <Run Text="{x:Bind lang:Lang.ChallengePeakPage_ChallengeAttempts}" />
+                            <Run Text="{x:Bind lang:Lang.ChallengePeakPage_ChallengeAttempts, Mode=OneTime}" />
                             <Run Text="" />
                             <Run Text="{x:Bind CurrentChallengePeakData.ChallengePeakBestRecordBrief.TotalBattleNum}" />
                         </TextBlock>
@@ -243,7 +243,7 @@
 
 
                 <!--  王棋通关战绩  -->
-                <TextBlock Margin="0,8,0,0" Text="{x:Bind lang:Lang.ChallengePeakPage_KingInCheckStageRecords}" />
+                <TextBlock Margin="0,8,0,0" Text="{x:Bind lang:Lang.ChallengePeakPage_KingInCheckStageRecords, Mode=OneTime}" />
 
                 <Grid Height="192"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
@@ -288,7 +288,7 @@
                                     Visibility="{x:Bind CurrentChallengePeakRecord.BossRecord, Converter={StaticResource ObjectToVisibilityConverter}}">
                             <!--  使用轮次  -->
                             <TextBlock>
-                                <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed}" />
+                                <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed, Mode=OneTime}" />
                                 <Run Text="{x:Bind CurrentChallengePeakRecord.BossRecord.RoundNum}" />
                             </TextBlock>
 
@@ -300,7 +300,7 @@
                                       Glyph="&#xEC61;" />
                             <TextBlock Margin="0,0,4,0"
                                        VerticalAlignment="Center"
-                                       Text="{x:Bind lang:Lang.ChallengePeakPage_Cleared}" />
+                                       Text="{x:Bind lang:Lang.ChallengePeakPage_Cleared, Mode=OneTime}" />
 
                             <!--  星星数  -->
                             <ItemsControl ItemsSource="{x:Bind linq:Enumerable.Range(0, CurrentChallengePeakRecord.BossStars)}">
@@ -324,7 +324,7 @@
                         <!--  暂无通关战绩  -->
                         <TextBlock Margin="0,8,0,0"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.ChallengePeakPage_NoClearanceRecords}"
+                                   Text="{x:Bind lang:Lang.ChallengePeakPage_NoClearanceRecords, Mode=OneTime}"
                                    Visibility="{x:Bind CurrentChallengePeakRecord.BossRecord, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
 
                     </StackPanel>
@@ -372,7 +372,7 @@
 
 
                 <!--  骑士关卡战绩  -->
-                <TextBlock Margin="0,8,0,0" Text="{x:Bind lang:Lang.ChallengePeakPage_KnightStageRecords}" />
+                <TextBlock Margin="0,8,0,0" Text="{x:Bind lang:Lang.ChallengePeakPage_KnightStageRecords, Mode=OneTime}" />
 
 
                 <Grid Background="{ThemeResource CustomOverlayAcrylicBrush}"
@@ -397,24 +397,24 @@
                                           Margin="0,12,20,0"
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Top">
-                                        <sc:CachedImage Source="{x:Bind MobInfo.MonsterIcon}" Stretch="Uniform" />
+                                        <sc:CachedImage Source="{x:Bind MobInfo.MonsterIcon, Mode=OneTime}" Stretch="Uniform" />
                                     </Grid>
 
                                     <StackPanel Grid.Row="0" Margin="20,12,0,0">
                                         <!--  BOSS 名称  -->
                                         <TextBlock FontSize="16" FontWeight="Bold">
-                                            <Run Text="{x:Bind MobInfo.Name}" />
-                                            <Run Text="{x:Bind MobInfo.MonsterName}" />
+                                            <Run Text="{x:Bind MobInfo.Name, Mode=OneTime}" />
+                                            <Run Text="{x:Bind MobInfo.MonsterName, Mode=OneTime}" />
                                         </TextBlock>
 
                                         <!--  通关数据  -->
                                         <StackPanel Margin="0,8,0,0"
                                                     Orientation="Horizontal"
-                                                    Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}">
                                             <!--  使用轮次  -->
                                             <TextBlock>
-                                                <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed}" />
-                                                <Run Text="{x:Bind MobRecord.RoundNum}" />
+                                                <Run Text="{x:Bind lang:Lang.ForgottenHallPage_CyclesUsed, Mode=OneTime}" />
+                                                <Run Text="{x:Bind MobRecord.RoundNum, Mode=OneTime}" />
                                             </TextBlock>
 
                                             <!--  已通关 / 快速通关  -->
@@ -425,15 +425,15 @@
                                                       Glyph="&#xEC61;" />
                                             <TextBlock Margin="0,0,4,0"
                                                        VerticalAlignment="Center"
-                                                       Text="{x:Bind lang:Lang.ChallengePeakPage_Cleared}"
-                                                       Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                       Text="{x:Bind lang:Lang.ChallengePeakPage_Cleared, Mode=OneTime}"
+                                                       Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}" />
                                             <TextBlock Margin="0,0,4,0"
                                                        VerticalAlignment="Center"
-                                                       Text="{x:Bind lang:Lang.ForgottenHallPage_QuickCleared}"
-                                                       Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                       Text="{x:Bind lang:Lang.ForgottenHallPage_QuickCleared, Mode=OneTime}"
+                                                       Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
 
                                             <!--  星星数  -->
-                                            <ItemsControl HorizontalAlignment="Right" ItemsSource="{x:Bind linq:Enumerable.Range(0, MobRecord.StarNum)}">
+                                            <ItemsControl HorizontalAlignment="Right" ItemsSource="{x:Bind linq:Enumerable.Range(0, MobRecord.StarNum), Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" />
@@ -454,8 +454,8 @@
                                         <!--  暂无通关战绩  -->
                                         <TextBlock Margin="0,8,0,0"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                   Text="{x:Bind lang:Lang.ChallengePeakPage_NoClearanceRecords}"
-                                                   Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityReversedConverter}}" />
+                                                   Text="{x:Bind lang:Lang.ChallengePeakPage_NoClearanceRecords, Mode=OneTime}"
+                                                   Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}" />
 
                                     </StackPanel>
 
@@ -464,15 +464,15 @@
                                                 Margin="20,4,0,0"
                                                 VerticalAlignment="Top"
                                                 Spacing="8"
-                                                Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                Visibility="{x:Bind HasChallengeRecord, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}">
                                         <StackPanel Spacing="8"
-                                                    Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}}">
+                                                    Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}">
                                             <!--  通关时间  -->
-                                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind MobRecord.ChallengeTime.ToString('yyyy.MM.dd HH:mm', x:Null)}" />
+                                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind MobRecord.ChallengeTime.ToString('yyyy.MM.dd HH:mm', x:Null), Mode=OneTime}" />
                                             <!--  队伍  -->
                                             <ItemsControl HorizontalAlignment="Left"
                                                           ItemTemplate="{StaticResource StarRailTeamDataTemplate}"
-                                                          ItemsSource="{x:Bind MobRecord.Avatars}">
+                                                          ItemsSource="{x:Bind MobRecord.Avatars, Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" Spacing="12" />
@@ -486,7 +486,7 @@
                                                Margin="60,0,0,0"
                                                HorizontalAlignment="Left"
                                                Source="ms-appx:///Assets/Image/20004.png"
-                                               Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                               Visibility="{x:Bind MobRecord.IsFast, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
 
                                     </StackPanel>
 

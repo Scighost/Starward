@@ -22,17 +22,17 @@
             <StackPanel HorizontalAlignment="Left"
                         Orientation="Horizontal"
                         Spacing="20">
-                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_ControllerEnhancement}" />
+                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.SettingPage_ControllerEnhancement, Mode=OneTime}" />
                 <ToggleSwitch Margin="0,-4,0,-4"
                               IsOn="{x:Bind EnableGamepadController, Mode=TwoWay}"
-                              OffContent="{x:Bind lang:Lang.Common_Disabled}"
-                              OnContent="{x:Bind lang:Lang.Common_Enabled}" />
+                              OffContent="{x:Bind lang:Lang.Common_Disabled, Mode=OneTime}"
+                              OnContent="{x:Bind lang:Lang.Common_Enabled, Mode=OneTime}" />
             </StackPanel>
 
             <!--  仅适配 Xbox 协议手柄，不能保证其他类型手柄的使用体验。  -->
             <TextBlock Margin="0,8,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_OnlySupportXboxControllerProtocol}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_OnlySupportXboxControllerProtocol, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  已安装过时的 GameInputRedist 组件。  -->
@@ -41,9 +41,9 @@
                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
                        TextWrapping="Wrap"
                        Visibility="Collapsed">
-                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_GameInputRedistOutdate}" />
+                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_GameInputRedistOutdate, Mode=OneTime}" />
                 <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
+                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 
@@ -53,9 +53,9 @@
                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
                        TextWrapping="Wrap"
                        Visibility="Collapsed">
-                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_NeedInstallGameInputRedistOnWin10}" />
+                <Run Text="{x:Bind lang:Lang.GamepadControlSetting_NeedInstallGameInputRedistOnWin10, Mode=OneTime}" />
                 <Hyperlink NavigateUri="https://starward-static.scighost.com/resource/gameinput/GameInputRedist.msi" UnderlineStyle="None">
-                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload}" />
+                    <Run Text="{x:Bind lang:Lang.GamepadControlSetting_ClickToDownload, Mode=OneTime}" />
                 </Hyperlink>
             </TextBlock>
 
@@ -63,7 +63,7 @@
             <TextBlock x:Name="TextBlock_GameInputInitializeFailed"
                        Margin="0,8,0,0"
                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_FailedToInitializeTheGameInputComponentControllerEnhancementIsUnavailable}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_FailedToInitializeTheGameInputComponentControllerEnhancementIsUnavailable, Mode=OneTime}"
                        TextWrapping="Wrap"
                        Visibility="Collapsed" />
 
@@ -73,18 +73,18 @@
             <StackPanel HorizontalAlignment="Left"
                         Orientation="Horizontal"
                         Spacing="20">
-                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInput}" />
+                <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInput, Mode=OneTime}" />
                 <ToggleSwitch Margin="0,-4,0,-4"
                               IsEnabled="{x:Bind EnableGamepadController}"
                               IsOn="{x:Bind EnableGamepadSimulateInput, Mode=TwoWay}"
-                              OffContent="{x:Bind lang:Lang.Common_Disabled}"
-                              OnContent="{x:Bind lang:Lang.Common_Enabled}" />
+                              OffContent="{x:Bind lang:Lang.Common_Disabled, Mode=OneTime}"
+                              OnContent="{x:Bind lang:Lang.Common_Enabled, Mode=OneTime}" />
             </StackPanel>
 
             <!--  模拟输入功能说明  -->
             <TextBlock Margin="0,4,0,0"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInputDesc}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_SimulateInputDesc, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  长按导航键  -->
@@ -92,7 +92,7 @@
                 <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9A1;" />
                 <TextBlock Margin="12,0,0,0"
                            VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.GamepadControlSetting_LongPressGuideButtonDesc}" />
+                           Text="{x:Bind lang:Lang.GamepadControlSetting_LongPressGuideButtonDesc, Mode=OneTime}" />
             </StackPanel>
 
             <!--  同时按下左右摇杆键  -->
@@ -104,32 +104,32 @@
                 <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9C8;" />
                 <TextBlock Margin="12,0,0,0"
                            VerticalAlignment="Center"
-                           Text="{x:Bind lang:Lang.GamepadControlSetting_BothThumbsticksDesc}" />
+                           Text="{x:Bind lang:Lang.GamepadControlSetting_BothThumbsticksDesc, Mode=OneTime}" />
             </StackPanel>
 
             <MenuFlyoutSeparator Margin="0,12,0,12" />
 
             <!--  按键映射  -->
-            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping}" />
+            <TextBlock FontSize="20" Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMapping, Mode=OneTime}" />
 
             <!--  导航键  -->
             <StackPanel Margin="0,12,0,0"
                         Orientation="Horizontal"
                         Spacing="12">
                 <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE9A1;" />
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_GuideButton}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_GuideButton, Mode=OneTime}" />
                 <ComboBox MinWidth="160"
                           VerticalAlignment="Center"
                           IsEnabled="{x:Bind EnableGamepadController}"
                           SelectedIndex="{x:Bind GamepadGuideButtonMode, Mode=TwoWay}">
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys, Mode=OneTime}" />
                 </ComboBox>
                 <TextBox MinWidth="160"
                          HorizontalAlignment="Left"
                          IsEnabled="{x:Bind EnableGamepadController}"
-                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText}"
+                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText, Mode=OneTime}"
                          Text="{x:Bind GamepadGuideButtonKeyText, Mode=TwoWay}"
                          Visibility="{x:Bind GamepadGuideButtonModeIsKeyboard}" />
                 <FontIcon VerticalAlignment="Center"
@@ -148,19 +148,19 @@
                         Orientation="Horizontal"
                         Spacing="12">
                 <FontIcon FontFamily="{ThemeResource XboxFluent2}" Glyph="&#xE7D4;" />
-                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_ShareButton}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.GamepadControlSetting_ShareButton, Mode=OneTime}" />
                 <ComboBox MinWidth="160"
                           VerticalAlignment="Center"
                           IsEnabled="{x:Bind EnableGamepadController}"
                           SelectedIndex="{x:Bind GamepadShareButtonMode, Mode=TwoWay}">
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot}" />
-                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_NoAction, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_GameScreenshot, Mode=OneTime}" />
+                    <ComboBoxItem Content="{x:Bind lang:Lang.GamepadControlSetting_KeyboardKeys, Mode=OneTime}" />
                 </ComboBox>
                 <TextBox MinWidth="160"
                          HorizontalAlignment="Left"
                          IsEnabled="{x:Bind EnableGamepadController}"
-                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText}"
+                         PlaceholderText="{x:Bind lang:Lang.GamepadControlSetting_EnterKeyText, Mode=OneTime}"
                          Text="{x:Bind GamepadShareButtonKeyText, Mode=TwoWay}"
                          Visibility="{x:Bind GamepadShareButtonModeIsKeyboard}" />
                 <FontIcon VerticalAlignment="Center"
@@ -179,21 +179,21 @@
             <TextBlock Margin="0,12,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingGuideDesc}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingGuideDesc, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  输入键盘按键说明  -->
             <TextBlock Margin="0,2,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingKeyboardDesc}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingKeyboardDesc, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
             <!--  分享键功能说明  -->
             <TextBlock Margin="0,2,0,0"
                        FontSize="12"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingShareDesc}"
+                       Text="{x:Bind lang:Lang.GamepadControlSetting_ButtonMappingShareDesc, Mode=OneTime}"
                        TextWrapping="Wrap" />
 
 

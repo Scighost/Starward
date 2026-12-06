@@ -46,7 +46,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -62,7 +62,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -76,7 +76,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -105,7 +105,7 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="{x:Bind ScheduleBegin.ToString('yyyy-MM-dd', x:Null)}" />
+                        <TextBlock Text="{x:Bind ScheduleBegin.ToString('yyyy-MM-dd', x:Null), Mode=OneTime}" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
@@ -138,7 +138,7 @@
                     <TextBlock Grid.Column="0"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_AbilityTreeBuffsActivated}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_AbilityTreeBuffsActivated, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind BasicInfo.UnlockedSkillPoints}" />
                     </TextBlock>
@@ -146,7 +146,7 @@
                     <TextBlock Grid.Column="1"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_UnlockedCurios}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_UnlockedCurios, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind BasicInfo.UnlockedMiracleNum}" />
                     </TextBlock>
@@ -154,7 +154,7 @@
                     <TextBlock Grid.Column="2"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_UnlockedBlessings}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_UnlockedBlessings, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind BasicInfo.UnlockedBuffNum}" />
                     </TextBlock>
@@ -171,7 +171,7 @@
                     <TextBlock Margin="12,0,0,0"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center">
-                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_NumberOfClears}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.SimulatedUniversePage_NumberOfClears, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentRecord.Basic.FinishCount}" />
                     </TextBlock>
@@ -181,7 +181,7 @@
                                HorizontalAlignment="Right"
                                VerticalAlignment="Center"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentRecord.Basic.ScheduleBegin.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -220,27 +220,27 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <sc:CachedImage Width="48"
                                                                     Height="48"
-                                                                    Source="{x:Bind Progress, Converter={StaticResource SimulatedUniverseWorldIconConverter}}" />
+                                                                    Source="{x:Bind Progress, Converter={StaticResource SimulatedUniverseWorldIconConverter}, Mode=OneTime}" />
                                                     <TextBlock Margin="16,0,0,0"
                                                                VerticalAlignment="Center"
                                                                FontSize="16"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                               Text="{x:Bind Name}" />
+                                                               Text="{x:Bind Name, Mode=OneTime}" />
                                                     <TextBlock Margin="4,0,0,0"
                                                                VerticalAlignment="Center"
                                                                FontSize="16"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                               Text="{x:Bind Difficulty, Converter={StaticResource SimulatedUniverseRomanNumberConverter}}" />
+                                                               Text="{x:Bind Difficulty, Converter={StaticResource SimulatedUniverseRomanNumberConverter}, Mode=OneTime}" />
                                                 </StackPanel>
                                                 <!--  最高积分  -->
                                                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
                                                     <TextBlock HorizontalAlignment="Center"
                                                                FontSize="12"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                               Text="{x:Bind lang:Lang.SimulatedUniversePage_HighestScore}" />
+                                                               Text="{x:Bind lang:Lang.SimulatedUniversePage_HighestScore, Mode=OneTime}" />
                                                     <TextBlock HorizontalAlignment="Center"
                                                                FontSize="16"
-                                                               Text="{x:Bind Score}" />
+                                                               Text="{x:Bind Score, Mode=OneTime}" />
                                                 </StackPanel>
                                             </Grid>
                                             <!--  挑战时间  -->
@@ -248,25 +248,25 @@
                                                        VerticalAlignment="Center"
                                                        FontSize="12"
                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                                <Run Text="{x:Bind lang:Lang.SimulatedUniversePage_ChallengedOn}" />
+                                                <Run Text="{x:Bind lang:Lang.SimulatedUniversePage_ChallengedOn, Mode=OneTime}" />
                                                 <Run Text="" />
-                                                <Run Text="{x:Bind FinishTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                                <Run Text="{x:Bind FinishTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                             </TextBlock>
                                             <MenuFlyoutSeparator />
 
                                             <!--  通关角色  -->
-                                            <TextBlock Text="{x:Bind lang:Lang.SimulatedUniversePage_CharactersUsed}" />
-                                            <ItemsRepeater ItemsSource="{x:Bind FinalLineup}">
+                                            <TextBlock Text="{x:Bind lang:Lang.SimulatedUniversePage_CharactersUsed, Mode=OneTime}" />
+                                            <ItemsRepeater ItemsSource="{x:Bind FinalLineup, Mode=OneTime}">
                                                 <ItemsRepeater.Layout>
                                                     <StackLayout Orientation="Horizontal" Spacing="20" />
                                                 </ItemsRepeater.Layout>
                                                 <ItemsRepeater.ItemTemplate>
                                                     <DataTemplate x:DataType="su:SimulatedUniverseAvatar">
                                                         <Grid Width="72" Height="84">
-                                                            <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}}" />
+                                                            <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToSRBgConverter}, Mode=OneTime}" />
                                                             <sc:CachedImage VerticalAlignment="Top"
                                                                             CornerRadius="0,12,0,0"
-                                                                            Source="{x:Bind Icon}"
+                                                                            Source="{x:Bind Icon, Mode=OneTime}"
                                                                             Stretch="UniformToFill" />
                                                             <Border Height="16"
                                                                     Margin="0,0,0,1.5"
@@ -275,7 +275,7 @@
                                                                 <TextBlock Margin="0,0,0,1"
                                                                            HorizontalAlignment="Center"
                                                                            VerticalAlignment="Center">
-                                                                    <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                                    <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                                 </TextBlock>
                                                             </Border>
                                                         </Grid>
@@ -284,7 +284,7 @@
                                             </ItemsRepeater>
 
                                             <!--  buff  -->
-                                            <ItemsControl ItemsSource="{x:Bind BuffTypeList}">
+                                            <ItemsControl ItemsSource="{x:Bind BuffTypeList, Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -295,10 +295,10 @@
                                                         <Grid Width="48"
                                                               Height="48"
                                                               Background="Transparent"
-                                                              ToolTipService.ToolTip="{x:Bind Name}">
+                                                              ToolTipService.ToolTip="{x:Bind Name, Mode=OneTime}">
                                                             <sc:CachedImage Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                                                                             CornerRadius="24"
-                                                                            Source="{x:Bind Id, Converter={StaticResource SimulatedUniverseBuffIconConverter}}" />
+                                                                            Source="{x:Bind Id, Converter={StaticResource SimulatedUniverseBuffIconConverter}, Mode=OneTime}" />
                                                             <Border Width="16"
                                                                     Height="16"
                                                                     HorizontalAlignment="Right"
@@ -309,7 +309,7 @@
                                                                            HorizontalAlignment="Center"
                                                                            VerticalAlignment="Center"
                                                                            FontSize="12"
-                                                                           Text="{x:Bind Cnt}" />
+                                                                           Text="{x:Bind Cnt, Mode=OneTime}" />
                                                             </Border>
                                                         </Grid>
                                                     </DataTemplate>
@@ -322,11 +322,11 @@
                                         <StackPanel HorizontalAlignment="Stretch">
                                             <!--  缓存的角色  -->
                                             <TextBlock HorizontalAlignment="Left"
-                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_CachedCharacters}"
-                                                       Visibility="{x:Bind CachedAvatars, Converter={StaticResource CollectionToVisibilityConverter}}" />
+                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_CachedCharacters, Mode=OneTime}"
+                                                       Visibility="{x:Bind CachedAvatars, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}" />
                                             <ItemsControl Margin="0,8,0,0"
-                                                          ItemsSource="{x:Bind CachedAvatars}"
-                                                          Visibility="{x:Bind CachedAvatars, Converter={StaticResource CollectionToVisibilityConverter}}">
+                                                          ItemsSource="{x:Bind CachedAvatars, Mode=OneTime}"
+                                                          Visibility="{x:Bind CachedAvatars, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -338,15 +338,15 @@
                                                                         Height="32"
                                                                         Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                                                                         CornerRadius="16"
-                                                                        Source="{x:Bind Icon}" />
+                                                                        Source="{x:Bind Icon, Mode=OneTime}" />
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                             <!--  获得祝福  -->
                                             <TextBlock Margin="0,12,0,0"
                                                        HorizontalAlignment="Left"
-                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_BlessingsObtained}" />
-                                            <ItemsControl Margin="0,8,0,0" ItemsSource="{x:Bind Buffs}">
+                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_BlessingsObtained, Mode=OneTime}" />
+                                            <ItemsControl Margin="0,8,0,0" ItemsSource="{x:Bind Buffs, Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Spacing="8" />
@@ -362,14 +362,14 @@
                                                             <sc:CachedImage Width="24"
                                                                             Height="24"
                                                                             HorizontalAlignment="Left"
-                                                                            Source="{x:Bind BuffType.Id, Converter={StaticResource SimulatedUniverseBuffIconConverter}}" />
+                                                                            Source="{x:Bind BuffType.Id, Converter={StaticResource SimulatedUniverseBuffIconConverter}, Mode=OneTime}" />
                                                             <TextBlock Grid.Column="1"
                                                                        Margin="32,0,0,0"
                                                                        VerticalAlignment="Center"
-                                                                       Text="{x:Bind BuffType.Name}" />
+                                                                       Text="{x:Bind BuffType.Name, Mode=OneTime}" />
                                                             <ItemsRepeater Grid.Row="1"
                                                                            Margin="32,0,0,0"
-                                                                           ItemsSource="{x:Bind Items}">
+                                                                           ItemsSource="{x:Bind Items, Mode=OneTime}">
                                                                 <ItemsRepeater.Layout>
                                                                     <cc:WrapLayout HorizontalSpacing="8"
                                                                                    Orientation="Horizontal"
@@ -378,7 +378,7 @@
                                                                 <ItemsRepeater.ItemTemplate>
                                                                     <DataTemplate x:DataType="su:SimulatedUniverseBuffItem" x:DefaultBindMode="OneWay">
                                                                         <Grid Padding="8,4,8,4"
-                                                                              Background="{x:Bind Rank, Converter={StaticResource SimulatedUniverseBuffBgConverter}}"
+                                                                              Background="{x:Bind Rank, Converter={StaticResource SimulatedUniverseBuffBgConverter}, Mode=OneTime}"
                                                                               CornerRadius="4">
                                                                             <Grid.ColumnDefinitions>
                                                                                 <ColumnDefinition />
@@ -386,13 +386,13 @@
                                                                             </Grid.ColumnDefinitions>
                                                                             <TextBlock VerticalAlignment="Center"
                                                                                        FontSize="12"
-                                                                                       Text="{x:Bind Name}" />
+                                                                                       Text="{x:Bind Name, Mode=OneTime}" />
                                                                             <FontIcon Grid.Column="1"
                                                                                       Margin="4,0,0,0"
                                                                                       FontSize="12"
                                                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                                       Glyph="&#xEB11;"
-                                                                                      Visibility="{x:Bind IsEvoluted}" />
+                                                                                      Visibility="{x:Bind IsEvoluted, Mode=OneTime}" />
                                                                         </Grid>
                                                                     </DataTemplate>
                                                                 </ItemsRepeater.ItemTemplate>
@@ -404,8 +404,8 @@
                                             <!--  获得奇物  -->
                                             <TextBlock Margin="0,12,0,0"
                                                        HorizontalAlignment="Left"
-                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_CuriosObtained}" />
-                                            <ItemsRepeater Margin="0,8,0,0" ItemsSource="{x:Bind Miracles}">
+                                                       Text="{x:Bind lang:Lang.SimulatedUniversePage_CuriosObtained, Mode=OneTime}" />
+                                            <ItemsRepeater Margin="0,8,0,0" ItemsSource="{x:Bind Miracles, Mode=OneTime}">
                                                 <ItemsRepeater.Layout>
                                                     <UniformGridLayout MinColumnSpacing="8" MinRowSpacing="8" />
                                                 </ItemsRepeater.Layout>
@@ -415,8 +415,8 @@
                                                                         Height="32"
                                                                         Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                                                                         CornerRadius="16"
-                                                                        Source="{x:Bind Icon}"
-                                                                        ToolTipService.ToolTip="{x:Bind Name}" />
+                                                                        Source="{x:Bind Icon, Mode=OneTime}"
+                                                                        ToolTipService.ToolTip="{x:Bind Name, Mode=OneTime}" />
                                                     </DataTemplate>
                                                 </ItemsRepeater.ItemTemplate>
                                             </ItemsRepeater>

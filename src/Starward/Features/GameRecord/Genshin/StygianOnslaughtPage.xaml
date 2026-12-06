@@ -44,7 +44,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -60,7 +60,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -74,7 +74,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -101,7 +101,7 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="{x:Bind StartDateTime.ToString('yyyy-MM-dd', x:Null)}" />
+                        <TextBlock Text="{x:Bind StartDateTime.ToString('yyyy-MM-dd', x:Null), Mode=OneTime}" />
                         <sc:CachedImage Grid.Row="1"
                                         Width="28"
                                         Height="28"
@@ -111,7 +111,7 @@
                                    Margin="36,0,0,2"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                            <Run Text="{x:Bind Second}" /><Run Text="s" />
+                            <Run Text="{x:Bind Second, Mode=OneTime}" /><Run Text="s" />
                         </TextBlock>
                     </Grid>
                 </DataTemplate>
@@ -130,7 +130,7 @@
                 <Grid>
                     <!--  统计周期  -->
                     <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentInfo.Schedule.StartDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -146,7 +146,7 @@
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock FontSize="16"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.ImaginariumTheaterPage_BestRecord}" />
+                                   Text="{x:Bind lang:Lang.ImaginariumTheaterPage_BestRecord, Mode=OneTime}" />
                         <sc:CachedImage Width="24"
                                         Height="24"
                                         Margin="8,0,0,0"
@@ -160,9 +160,9 @@
                     <cwc:Segmented x:Name="Segmented_PlayerMode"
                                    HorizontalAlignment="Right"
                                    SelectionChanged="Segmented_PlayerMode_SelectionChanged">
-                        <cwc:SegmentedItem Content="{x:Bind lang:Lang.StygianOnslaughtPage_SinglePlayer}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <cwc:SegmentedItem Content="{x:Bind lang:Lang.StygianOnslaughtPage_SinglePlayer, Mode=OneTime}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <cwc:SegmentedItem x:Name="SegmentedItem_MultiPlayer"
-                                           Content="{x:Bind lang:Lang.StygianOnslaughtPage_CoOp}"
+                                           Content="{x:Bind lang:Lang.StygianOnslaughtPage_CoOp, Mode=OneTime}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </cwc:Segmented>
 
@@ -194,16 +194,16 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!--  怪物名称  -->
-                                <TextBlock FontSize="16" Text="{x:Bind Name}" />
+                                <TextBlock FontSize="16" Text="{x:Bind Name, Mode=OneTime}" />
                                 <!--  战斗时间  -->
                                 <StackPanel Grid.Row="1"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="12">
-                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.StygianOnslaughtPage_BattleTime}" />
+                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.StygianOnslaughtPage_BattleTime, Mode=OneTime}" />
                                     <TextBlock Grid.Row="1" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                        <Run Text="{x:Bind Second}" /><Run Text="s" />
+                                        <Run Text="{x:Bind Second, Mode=OneTime}" /><Run Text="s" />
                                     </TextBlock>
                                 </StackPanel>
 
@@ -213,7 +213,7 @@
                                               MinHeight="73"
                                               Margin="0,4,0,8"
                                               HorizontalAlignment="Left"
-                                              ItemsSource="{x:Bind Teams}">
+                                              ItemsSource="{x:Bind Teams, Mode=OneTime}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <StackPanel Orientation="Horizontal" Spacing="12" />
@@ -222,23 +222,23 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="so:StygianOnslaughtAvatar">
                                             <Grid Width="80" Height="97">
-                                                <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}}" />
+                                                <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
                                                 <sc:CachedImage VerticalAlignment="Top"
                                                                 CornerRadius="0,0,12,0"
-                                                                Source="{x:Bind Image}" />
+                                                                Source="{x:Bind Image, Mode=OneTime}" />
                                                 <Border Padding="4,0,4,2"
                                                         HorizontalAlignment="Right"
                                                         VerticalAlignment="Top"
                                                         Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                                                         CornerRadius="0,4,0,4"
                                                         Visibility="{x:Bind local:StygianOnslaughtPage.RankToVisibility(Rank)}">
-                                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Rank}" />
+                                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Rank, Mode=OneTime}" />
                                                 </Border>
                                                 <TextBlock HorizontalAlignment="Center"
                                                            VerticalAlignment="Bottom"
                                                            FontSize="14"
                                                            Foreground="#84603D">
-                                                    <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                    <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                 </TextBlock>
                                             </Grid>
                                         </DataTemplate>
@@ -251,7 +251,7 @@
                                                 Grid.Column="1"
                                                 Height="220"
                                                 Margin="0,-12,0,-12"
-                                                Source="{x:Bind Monster.Icon}"
+                                                Source="{x:Bind Monster.Icon, Mode=OneTime}"
                                                 Stretch="Uniform" />
 
                                 <StackPanel Grid.Row="2"
@@ -266,7 +266,7 @@
                                             Background="{ThemeResource ControlOnImageFillColorDefaultBrush}"
                                             CornerRadius="8">
                                         <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                            <Run Text="Lv." /><Run Text="{x:Bind Monster.Level}" />
+                                            <Run Text="Lv." /><Run Text="{x:Bind Monster.Level, Mode=OneTime}" />
                                         </TextBlock>
                                     </Border>
                                     <!--  怪物描述  -->
@@ -282,7 +282,7 @@
                                         </Border>
                                         <Button.Flyout>
                                             <Flyout>
-                                                <ItemsControl Width="360" ItemsSource="{x:Bind Monster.TrimmedDesc}">
+                                                <ItemsControl Width="360" ItemsSource="{x:Bind Monster.TrimmedDesc, Mode=OneTime}">
                                                     <ItemsControl.ItemsPanel>
                                                         <ItemsPanelTemplate>
                                                             <StackPanel Spacing="6" />
@@ -291,7 +291,7 @@
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="x:String">
                                                             <sc:ColorfulTextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                  Text="{x:Bind}"
+                                                                                  Text="{x:Bind Mode=OneTime}"
                                                                                   TextWrapping="Wrap" />
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -305,7 +305,7 @@
                                 <!--  最强一击/最高总伤  -->
                                 <ItemsControl Grid.Row="3"
                                               Grid.ColumnSpan="2"
-                                              ItemsSource="{x:Bind BestAvatar}">
+                                              ItemsSource="{x:Bind BestAvatar, Mode=OneTime}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <StackPanel Orientation="Horizontal" Spacing="16" />
@@ -318,7 +318,7 @@
                                                                 Height="40"
                                                                 Margin="0,-16,0,0"
                                                                 HorizontalAlignment="Left"
-                                                                Source="{x:Bind SideIcon}" />
+                                                                Source="{x:Bind SideIcon, Mode=OneTime}" />
                                                 <TextBlock Margin="4,0,0,0"
                                                            VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -326,7 +326,7 @@
                                                 <TextBlock Margin="8,0,0,0"
                                                            HorizontalAlignment="Right"
                                                            VerticalAlignment="Center"
-                                                           Text="{x:Bind DPS}" />
+                                                           Text="{x:Bind DPS, Mode=OneTime}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

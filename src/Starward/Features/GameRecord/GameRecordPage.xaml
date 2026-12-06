@@ -90,7 +90,7 @@
                             Margin="0,0,12,0"
                             BorderThickness="0"
                             Command="{x:Bind LoginCommand}"
-                            Content="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn}"
+                            Content="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn, Mode=OneTime}"
                             Style="{ThemeResource AccentButtonStyle}"
                             Visibility="{x:Bind CurrentRole, Converter={StaticResource ObjectToVisibilityReversedConverter}}" />
 
@@ -141,7 +141,7 @@
                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
                                             <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Refresh}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                                         </StackPanel>
                                     </Button>
 
@@ -154,7 +154,7 @@
                                             Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
                                             <FontIcon FontSize="16" Glyph="&#xE710;" />
-                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.HoyolabToolboxPage_LogIn, Mode=OneTime}" />
                                         </StackPanel>
                                     </Button>
 
@@ -175,11 +175,11 @@
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
                                                     <StackPanel VerticalAlignment="Center" Spacing="2">
-                                                        <TextBlock Text="{x:Bind Nickname}" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{x:Bind Nickname, Mode=OneTime}" TextTrimming="CharacterEllipsis" />
                                                         <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                                            <Run Text="{x:Bind RegionName}" />
+                                                            <Run Text="{x:Bind RegionName, Mode=OneTime}" />
                                                             <Run Text="" />
-                                                            <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                         </TextBlock>
                                                     </StackPanel>
                                                     <Button Grid.Column="1"
@@ -195,8 +195,8 @@
                                                             <MenuFlyout Placement="RightEdgeAlignedTop">
                                                                 <MenuFlyoutItem Name="MenuFlyoutItem_DeleteGameRole"
                                                                                 Click="MenuFlyoutItem_DeleteGameRole_Click"
-                                                                                Tag="{x:Bind}"
-                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeleteGameRole}">
+                                                                                Tag="{x:Bind Mode=OneTime}"
+                                                                                Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeleteGameRole, Mode=OneTime}">
                                                                     <MenuFlyoutItem.Icon>
                                                                         <FontIcon Glyph="&#xE74D;" />
                                                                     </MenuFlyoutItem.Icon>
@@ -238,7 +238,7 @@
                                    Source="ms-appx:///Assets/Image/ced4deac2162690105bbc8baad2b51a3_4109616186965788891.png" />
                             <TextBlock x:Name="TextBlock_BattleChronicle"
                                        Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_BattleChronicle}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_BattleChronicle, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -255,7 +255,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/4bb2f9e21b6c64201692c4ea76a2faca_7020708978085976578.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TravelersDiary}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TravelersDiary, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -272,7 +272,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_Abyss.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_SpiralAbyss}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_SpiralAbyss, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -289,7 +289,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_RoleCombat.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ImaginariumTheater}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ImaginariumTheater, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -306,7 +306,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/UI_MapIcon_HardChallenge.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_StygianOnslaught}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_StygianOnslaught, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -324,7 +324,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/097aa51ae0b4bc0c9c9e6aca6dab0744_10826781894277788.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TrailblazeMonthlyCalendar}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_TrailblazeMonthlyCalendar, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -341,7 +341,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/RougeAchievementIcon_s.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_SimulatedUniverse}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_SimulatedUniverse, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -358,7 +358,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/AbyssIcon01.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ForgottenHall}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ForgottenHall, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -375,7 +375,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/ChallengeStory.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_PureFiction}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_PureFiction, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -392,7 +392,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/ApocalypticShadow.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ApocalypticShadow}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ApocalypticShadow, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -409,7 +409,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/ChallengePeak.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.GameRecordPage_AnomalyArbitration}"
+                                       Text="{x:Bind lang:Lang.GameRecordPage_AnomalyArbitration, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -427,7 +427,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/54085a560686bda74c3025944b65260e_8414768992789038554.gif" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_InterKnotMonthlyReport}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_InterKnotMonthlyReport, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -444,7 +444,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/d123daeb4a7960524371e769944555f1.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ShiyuDefense}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_ShiyuDefense, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>
@@ -461,7 +461,7 @@
                             </Grid.ColumnDefinitions>
                             <Image Width="20" Source="ms-appx:///Assets/Image/286c59f117e997c10676888648b6e1b4.png" />
                             <TextBlock Grid.Column="1"
-                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeadlyAssault}"
+                                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_DeadlyAssault, Mode=OneTime}"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </NavigationViewItem.Content>

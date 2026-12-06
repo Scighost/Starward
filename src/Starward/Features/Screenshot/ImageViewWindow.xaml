@@ -115,7 +115,7 @@
                         Content="&#xE71F;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomOut}" />
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomOut, Mode=OneTime}" />
                 <!--  缩放率  -->
                 <TextBlock x:Name="_TextBlock_Factor"
                            Width="40"
@@ -130,7 +130,7 @@
                         Content="&#xE8A3;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomIn}" />
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_ZoomIn, Mode=OneTime}" />
                 <!--  旋转  -->
                 <Button x:Name="Button_Rotate"
                         Width="36"
@@ -139,7 +139,7 @@
                         Content="&#xE7AD;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_Rotate}" />
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.ImageViewPage_Rotate, Mode=OneTime}" />
                 <!--  全屏  -->
                 <Button x:Name="Button_FullScreen"
                         Width="36"
@@ -148,7 +148,7 @@
                         Content="&#xE740;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.GameSettingPage_FullScreen}" />
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.GameSettingPage_FullScreen, Mode=OneTime}" />
                 <AppBarSeparator Padding="0" />
                 <!--  复制  -->
                 <Button x:Name="Button_Copy"
@@ -158,7 +158,7 @@
                         Content="&#xE8C8;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Copy}">
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Copy, Mode=OneTime}">
                     <Button.ContentTransitions>
                         <TransitionCollection>
                             <ContentThemeTransition />
@@ -173,7 +173,7 @@
                         Content="&#xE8E5;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Open}" />
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.Common_Open, Mode=OneTime}" />
                 <!--  关闭  -->
                 <Button x:Name="Button_Close"
                         Width="36"
@@ -182,7 +182,7 @@
                         Content="&#xE711;"
                         FontFamily="{ThemeResource SymbolThemeFontFamily}"
                         Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind lang:Lang.DownloadGamePage_Close}"
+                        ToolTipService.ToolTip="{x:Bind lang:Lang.DownloadGamePage_Close, Mode=OneTime}"
                         Visibility="Collapsed" />
             </StackPanel>
         </Border>

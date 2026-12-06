@@ -37,27 +37,27 @@
                 <TextBlock Margin="16,0,0,8"
                            FontSize="20"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.LauncherPage_GameSetting}" />
+                           Text="{x:Bind lang:Lang.LauncherPage_GameSetting, Mode=OneTime}" />
             </NavigationView.PaneHeader>
 
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_BasicInformation}"
+                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_BasicInformation, Mode=OneTime}"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     IsSelected="True"
                                     Tag="0" />
-                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_StartupSetting}"
+                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_StartupSetting, Mode=OneTime}"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Tag="1" />
-                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_CustomBackground}"
+                <NavigationViewItem Content="{x:Bind lang:Lang.GameLauncherSettingDialog_CustomBackground, Mode=OneTime}"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Tag="2" />
                 <NavigationViewItem x:Name="NavigationViewItem_GraphicsSetting"
-                                    Content="{x:Bind lang:Lang.GameSettingPage_GraphicsSetting}"
+                                    Content="{x:Bind lang:Lang.GameSettingPage_GraphicsSetting, Mode=OneTime}"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Tag="3"
                                     Visibility="Collapsed" />
                 <NavigationViewItem x:Name="NavigationViewItem_ResourceManagement"
-                                    Content="{x:Bind lang:Lang.GameLauncherSettingDialog_ResourceManagement}"
+                                    Content="{x:Bind lang:Lang.GameLauncherSettingDialog_ResourceManagement, Mode=OneTime}"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Tag="4"
                                     Visibility="Collapsed" />
@@ -114,7 +114,7 @@
                                               Height="20"
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               Glyph="&#xE838;" />
-                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.InstallGameDialog_LocateGame}" />
+                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.InstallGameDialog_LocateGame, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
                             <!--  卸载游戏  -->
@@ -129,7 +129,7 @@
                                               Height="20"
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               Glyph="&#xE74D;" />
-                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_UninstallGame}" />
+                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_UninstallGame, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -138,7 +138,7 @@
                         <TextBlock x:Name="TextBlock_NetworkDriveWarning"
                                    FontSize="12"
                                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                   Text="{x:Bind lang:Lang.InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes}"
+                                   Text="{x:Bind lang:Lang.InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes, Mode=OneTime}"
                                    TextWrapping="Wrap"
                                    Visibility="Collapsed" />
 
@@ -153,10 +153,10 @@
                             <TextBlock VerticalAlignment="Center"
                                        FontSize="12"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_UninstallGameWarning}"
+                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_UninstallGameWarning, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                             <Button Grid.Column="1" Command="{x:Bind UninstallGameCommand}">
-                                <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_ConfirmUninstall}" />
+                                <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_ConfirmUninstall, Mode=OneTime}" />
                             </Button>
                         </Grid>
 
@@ -223,7 +223,7 @@
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        Visibility="{x:Bind GameSize, Converter={StaticResource ObjectToVisibilityConverter}}">
-                                <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_Size}" />
+                                <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_Size, Mode=OneTime}" />
                                 <Run Text="" />
                                 <Run Text="{x:Bind GameSize}" />
                             </TextBlock>
@@ -233,7 +233,7 @@
                                     CornerRadius="8"
                                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
                                     Visibility="{x:Bind InstallPath, Converter={StaticResource ObjectToVisibilityConverter}}">
-                                <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_RelocateGame}" />
+                                <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_RelocateGame, Mode=OneTime}" />
                             </Button>
                             <!--  修复游戏  -->
                             <Button x:Name="Button_RepairGame"
@@ -242,7 +242,7 @@
                                     CornerRadius="8"
                                     Style="{ThemeResource DateTimePickerFlyoutButtonStyle}"
                                     Visibility="{x:Bind UninstallAndRepairEnabled}">
-                                <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_RepairGame}" />
+                                <TextBlock Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind lang:Lang.LauncherPage_RepairGame, Mode=OneTime}" />
                             </Button>
                         </StackPanel>
 
@@ -250,27 +250,27 @@
                         <TextBox MinWidth="320"
                                  HorizontalAlignment="Left"
                                  IsSpellCheckEnabled="False"
-                                 PlaceholderText="{x:Bind lang:Lang.GameLauncherSettingDialog_CommandLineArgument}"
+                                 PlaceholderText="{x:Bind lang:Lang.GameLauncherSettingDialog_CommandLineArgument, Mode=OneTime}"
                                  Text="{x:Bind StartGameArgument, Mode=TwoWay}"
                                  TextWrapping="Wrap" />
                         <TextBlock FontSize="12" TextWrapping="Wrap">
                             <Hyperlink NavigateUri="https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html" UnderlineStyle="None">
-                                <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_SeeMoreInformationAboutCommandLineArgument}" />
+                                <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_SeeMoreInformationAboutCommandLineArgument, Mode=OneTime}" />
                             </Hyperlink>
                         </TextBlock>
 
                         <!--  显示游戏通知  -->
                         <ToggleSwitch Margin="0,4,0,0"
                                       IsOn="{x:Bind EnableBannerAndPost, Mode=TwoWay}"
-                                      OffContent="{x:Bind lang:Lang.LauncherPage_ShowGameAnnouncement}"
-                                      OnContent="{x:Bind lang:Lang.LauncherPage_ShowGameAnnouncement}" />
+                                      OffContent="{x:Bind lang:Lang.LauncherPage_ShowGameAnnouncement, Mode=OneTime}"
+                                      OnContent="{x:Bind lang:Lang.LauncherPage_ShowGameAnnouncement, Mode=OneTime}" />
 
                         <!--  禁用通知红点提醒  -->
                         <ToggleSwitch Margin="0,-12,0,0"
                                       IsEnabled="{x:Bind EnableBannerAndPost}"
                                       IsOn="{x:Bind DisableGameNoticeRedHot, Mode=TwoWay}"
-                                      OffContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices}"
-                                      OnContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices}" />
+                                      OffContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices, Mode=OneTime}"
+                                      OnContent="{x:Bind lang:Lang.ExperienceSettingPage_DisableRedDotReminderForGameNotices, Mode=OneTime}" />
 
                         <!--  解除星布谷地鼠标边界限制  -->
                         <StackPanel x:Name="StackPanel_FreeClipCursor"
@@ -279,8 +279,8 @@
                                     Spacing="12"
                                     Visibility="Collapsed">
                             <ToggleSwitch IsOn="{x:Bind PlanetClipCorsor, Mode=TwoWay}"
-                                          OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary}"
-                                          OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary}" />
+                                          OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary, Mode=OneTime}"
+                                          OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary, Mode=OneTime}" />
                             <HyperlinkButton Margin="0,0,0,-2"
                                              Padding="4"
                                              NavigateUri="https://starward.scighost.com/docs/features/planet-clipcursor"
@@ -299,7 +299,7 @@
                     <StackPanel Spacing="12">
 
                         <!--  游戏启动后  -->
-                        <TextBlock Text="{x:Bind lang:Lang.ExperienceSettingPage_AfterStartingGame}" />
+                        <TextBlock Text="{x:Bind lang:Lang.ExperienceSettingPage_AfterStartingGame, Mode=OneTime}" />
                         <ComboBox Name="ComboBox_AfterStartGameAction"
                                   Height="36"
                                   MinWidth="280"
@@ -307,9 +307,9 @@
                                   BorderThickness="0"
                                   CornerRadius="8"
                                   SelectedIndex="{x:Bind StartGameAction, Mode=TwoWay}">
-                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_DoNothing}" Tag="{x:Bind local:StartGameAction.DoNothing}" />
-                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToTaskbar}" Tag="{x:Bind local:StartGameAction.Minimize}" />
-                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToSystemTray}" Tag="{x:Bind local:StartGameAction.Hide}" />
+                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_DoNothing, Mode=OneTime}" Tag="{x:Bind local:StartGameAction.DoNothing, Mode=OneTime}" />
+                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToTaskbar, Mode=OneTime}" Tag="{x:Bind local:StartGameAction.Minimize, Mode=OneTime}" />
+                            <ComboBoxItem Content="{x:Bind lang:Lang.ExperienceSettingPage_MinimizeToSystemTray, Mode=OneTime}" Tag="{x:Bind local:StartGameAction.Hide, Mode=OneTime}" />
                         </ComboBox>
 
                         <!--  使用 CMD 启动游戏  -->
@@ -317,8 +317,8 @@
                                     Orientation="Horizontal"
                                     Spacing="8">
                             <ToggleSwitch IsOn="{x:Bind StartGameWithCMD, Mode=TwoWay}"
-                                          OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_LaunchGameUsingCMD}"
-                                          OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_LaunchGameUsingCMD}" />
+                                          OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_LaunchGameUsingCMD, Mode=OneTime}"
+                                          OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_LaunchGameUsingCMD, Mode=OneTime}" />
                             <Button Margin="0,2,0,0"
                                     Padding="4"
                                     VerticalAlignment="Center"
@@ -329,7 +329,7 @@
                                 <Button.Flyout>
                                     <Flyout>
                                         <TextBlock MaxWidth="380" TextWrapping="Wrap">
-                                            <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_AvoidShowingAlertsAboutDetectingIllegalToolInTheGame}" />
+                                            <Run Text="{x:Bind lang:Lang.GameLauncherSettingDialog_AvoidShowingAlertsAboutDetectingIllegalToolInTheGame, Mode=OneTime}" />
                                             <Hyperlink NavigateUri="https://github.com/Scighost/Starward/issues/1634" UnderlineStyle="None">
                                                 <Run Text="#1634" />
                                             </Hyperlink>
@@ -343,8 +343,8 @@
                         <ToggleSwitch Margin="0,-8,0,-4"
                                       FontSize="14"
                                       IsOn="{x:Bind EnableThirdPartyTool, Mode=TwoWay}"
-                                      OffContent="{x:Bind lang:Lang.LauncherPage_CustomStartExecutable}"
-                                      OnContent="{x:Bind lang:Lang.LauncherPage_CustomStartExecutable}" />
+                                      OffContent="{x:Bind lang:Lang.LauncherPage_CustomStartExecutable, Mode=OneTime}"
+                                      OnContent="{x:Bind lang:Lang.LauncherPage_CustomStartExecutable, Mode=OneTime}" />
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -358,7 +358,7 @@
                                     Style="{ThemeResource AccentButtonStyle}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE7FC;" />
-                                    <TextBlock Text="{x:Bind lang:Lang.Common_Select}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.Common_Select, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
                             <Grid Grid.Column="1"
@@ -407,11 +407,11 @@
                         <!--  自定义背景  -->
                         <TextBlock FontSize="16"
                                    IsTextScaleFactorEnabled="False"
-                                   Text="{x:Bind lang:Lang.SettingPage_CustomBackgroundSupportVideo}" />
+                                   Text="{x:Bind lang:Lang.SettingPage_CustomBackgroundSupportVideo, Mode=OneTime}" />
                         <!--  请选择像素大小与应用窗口相匹配的图片，较大的图片会降低性能。  -->
                         <TextBlock FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.SettingPage_BgSizeTip}"
+                                   Text="{x:Bind lang:Lang.SettingPage_BgSizeTip, Mode=OneTime}"
                                    TextWrapping="Wrap" />
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -426,7 +426,7 @@
                                     Style="{ThemeResource AccentButtonStyle}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE91B;" />
-                                    <TextBlock Text="{x:Bind lang:Lang.Common_Select}" />
+                                    <TextBlock Text="{x:Bind lang:Lang.Common_Select, Mode=OneTime}" />
                                 </StackPanel>
                             </Button>
                             <Grid Grid.Column="1"
@@ -509,12 +509,12 @@
                         <StackPanel x:Name="StackPanel_DXRenderMode" Visibility="Collapsed">
                             <TextBlock FontWeight="Bold"
                                        IsTextScaleFactorEnabled="False"
-                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_RenderMode}" />
+                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_RenderMode, Mode=OneTime}" />
                             <ComboBox x:Name="ComboBox_DXRenderMode"
                                       MinWidth="120"
                                       Margin="0,8,0,0"
                                       SelectedIndex="0">
-                                <ComboBoxItem Content="{x:Bind lang:Lang.ImageViewWindow2_Auto}" />
+                                <ComboBoxItem Content="{x:Bind lang:Lang.ImageViewWindow2_Auto, Mode=OneTime}" />
                                 <ComboBoxItem Content="DX11" />
                                 <ComboBoxItem Content="DX12" />
                             </ComboBox>
@@ -524,20 +524,20 @@
                         <StackPanel x:Name="StackPanel_GenshinHDR" Visibility="Collapsed">
                             <TextBlock FontWeight="Bold" Text="HDR" />
                             <CheckBox Margin="0,4,0,0"
-                                      Content="{x:Bind lang:Lang.GameSettingPage_EnableHDR}"
+                                      Content="{x:Bind lang:Lang.GameSettingPage_EnableHDR, Mode=OneTime}"
                                       IsChecked="{x:Bind EnableGenshinHDR, Mode=TwoWay}" />
                             <TextBlock Margin="0,4,0,0"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GameSettingPage_IfYouHaveMultipleMonitorsYouNeedToSetTheHDRSupportedMonitorAsThePrimaryDisplay}"
+                                       Text="{x:Bind lang:Lang.GameSettingPage_IfYouHaveMultipleMonitorsYouNeedToSetTheHDRSupportedMonitorAsThePrimaryDisplay, Mode=OneTime}"
                                        TextWrapping="Wrap" />
-                            <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_TheCurrentMonitorDoesNotSupportHDR}"
+                            <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_TheCurrentMonitorDoesNotSupportHDR, Mode=OneTime}"
                                      Margin="0,12,0,0"
                                      BorderThickness="0"
                                      IsClosable="False"
                                      IsOpen="True"
                                      Severity="Warning"
                                      Visibility="{x:Bind HDRNotSupported}" />
-                            <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_WindowsHDRIsNotTurnedOn}"
+                            <InfoBar Title="{x:Bind lang:Lang.GameSettingPage_WindowsHDRIsNotTurnedOn, Mode=OneTime}"
                                      Margin="0,12,0,0"
                                      BorderThickness="0"
                                      IsClosable="False"
@@ -550,7 +550,7 @@
                         <StackPanel x:Name="StackPanel_StarRailFPS" Visibility="Collapsed">
                             <TextBlock VerticalAlignment="Bottom"
                                        FontWeight="Bold"
-                                       Text="{x:Bind lang:Lang.GameSettingPage_FPS}" />
+                                       Text="{x:Bind lang:Lang.GameSettingPage_FPS, Mode=OneTime}" />
                             <ComboBox x:Name="ComboBox_StarRailFPS"
                                       Width="120"
                                       Margin="0,8,0,0"
@@ -562,7 +562,7 @@
                             <!--  请勿将游戏内「图像质量」修改为「自定义」以外的选项  -->
                             <TextBlock Margin="0,8,0,0"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       Text="{x:Bind lang:Lang.GameSettingPage_StarRailFpsTip}"
+                                       Text="{x:Bind lang:Lang.GameSettingPage_StarRailFpsTip, Mode=OneTime}"
                                        TextWrapping="Wrap" />
                         </StackPanel>
 
@@ -575,12 +575,12 @@
 
                         <ToggleSwitch x:Name="ToggleSwitch_Cutscene"
                                       IsOn="{x:Bind EnableCutsceneManage, Mode=TwoWay}"
-                                      OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManagement}"
-                                      OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManagement}" />
+                                      OffContent="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManagement, Mode=OneTime}"
+                                      OnContent="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManagement, Mode=OneTime}" />
 
                         <TextBlock Margin="0,8,0,0"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManageDesc}"
+                                   Text="{x:Bind lang:Lang.GameLauncherSettingDialog_CutsceneResourceManageDesc, Mode=OneTime}"
                                    TextWrapping="Wrap" />
 
                         <StackPanel Margin="0,16,0,0" Visibility="{x:Bind EnableCutsceneManage}">
@@ -594,20 +594,20 @@
                                         Orientation="Horizontal"
                                         Spacing="8"
                                         Visibility="Collapsed">
-                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_LocalResource}" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.GameLauncherSettingDialog_LocalResource, Mode=OneTime}" />
                                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind CutsceneSizeText}" />
                             </StackPanel>
 
                             <Button x:Name="Button_ManageResource"
                                     Margin="0,16,0,0"
                                     Command="{x:Bind OpenCutsceneWindowCommand}"
-                                    Content="{x:Bind lang:Lang.GameLauncherSettingDialog_ManageResource}"
+                                    Content="{x:Bind lang:Lang.GameLauncherSettingDialog_ManageResource, Mode=OneTime}"
                                     Visibility="Collapsed" />
 
                             <TextBlock x:Name="TextBlock_GameOrInstallRunning"
                                        Margin="2,8,0,0"
                                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_GameOrInstallTaskIsRunning}"
+                                       Text="{x:Bind lang:Lang.GameLauncherSettingDialog_GameOrInstallTaskIsRunning, Mode=OneTime}"
                                        Visibility="Collapsed" />
 
                         </StackPanel>

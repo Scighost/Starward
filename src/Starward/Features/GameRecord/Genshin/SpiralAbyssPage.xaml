@@ -44,7 +44,7 @@
             <TextBlock HorizontalAlignment="Center"
                        FontSize="16"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData}" />
+                       Text="{x:Bind lang:Lang.HoyolabToolboxPage_NoData, Mode=OneTime}" />
         </StackPanel>
 
         <StackPanel Margin="0,24,0,0"
@@ -60,7 +60,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE72C;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Refresh, Mode=OneTime}" />
                 </StackPanel>
             </Button>
             <Button Height="36"
@@ -74,7 +74,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon FontSize="16" Glyph="&#xE9D9;" />
-                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary}" />
+                    <TextBlock Text="{x:Bind lang:Lang.Common_Summary, Mode=OneTime}" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -101,7 +101,7 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="{x:Bind StartTime.LocalDateTime.ToString('yyyy-MM-dd', x:Null)}" />
+                        <TextBlock Text="{x:Bind StartTime.LocalDateTime.ToString('yyyy-MM-dd', x:Null), Mode=OneTime}" />
                         <Image Grid.Row="1"
                                Width="20"
                                Height="20"
@@ -111,7 +111,7 @@
                                    Margin="24,0,0,2"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="{x:Bind TotalStar}" />
+                                   Text="{x:Bind TotalStar, Mode=OneTime}" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
@@ -126,7 +126,7 @@
                 <Grid>
                     <!--  统计周期  -->
                     <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period}" />
+                        <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentAbyss.StartTime.LocalDateTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
@@ -162,7 +162,7 @@
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                FontSize="16">
-                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_DeepestDescent}" />
+                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_DeepestDescent, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentAbyss.MaxFloor}" />
                     </TextBlock>
@@ -171,7 +171,7 @@
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                FontSize="16">
-                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_BattlesFought}" />
+                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_BattlesFought, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentAbyss.TotalBattleCount}" />
                     </TextBlock>
@@ -181,7 +181,7 @@
                 <TextBlock Margin="0,8,0,0"
                            FontSize="16"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.SpiralAbyssPage_Picked}"
+                           Text="{x:Bind lang:Lang.SpiralAbyssPage_Picked, Mode=OneTime}"
                            Visibility="{x:Bind HasData}" />
                 <Grid Padding="12"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
@@ -220,19 +220,19 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="abyss:SpiralAbyssRank">
                                 <Grid Width="80" Height="97">
-                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}}" />
+                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
                                     <sc:CachedImage Height="80"
                                                     VerticalAlignment="Top"
                                                     CornerRadius="0,0,16,0"
-                                                    Source="{x:Bind AvatarIcon}" />
+                                                    Source="{x:Bind AvatarIcon, Mode=OneTime}" />
                                     <TextBlock Margin="0,0,0,1"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Bottom"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="#84603D">
-                                        <Run Text="{x:Bind Value}" />
-                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times}" />
+                                        <Run Text="{x:Bind Value, Mode=OneTime}" />
+                                        <Run Text="{x:Bind lang:Lang.SpiralAbyssPage_Times, Mode=OneTime}" />
                                     </TextBlock>
                                 </Grid>
                             </DataTemplate>
@@ -244,7 +244,7 @@
                 <TextBlock Margin="0,8,0,0"
                            FontSize="16"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.SpiralAbyssPage_CombatStats}"
+                           Text="{x:Bind lang:Lang.SpiralAbyssPage_CombatStats, Mode=OneTime}"
                            Visibility="{x:Bind HasData}" />
                 <Grid Padding="24,0,24,0"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
@@ -275,23 +275,23 @@
                     <!--  最多击破数  -->
                     <TextBlock Grid.Row="0"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SpiralAbyssPage_MostDefeats}" />
+                               Text="{x:Bind lang:Lang.SpiralAbyssPage_MostDefeats, Mode=OneTime}" />
                     <!--  最强一击  -->
                     <TextBlock Grid.Row="1"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SpiralAbyssPage_StrongestSingleStrike}" />
+                               Text="{x:Bind lang:Lang.SpiralAbyssPage_StrongestSingleStrike, Mode=OneTime}" />
                     <!--  承受最多伤害  -->
                     <TextBlock Grid.Row="2"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SpiralAbyssPage_MostDamageTaken}" />
+                               Text="{x:Bind lang:Lang.SpiralAbyssPage_MostDamageTaken, Mode=OneTime}" />
                     <!--  元素战技施放数  -->
                     <TextBlock Grid.Row="3"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SpiralAbyssPage_ElementalSkillsUnleashed}" />
+                               Text="{x:Bind lang:Lang.SpiralAbyssPage_ElementalSkillsUnleashed, Mode=OneTime}" />
                     <!--  元素爆发次数  -->
                     <TextBlock Grid.Row="4"
                                VerticalAlignment="Center"
-                               Text="{x:Bind lang:Lang.SpiralAbyssPage_ElementalBrustsUnleashed}" />
+                               Text="{x:Bind lang:Lang.SpiralAbyssPage_ElementalBrustsUnleashed, Mode=OneTime}" />
 
                     <sc:CachedImage Grid.Row="0"
                                     Grid.Column="1"
@@ -384,11 +384,11 @@
                                     <TextBlock Margin="0,0,0,2"
                                                VerticalAlignment="Center"
                                                FontSize="16">
-                                        <Run Text="{x:Bind Star}" /><Run Text="/" /><Run Text="{x:Bind MaxStar}" />
+                                        <Run Text="{x:Bind Star, Mode=OneTime}" /><Run Text="/" /><Run Text="{x:Bind MaxStar, Mode=OneTime}" />
                                     </TextBlock>
                                 </StackPanel>
                                 <!--  每间  -->
-                                <ItemsRepeater Grid.Row="1" ItemsSource="{x:Bind Levels}">
+                                <ItemsRepeater Grid.Row="1" ItemsSource="{x:Bind Levels, Mode=OneTime}">
                                     <ItemsRepeater.ItemTemplate>
                                         <DataTemplate x:DataType="abyss:SpiralAbyssLevel">
                                             <UserControl Name="UserControl_AbyssLevel" SizeChanged="UserControl_AbyssLevel_SizeChanged">
@@ -418,10 +418,10 @@
                                                                        Text="{x:Bind local:SpiralAbyssPage.LevelX(Index)}" />
                                                             <TextBlock FontSize="12"
                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                       Text="{x:Bind FirstBattleTime.LocalDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
+                                                                       Text="{x:Bind FirstBattleTime.LocalDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
                                                         </StackPanel>
                                                         <!--  星星  -->
-                                                        <ItemsRepeater HorizontalAlignment="Right" ItemsSource="{x:Bind linq:Enumerable.Range(0, Star)}">
+                                                        <ItemsRepeater HorizontalAlignment="Right" ItemsSource="{x:Bind linq:Enumerable.Range(0, Star), Mode=OneTime}">
                                                             <ItemsRepeater.Layout>
                                                                 <StackLayout Orientation="Horizontal" />
                                                             </ItemsRepeater.Layout>
@@ -447,8 +447,8 @@
                                                         <TextBlock HorizontalAlignment="Center"
                                                                    FontSize="12"
                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                   Text="{x:Bind FirstBattleTime.LocalDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null)}" />
-                                                        <ItemsRepeater HorizontalAlignment="Center" ItemsSource="{x:Bind linq:Enumerable.Range(0, Star)}">
+                                                                   Text="{x:Bind FirstBattleTime.LocalDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
+                                                        <ItemsRepeater HorizontalAlignment="Center" ItemsSource="{x:Bind linq:Enumerable.Range(0, Star), Mode=OneTime}">
                                                             <ItemsRepeater.Layout>
                                                                 <StackLayout Orientation="Horizontal" />
                                                             </ItemsRepeater.Layout>
@@ -466,7 +466,7 @@
                                                                   Grid.Column="0"
                                                                   MinHeight="73"
                                                                   HorizontalAlignment="Left"
-                                                                  ItemsSource="{x:Bind Battles, Converter={StaticResource SpiralAbyssBattleAvatarsSelectConverter}}">
+                                                                  ItemsSource="{x:Bind Battles, Converter={StaticResource SpiralAbyssBattleAvatarsSelectConverter}, Mode=OneTime}">
                                                         <ItemsControl.ItemsPanel>
                                                             <ItemsPanelTemplate>
                                                                 <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -475,16 +475,16 @@
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate x:DataType="abyss:SpiralAbyssAvatar">
                                                                 <Grid Width="60">
-                                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}}" />
+                                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
                                                                     <sc:CachedImage VerticalAlignment="Top"
                                                                                     CornerRadius="0,0,12,0"
-                                                                                    Source="{x:Bind Icon}" />
+                                                                                    Source="{x:Bind Icon, Mode=OneTime}" />
                                                                     <TextBlock Margin="0,0,0,-1"
                                                                                HorizontalAlignment="Center"
                                                                                VerticalAlignment="Bottom"
                                                                                FontSize="12"
                                                                                Foreground="#84603D">
-                                                                        <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                                     </TextBlock>
                                                                 </Grid>
                                                             </DataTemplate>
@@ -495,7 +495,7 @@
                                                                   Grid.Column="2"
                                                                   MinHeight="73"
                                                                   HorizontalAlignment="Right"
-                                                                  ItemsSource="{x:Bind Battles, Converter={StaticResource SpiralAbyssBattleAvatarsSelectConverter}, ConverterParameter=1}">
+                                                                  ItemsSource="{x:Bind Battles, Converter={StaticResource SpiralAbyssBattleAvatarsSelectConverter}, ConverterParameter=1, Mode=OneTime}">
                                                         <ItemsControl.ItemsPanel>
                                                             <ItemsPanelTemplate>
                                                                 <StackPanel Orientation="Horizontal" Spacing="8" />
@@ -504,16 +504,16 @@
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate x:DataType="abyss:SpiralAbyssAvatar">
                                                                 <Grid Width="60">
-                                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}}" />
+                                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
                                                                     <sc:CachedImage VerticalAlignment="Top"
                                                                                     CornerRadius="0,0,12,0"
-                                                                                    Source="{x:Bind Icon}" />
+                                                                                    Source="{x:Bind Icon, Mode=OneTime}" />
                                                                     <TextBlock Margin="0,0,0,-1"
                                                                                HorizontalAlignment="Center"
                                                                                VerticalAlignment="Bottom"
                                                                                FontSize="12"
                                                                                Foreground="#84603D">
-                                                                        <Run Text="Lv." /><Run Text="{x:Bind Level}" />
+                                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
                                                                     </TextBlock>
                                                                 </Grid>
                                                             </DataTemplate>

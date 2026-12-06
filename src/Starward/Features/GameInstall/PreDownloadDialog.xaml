@@ -21,7 +21,7 @@
             <TextBlock FontSize="18"
                        FontWeight="Bold"
                        IsTextScaleFactorEnabled="False"
-                       Text="{x:Bind lang:Lang.LauncherPage_PreInstall}" />
+                       Text="{x:Bind lang:Lang.LauncherPage_PreInstall, Mode=OneTime}" />
 
             <!--  获取资源中  -->
             <StackPanel x:Name="StackPanel_GettingResource"
@@ -33,7 +33,7 @@
                               IsIndeterminate="True" />
                 <TextBlock VerticalAlignment="Center"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="{x:Bind lang:Lang.InstallGameDialog_LoadingDownloadResources}" />
+                           Text="{x:Bind lang:Lang.InstallGameDialog_LoadingDownloadResources, Mode=OneTime}" />
             </StackPanel>
 
 
@@ -64,7 +64,7 @@
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
                                Text="">
-                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_DownloadResources}" />
+                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_DownloadResources, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind DownloadResourceSizeText}" />
                     </TextBlock>
@@ -73,7 +73,7 @@
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
                                Text="">
-                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequired}" />
+                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceRequired, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind SpaceRequiredSizeText}" />
                     </TextBlock>
@@ -82,7 +82,7 @@
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                IsTextScaleFactorEnabled="False"
                                Text="">
-                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable}" />
+                        <Run Text="{x:Bind lang:Lang.InstallGameDialog_SpaceAvailable, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind SpaceAvailableSizeText}" />
                     </TextBlock>
@@ -108,7 +108,7 @@
                     Margin="0,20,0,0"
                     HorizontalAlignment="Right"
                     Command="{x:Bind StartPredownloadCommand}"
-                    Content="{x:Bind lang:Lang.PreDownloadDialog_StartPreInstall}"
+                    Content="{x:Bind lang:Lang.PreDownloadDialog_StartPreInstall, Mode=OneTime}"
                     FontSize="14"
                     IsEnabled="False"
                     IsTextScaleFactorEnabled="False"
