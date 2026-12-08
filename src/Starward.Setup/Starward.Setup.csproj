@@ -17,13 +17,16 @@
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<CsWinRTAotOptimizerEnabled Condition="'$(Configuration)' == 'Debug'">false</CsWinRTAotOptimizerEnabled>
 		<CsWinRTAotOptimizerEnabled Condition="'$(Configuration)' != 'Debug'">true</CsWinRTAotOptimizerEnabled>
+		<StackTraceSupport Condition="'$(Configuration)' == 'Release'">false</StackTraceSupport>
+		<IlcScanReflection Condition="'$(Configuration)' == 'Release'">false</IlcScanReflection>
+		<DefineConstants Condition="'$(OfflineInstaller)' == 'true'">$(DefineConstants);OFFLINE_INSTALLER</DefineConstants>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Aprillz.MewUI" Version="0.19.1" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="11.0.0" />
-		<PackageReference Include="SharpCompress" Version="0.51.0-beta.174" />
+		<PackageReference Include="SharpCompress" Version="0.51.0-beta.174" Condition="'$(OfflineInstaller)' == 'true'" />
 		<PackageReference Include="Starward.HPatch" Version="0.1.1" />
 		<PackageReference Include="Vanara.PInvoke.ComCtl32" Version="5.0.8" />
 		<PackageReference Include="WindowsShortcutFactory" Version="1.2.0" />
@@ -34,7 +37,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="Assets\*" />
+		<EmbeddedResource Include="Assets\*" Condition="'$(OfflineInstaller)' == 'true'" />
 		<EmbeddedResource Include="Firefly.png" />
 	</ItemGroup>
 

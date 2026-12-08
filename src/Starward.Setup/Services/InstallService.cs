@@ -1,7 +1,9 @@
-﻿using SharpCompress.Archives;
+﻿#if OFFLINE_INSTALLER
+using SharpCompress.Archives;
 using SharpCompress.Archives.SevenZip;
 using SharpCompress.Common;
 using SharpCompress.Readers;
+#endif
 using Starward.Setup.Core;
 using System.Diagnostics;
 using System.Reflection;
@@ -32,6 +34,7 @@ public class InstallService : DownloadService
 
     public async Task PrepareManifestAsync(CancellationToken cancellation = default)
     {
+#if OFFLINE_INSTALLER
         using Stream? stream = typeof(InstallService).Assembly.GetManifestResourceStream("Starward.Setup.Assets.Starward.7z");
         if (stream is not null)
         {
@@ -40,8 +43,10 @@ public class InstallService : DownloadService
             TotalCount = archive.Entries.Count(x => !x.IsDirectory);
             FullPackage = true;
             AppVersion = typeof(InstallService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "";
+            return;
         }
-        else if (ReleaseInfo is null || ReleaseManifest is null)
+#endif
+        if (ReleaseInfo is null || ReleaseManifest is null)
         {
             ReleaseInfo = await GetReleaseInfoAsync(false, cancellation).ConfigureAwait(false);
             ReleaseManifest = await GetReleaseManifestAsync(ReleaseInfo.ManifestUrl, cancellation).ConfigureAwait(false);
@@ -122,6 +127,7 @@ public class InstallService : DownloadService
 
 
 
+#if OFFLINE_INSTALLER
     public async Task ExtractAsync(string installFolder, IProgress<ProgressReport> progress, CancellationToken cancellation = default)
     {
         using Stream? stream = typeof(InstallService).Assembly.GetManifestResourceStream("Starward.Setup.Assets.Starward.7z");
@@ -143,6 +149,7 @@ public class InstallService : DownloadService
         RegistryHelper.WriteUninstallInfo(installFolder, AppVersion, TotalSize);
         RegistryHelper.WriteUrlProtocol(installFolder);
     }
+#endif
 
 
 

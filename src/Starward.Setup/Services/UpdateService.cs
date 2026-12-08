@@ -1,5 +1,5 @@
-﻿using SharpCompress.Compressors.ZStandard;
-using Starward.Setup.Core;
+﻿using Starward.Setup.Core;
+using System.IO.Compression;
 using System.Net;
 
 namespace Starward.Setup.Services;
@@ -138,7 +138,7 @@ public class UpdateService : DownloadService
             if (item.Patch is null && File.Exists(idPath))
             {
                 using var fs = File.OpenRead(idPath);
-                using var zstd = new DecompressionStream(fs);
+                using var zstd = new ZstandardStream(fs, CompressionMode.Decompress, leaveOpen: true);
                 using var output = File.Create(path);
                 await zstd.CopyToAsync(output, cancellation).ConfigureAwait(false);
             }

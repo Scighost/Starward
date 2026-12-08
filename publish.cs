@@ -700,7 +700,7 @@ async Task CreatePackageAsync(string version, Architecture arch, InstallType typ
             compressor.CompressDirectory(rootPath, "src/Starward.Setup/Assets/Starward.7z");
             Console.WriteLine("Creating setup executable...");
             var p = Process.Start("dotnet", $"""
-                publish src/Starward.Setup -o publish/{arch.ToLower()}-setup/ -r win-{arch.ToLower()} -p:Version={version}
+                publish src/Starward.Setup -o publish/{arch.ToLower()}-setup/ -r win-{arch.ToLower()} -p:Version={version} -p:OfflineInstaller=true
                 """);
             await p.WaitForExitAsync();
             if (p.ExitCode != 0)

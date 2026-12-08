@@ -1,6 +1,8 @@
 ﻿using Aprillz.MewUI;
 using Aprillz.MewUI.Controls;
+#if OFFLINE_INSTALLER
 using SharpCompress.Common;
+#endif
 using Starward.Setup.Locale;
 using Starward.Setup.Services;
 using Starward.Setup.Views;
@@ -340,6 +342,7 @@ public class InstallWindow : WindowBase
             ChangeState(InstallState.Installing);
 
             await PrepareManifestAsync();
+#if OFFLINE_INSTALLER
             if (_installService.FullPackage)
             {
                 int totalCount = _installService.TotalCount;
@@ -358,6 +361,7 @@ public class InstallWindow : WindowBase
                 await _installService.ExtractAsync(InstallFolder.Value, progress);
             }
             else
+#endif
             {
                 var task = _installService.StartInstallAsync(InstallFolder.Value);
                 while (!task.IsCompleted)

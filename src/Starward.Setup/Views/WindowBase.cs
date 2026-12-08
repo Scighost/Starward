@@ -190,7 +190,7 @@ public class WindowBase : Window
                 p.Kill();
                 killed = true;
             }
-            await Task.Delay(500);
+            await Task.Delay(1000);
         }
         catch { }
         var ps = Process.GetProcessesByName("Starward").Where(p => p.Id != Environment.ProcessId).Where(x => x.MainModule?.FileName.StartsWith(baseFolder ?? "") ?? true);
