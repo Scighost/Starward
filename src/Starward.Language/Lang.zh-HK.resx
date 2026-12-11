@@ -181,7 +181,7 @@
     <value>你係唔係要揀呢個資料夾？</value>
   </data>
   <data name="SelectDirectoryPage_AutoDeleteAfterUpdate" xml:space="preserve">
-    <value>呢個file會係Apps update咗之後deleted</value>
+    <value>呢個file會喺App update咗之後deleted</value>
   </data>
   <data name="SelectDirectoryPage_NoWritePermission" xml:space="preserve">
     <value>無寫入權限</value>
@@ -340,16 +340,16 @@
     <value>清除 URL 快取檔案</value>
   </data>
   <data name="GachaLogPage_ExportAs" xml:space="preserve">
-    <value>導出為</value>
+    <value>匯出為</value>
   </data>
   <data name="GachaLogPage_ImportFrom0" xml:space="preserve">
     <value>從 {0} 匯入</value>
   </data>
   <data name="GachaLogPage_UIGF30DoesNotSupportMiliastraWonderlandOde" xml:space="preserve">
-    <value>UIGF v3.0 不支援千星奇域</value>
+    <value>UIGF v3.0 唔支援千星奇域</value>
   </data>
   <data name="GachaLogPage_UIGF30DoesNotSupportMiliastraWonderlandOdeDesc" xml:space="preserve">
-    <value>目前帳號存在千星奇域抽卡記錄，但 UIGF v3.0 格式無法承載這部分資料。若選擇繼續，匯出的檔案將不包含千星奇域記錄。如需匯出，請改用 UIGF v4.2。</value>
+    <value>當前帳戶存在千星奇域抽卡記錄，不過 UIGF v3.0 嘅格式無法承載呢部分嘅資料。如果選擇繼續，匯出嘅檔案將唔包括千星奇域記錄。如要匯出，請改用 UIGF v4.2。</value>
   </data>
   <data name="GachaLogPage_ShowNoviceGachaType" xml:space="preserve">
     <value>顯示新手卡池</value>
@@ -374,22 +374,22 @@
     <value>操作已取消</value>
   </data>
   <data name="GachaLogPage_OnlySupportZZZCNServer" xml:space="preserve">
-    <value>該功能僅支援絕區零。</value>
+    <value>呢個功能只支援絕區零。</value>
   </data>
   <data name="GachaLogPage_PleaseLoginMiyousheAndAddZZZRole" xml:space="preserve">
-    <value>請先在米遊社工具箱中添加米遊社賬號。</value>
+    <value>請先喺米遊社工具箱中加入米遊社賬號。</value>
   </data>
   <data name="GachaLogPage_CurrentAccountMissingCookiePleaseReloginMiyoushe" xml:space="preserve">
-    <value>當前賬號缺少登錄憑據，請重新登錄米遊社。</value>
+    <value>當前賬戶缺少登錄憑據，請重新登入米遊社。</value>
   </data>
   <data name="GachaLogPage_SelectMiyousheRole" xml:space="preserve">
-    <value>選擇米遊社賬號</value>
+    <value>選擇米遊社賬戶</value>
   </data>
   <data name="GachaLogPage_SelectMiyousheRoleDescription" xml:space="preserve">
-    <value>檢測到多個米遊社賬號，請先選擇一個賬號再同步抽卡記錄。</value>
+    <value>檢測到多個米遊社賬戶，請先揀一個賬戶再同步抽卡記錄。</value>
   </data>
   <data name="GachaLogPage_PleaseSelectMiyousheRole" xml:space="preserve">
-    <value>請先選擇一個米遊社賬號。</value>
+    <value>請先選擇一個米遊社賬戶。</value>
   </data>
   <data name="GachaLogPage_PleaseOpenTheGachaRecordsPageInGameAndTryAgain" xml:space="preserve">
     <value>請喺遊戲入面打開抽卡記錄頁面，然後再試一次。</value>
