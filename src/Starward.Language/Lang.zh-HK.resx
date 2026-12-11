@@ -497,13 +497,13 @@
     <value>反鋸齒</value>
   </data>
   <data name="GameSettingPage_ShadowQuality" xml:space="preserve">
-    <value>陰影品質</value>
+    <value>陰影質素</value>
   </data>
   <data name="GameSettingPage_ReflectionQuality" xml:space="preserve">
-    <value>反射品質</value>
+    <value>反射質素</value>
   </data>
   <data name="GameSettingPage_CharacterQuality" xml:space="preserve">
-    <value>角色品質</value>
+    <value>角色質素</value>
   </data>
   <data name="GameSettingPage_EnvironmentDetail" xml:space="preserve">
     <value>場景細節</value>
@@ -512,7 +512,7 @@
     <value>泛光效果</value>
   </data>
   <data name="GameSettingPage_LightQuality" xml:space="preserve">
-    <value>光照品質</value>
+    <value>光照質素</value>
   </data>
   <data name="Common_Apply" xml:space="preserve">
     <value>套用</value>
@@ -521,7 +521,7 @@
     <value>遊戲未安裝</value>
   </data>
   <data name="GameSettingPage_FPSWarning" xml:space="preserve">
-    <value>幀率 set 為 120 之後會導致遊戲內圖形設定無法使用</value>
+    <value>幀速率 set 為 120 之後會導致遊戲內圖形設定無法使用</value>
   </data>
   <data name="GameSettingPage_SettingNotEffect" xml:space="preserve">
     <value>遊戲運行時更改嘅設定無法生效</value>
@@ -542,7 +542,7 @@
     <value>更新遊戲</value>
   </data>
   <data name="LauncherPage_PlayTime" xml:space="preserve">
-    <value>遊戲時間</value>
+    <value>遊玩時間</value>
   </data>
   <data name="Common_Refresh" xml:space="preserve">
     <value>重新整理</value>
@@ -560,7 +560,7 @@
     <value>預下載</value>
   </data>
   <data name="LauncherPage_CurrentAccount" xml:space="preserve">
-    <value>當前登入的 Account</value>
+    <value>當前登入嘅 Account</value>
   </data>
   <data name="LauncherPage_SwitchAccount" xml:space="preserve">
     <value>切換 Account</value>
@@ -626,10 +626,10 @@
     <value>重新選擇</value>
   </data>
   <data name="LauncherPage_TheFollowingFolderContainsUnfinishedDownloadTasks" xml:space="preserve">
-    <value>以下資料夾入面有仲未完成嘅下載任務：</value>
+    <value>以下資料夾入面仲有未完成嘅下載任務：</value>
   </data>
   <data name="LauncherPage_SelectInstallFolderDesc" xml:space="preserve">
-    <value>請揀一個空嘅資料夾嚟 download 遊戲，或者搵可執行檔案 {0} 所在嘅資料夾。</value>
+    <value>請揀一個冇嘢嘅資料夾嚟 download 遊戲，或者搵可執行檔案 {0} 所在嘅資料夾。</value>
   </data>
   <data name="LauncherPage_AlreadyTheLatestVersionDesc" xml:space="preserve">
     <value>如果唔係最新嘅版本，請修改遊戲安裝目錄入面嘅 config.ini 檔案。</value>
@@ -671,7 +671,7 @@
     <value>下次啟動嘅時候生效</value>
   </data>
   <data name="SettingPage_OpenLogFolder" xml:space="preserve">
-    <value>開啟日志資料夾</value>
+    <value>打開日志資料夾</value>
   </data>
   <data name="SettingPage_WindowsSize" xml:space="preserve">
     <value>視窗大小</value>
@@ -685,7 +685,7 @@
     <comment>Window Size Small</comment>
   </data>
   <data name="SettingPage_TestNetwork" xml:space="preserve">
-    <value>網路測試</value>
+    <value>網絡測試</value>
   </data>
   <data name="SettingPage_AppBackground" xml:space="preserve">
     <value>Apps 背景</value>
@@ -697,7 +697,7 @@
     <value>動態主題顔色</value>
   </data>
   <data name="SettingPage_CloudFlareConnectProperly" xml:space="preserve">
-    <value>程式將會從 CloudFlare 下載所需資源，請確保網路連接正常。</value>
+    <value>程式將會從 CloudFlare 下載所需資源，請確保網絡連接正常。</value>
   </data>
   <data name="SettingPage_CheckForUpdate" xml:space="preserve">
     <value>檢查更新</value>
@@ -754,7 +754,7 @@
     <value>係</value>
   </data>
   <data name="SettingPage_AfterDeletingTheSoftwareWillBeRestartedAutomatically" xml:space="preserve">
-    <value>刪除之後，軟件會自動重新啟動。</value>
+    <value>Delete咗之後，軟件會自動重新啟動。</value>
   </data>
   <data name="UpdatePage_NewVersion" xml:space="preserve">
     <value>新版本！</value>
@@ -864,14 +864,14 @@
     <value>開拓月曆</value>
   </data>
   <data name="LoginPage_ClickThisButtonAfterLoggingIn" xml:space="preserve">
-    <value>Log in 咗之後請撳呢個按鈕。</value>
+    <value>Log in 咗之後請撳呢個摯。</value>
   </data>
   <data name="LoginPage_AlreadyAddedGameRoles" xml:space="preserve">
     <value>添加咗 {0} 個遊戲角色：
 {1}</value>
   </data>
   <data name="Common_Summary" xml:space="preserve">
-    <value>總覽</value>
+    <value>概覽</value>
   </data>
   <data name="SpiralAbyssPage_Picked" xml:space="preserve">
     <value>出戰次數</value>
@@ -906,10 +906,10 @@
     <value>歷史資料</value>
   </data>
   <data name="TravelersDiaryPage_AcquiredThisMonth" xml:space="preserve">
-    <value>今個月共獲得</value>
+    <value>今個月總共獲得</value>
   </data>
   <data name="TravelersDiaryPage_AcquiredThisDay" xml:space="preserve">
-    <value>今個月共獲得</value>
+    <value>今個月總共獲得</value>
   </data>
   <data name="TravelersDiaryPage_PrimogemsObtained" xml:space="preserve">
     <value>原石收入組成</value>
@@ -937,9 +937,9 @@
     <value>免責聲明</value>
   </data>
   <data name="HoyolabToolboxPage_DisclaimerContent" xml:space="preserve">
-    <value>呢個頁面嘅功能需要你登入你嘅 米游社/HoYoLAB account， Starward 會儲存你嘅登入憑證（ Cookie ），並模仿你本人向 miHoYo 嘅 server 發送請求。呢個方法係有風險嘅，如果你嘅 account 因此出現異常或者被 ban，本應用唔會負責。
+    <value>呢個頁面嘅功能需要登入你嘅 米游社/HoYoLAB account， Starward 會儲存你嘅登入憑證（ Cookie ），並模仿你本人向 miHoYo 嘅 server 發送請求。呢個方法係有風險嘅，如果你嘅 account 因此出現異常或者被 ban，本應用唔會負責。
 
-你接受唔接受風險同繼續用佢？</value>
+你接唔接受風險同埋繼續使用佢？</value>
   </data>
   <data name="TrailblazeCalendarPage_StellarJadeSources" xml:space="preserve">
     <value>星瓊收入組成</value>
@@ -958,7 +958,7 @@
     <value>Account 異常</value>
   </data>
   <data name="Common_NetworkError" xml:space="preserve">
-    <value>網路異常</value>
+    <value>網絡異常</value>
   </data>
   <data name="HoyolabToolboxPage_VerifyAccount" xml:space="preserve">
     <value>驗證帳戶</value>
@@ -1023,20 +1023,20 @@
     <comment>Spiral Abyss Chamber {X}</comment>
   </data>
   <data name="ScreenshotPage_ScreenshotFolderDoesNotExist" xml:space="preserve">
-    <value>Cap 圖資料夾唔存在</value>
+    <value>截圖資料夾唔存在</value>
   </data>
   <data name="GachaLogPage_0GachaItemsHaveBeenChangedToLanguage1" xml:space="preserve">
-    <value>{0} 條抽卡記錄嘅語言已被修改為 ({1})</value>
+    <value>{0} 條抽卡記錄嘅語言已被改為 ({1})。</value>
     <comment>The language of 123 gacha records has been changed to (en-us).</comment>
   </data>
   <data name="SettingPage_PrivacyPolicy" xml:space="preserve">
-    <value>隱私政策</value>
+    <value>私隱政策</value>
   </data>
   <data name="MainPage_Tips" xml:space="preserve">
     <value>小技巧</value>
   </data>
   <data name="SettingPage_CDNTips" xml:space="preserve">
-    <value>部分地區嘅使用者可能會遇到網路異常，可嘗試切換 CDN 解決。</value>
+    <value>部分地區嘅使用者可能會遇到網絡異常，可嘗試切換 CDN 解決。</value>
   </data>
   <data name="SelectGamePage_SelectGameServer" xml:space="preserve">
     <value>選擇 Server</value>
@@ -1057,7 +1057,7 @@
     <value>安裝器</value>
   </data>
   <data name="DownloadGamePage_CloseSoftwareContentSystemTray" xml:space="preserve">
-    <value>您可以選擇離開，或者將視窗隱藏係系統工作列。</value>
+    <value>您可以選擇離開，或者將視窗隱藏喺系統工作列。</value>
   </data>
   <data name="Common_Hide" xml:space="preserve">
     <value>隱藏</value>
@@ -1078,7 +1078,7 @@
     <value>備份資料庫</value>
   </data>
   <data name="ScreenshotPage_BackedUpNewScreenshots" xml:space="preserve">
-    <value>新增咗 {0} 張截圖備份</value>
+    <value>添加咗 {0} 張截圖備份。</value>
   </data>
   <data name="MainPage_GameNotices" xml:space="preserve">
     <value>遊戲公告</value>
@@ -1091,13 +1091,13 @@
     <comment>Nickname is required.</comment>
   </data>
   <data name="DownloadGameDialog_TurnOnIfThereIsNotEnoughFreeSpaceForUnzip" xml:space="preserve">
-    <value>解壓 file 所需嘅空間不足個時可開啟呢個設定。</value>
+    <value>解壓 file 所需嘅空間不足嘅時侯可以開啟呢個設定。</value>
   </data>
   <data name="LauncherPage_ConfirmDelete" xml:space="preserve">
     <value>確認刪除</value>
   </data>
   <data name="LauncherPage_CurrentlyLoggedInAccount" xml:space="preserve">
-    <value>目前登入的 account</value>
+    <value>目前登入嘅account</value>
   </data>
   <data name="Common_Attention" xml:space="preserve">
     <value>請注意</value>
@@ -1106,11 +1106,11 @@
     <value>換成</value>
   </data>
   <data name="LauncherPage_SaveNew" xml:space="preserve">
-    <value>Save 為新 account</value>
+    <value>存儲為新 account</value>
     <comment>Account with uid {0} already exists, replace it or save new?</comment>
   </data>
   <data name="LauncherPage_AccountSaveNew" xml:space="preserve">
-    <value>Uid {0} 嘅 account 已存在，取代或者儲存為新嘅 account？</value>
+    <value>Uid {0} 嘅 account 已存在，替代或者儲存為新嘅 account？</value>
   </data>
   <data name="SettingPage_RepairSystemTray" xml:space="preserve">
     <value>修復系統工作列圖示</value>
@@ -1128,9 +1128,9 @@
     <value>攞連結的步驟：</value>
   </data>
   <data name="SelfQueryPage_InputURLSteps" xml:space="preserve">
-    <value>- 係遊戲中打開選單，撳意見回饋按鍵
-- 係服務中心入面進入貨幣紀錄(原神)或自助查詢(其他)頁面
-- 複製網頁嘅連結之後 paste 係下面嘅輸入框入面</value>
+    <value>- 喺遊戲入面打開Menu，撳意見回饋按鈕
+- 喺服務中心入面進入貨幣紀錄(原神)或自助查詢(其他)頁面
+- 複製網頁嘅連結之後 paste 喺下面嘅輸入框內</value>
   </data>
   <data name="SelfQueryPage_InputURLNote" xml:space="preserve">
     <value>注意：本地 account 記錄嘅語言跟隨遊戲入面嘅語言設定，而且無辦法被更改。</value>
@@ -1140,14 +1140,14 @@
     <comment>Would you like to delete records of Stellar Jade in 2023-08? This operation cannot be canceled.</comment>
   </data>
   <data name="SelfQueryPage_DeleteThisMonthSData_DeleteSuccessful" xml:space="preserve">
-    <value>已刪除 {1} 係 {2} 嘅 {0} 條記錄。</value>
+    <value>已刪除 {1} 喺 {2} 嘅 {0} 條記錄。</value>
     <comment>Deleted 123 records of Stellar Jade in 2023-08.</comment>
   </data>
   <data name="LauncherPage_UninstallGame" xml:space="preserve">
     <value>Delete 游戲</value>
   </data>
   <data name="UninstallGameDialog_CleanRegistry" xml:space="preserve">
-    <value>清理登錄檔</value>
+    <value>清除登錄檔</value>
   </data>
   <data name="UninstallGameDialog_DeleteTemporaryFiles" xml:space="preserve">
     <value>Delete 暫存檔案</value>
@@ -1186,7 +1186,7 @@
     <value>測試 URL 協議</value>
   </data>
   <data name="LauncherPage_OpenInBrowser" xml:space="preserve">
-    <value>係瀏覽器度打開</value>
+    <value>喺瀏覽器度打開</value>
   </data>
   <data name="ImageViewPage_ZoomOut" xml:space="preserve">
     <value>縮細</value>
@@ -1210,7 +1210,7 @@
     <value>資料目錄</value>
   </data>
   <data name="FileSettingPage_OpenLogFile" xml:space="preserve">
-    <value>打開記錄檔</value>
+    <value>打開日誌</value>
   </data>
   <data name="SettingPage_Appearance" xml:space="preserve">
     <value>外觀</value>
@@ -1240,17 +1240,17 @@
     <value>完全退出</value>
   </data>
   <data name="ExperienceSettingPage_CloseWindowButKeepSystemTray" xml:space="preserve">
-    <value>關閉視窗但係 keep 係系統工作列圖示</value>
+    <value>關閉視窗但係 keep 喺系統工作列圖示</value>
   </data>
   <data name="SettingPage_Experience" xml:space="preserve">
     <value>體驗</value>
     <comment>means user experience</comment>
   </data>
   <data name="CloseWindowDialog_YouCouldChangeTheOptionAgainInSettingPage" xml:space="preserve">
-    <value>您可以係設定分頁入面再次更改選項。</value>
+    <value>您可以喺設定分頁入面再次更改選項。</value>
   </data>
   <data name="FileSettingPage_DataFolderIsImportant" xml:space="preserve">
-    <value>您嘅個人資料儲存係下面嘅資料夾入面。 佢非常重要，請唔要隨意 delete。</value>
+    <value>您嘅個人資料儲存喺下面嘅資料夾入面。 佢非常重要，請唔好隨便 delete。</value>
   </data>
   <data name="AppearanceSettingPage_ThemeColor" xml:space="preserve">
     <value>主題顏色</value>
@@ -1274,13 +1274,13 @@
     <value>停用遊戲通知紅點提醒</value>
   </data>
   <data name="SelectLanguagePage_NetworkTest" xml:space="preserve">
-    <value>網路測試</value>
+    <value>網絡測試</value>
   </data>
   <data name="SelectLanguagePage_AreYouAbleToReceiveUpdatesForStarward" xml:space="preserve">
     <value>您可唔可以收到 Starward 嘅更新？</value>
   </data>
   <data name="SelectDirectoryPage_PleaseSelectAFolderToStoreYourPersonalData" xml:space="preserve">
-    <value>請揀一個資料夾來儲存您嘅個人資料，呢件事非常重要！</value>
+    <value>請揀一個資料夾嚟儲存您嘅個人資料，呢件事非常重要！</value>
   </data>
   <data name="ExperienceSettingPage_MinimizeToTaskbar" xml:space="preserve">
     <value>最小化到工作列</value>
@@ -1298,7 +1298,7 @@
     <value>虛構敘事</value>
   </data>
   <data name="AppearanceSettingPage_HelpUsTranslateStarward" xml:space="preserve">
-    <value>幫助我地翻譯 Starward</value>
+    <value>協助我哋翻譯 Starward</value>
   </data>
   <data name="FileSettingPage_Cache" xml:space="preserve">
     <value>快取</value>
@@ -1332,7 +1332,7 @@
     <value>切換 account 係遊戲執行期間無法生效。</value>
   </data>
   <data name="AppearanceSettingPage_BetterExperience" xml:space="preserve">
-    <value>建議係系統設定入面啟用 {0} 同埋 {1} 以取得更好嘅使用體驗。</value>
+    <value>建議喺系統設定入面啟用 {0} 同埋 {1} 以取得更好嘅使用體驗。</value>
   </data>
   <data name="AppearanceSettingPage_TransparencyEffects" xml:space="preserve">
     <value>透明效果</value>
@@ -1344,7 +1344,7 @@
     <value>成日都攞唔到抽卡記錄？</value>
   </data>
   <data name="HoyolabToolboxPage_NoData" xml:space="preserve">
-    <value>無資料</value>
+    <value>冇資料</value>
   </data>
   <data name="AboutSettingPage_VerifyFileIntegrity" xml:space="preserve">
     <value>驗證檔案完整性</value>
@@ -1356,7 +1356,7 @@
     <value>當前版本唔係最新版本（{0}）。</value>
   </data>
   <data name="AboutSettingPage_ClickButtonToRepairFiles" xml:space="preserve">
-    <value>撳一下掣嚟修復檔案</value>
+    <value>撳一下嚟修復檔案</value>
   </data>
   <data name="AboutSettingPage_RepairFiles" xml:space="preserve">
     <value>修復檔案</value>
@@ -1428,7 +1428,7 @@
     <value>戰績</value>
   </data>
   <data name="CloudGameGachaWindow_OpenTheGachaRecordsPageInGameAndThenClickTheButtonOnTheRight" xml:space="preserve">
-    <value>係遊戲入面打開抽卡記錄頁面，然後撳一下右邊的按鈕。</value>
+    <value>喺遊戲入面打開抽卡記錄頁面，然後撳一下右邊的按鈕。</value>
   </data>
   <data name="GachaLogPage_ViaCloudGame" xml:space="preserve">
     <value>透過雲端遊戲</value>
@@ -1473,7 +1473,7 @@
     <value>可用空間</value>
   </data>
   <data name="InstallGameDialog_NoWritePermissionPleaseRestartAsAdministrator" xml:space="preserve">
-    <value>無寫入權限，請以管理員身分重新啟動。</value>
+    <value>冇寫入權限，請以裝置管理員權限重新啟動。</value>
   </data>
   <data name="InstallGameDialog_ClickToRestart" xml:space="preserve">
     <value>撳一下以重新啟動應用程式</value>
@@ -1494,7 +1494,7 @@
     <value>預設安裝路徑</value>
   </data>
   <data name="DownloadSettingPage_DefaultGameInstallationPathDescription" xml:space="preserve">
-    <value>遊戲將安裝係唔同嘅子資料夾入面，修改預設路徑唔會移動已安裝嘅遊戲檔案。</value>
+    <value>遊戲將安裝喺唔同嘅子資料夾入面，修改預設路徑唔會移動已安裝嘅遊戲檔案。</value>
   </data>
   <data name="DownloadSettingPage_SpeedLimit" xml:space="preserve">
     <value>速度限制</value>
@@ -1515,34 +1515,34 @@
     <value>下載任務失敗</value>
   </data>
   <data name="GameLauncherPage_NoWritePermission" xml:space="preserve">
-    <value>無寫入權限</value>
+    <value>冇寫入權限</value>
   </data>
   <data name="Common_Restart" xml:space="preserve">
     <value>重新啟動</value>
   </data>
   <data name="GameLauncherPage_PleaseRestartAsAdministrator" xml:space="preserve">
-    <value>請用系統管理員身份重新啟動。</value>
+    <value>請用裝置管理員權限重新啟動。</value>
   </data>
   <data name="InstallGameDialog_CreateHardLink" xml:space="preserve">
     <value>建立硬連結</value>
   </data>
   <data name="InstallGameDialog_HardLinkDescription" xml:space="preserve">
-    <value>建立硬連結，佔用極小嘅額外儲存空間，以安裝多個唔同區域嘅遊戲客戶端。</value>
+    <value>建立硬連結，佔用極小嘅額外儲存空間，以安裝多個唔同server嘅遊戲客戶端。</value>
   </data>
   <data name="InstallGameDialog_LinkTarget" xml:space="preserve">
     <value>連結目標：</value>
   </data>
   <data name="GameLauncherPage_HardLinkNotSupportPredownload" xml:space="preserve">
-    <value>目前區域嘅 server 唔支援預先下載，請係硬連結目標區域 server 完成預先下載。</value>
+    <value>目前區域嘅 server 唔支援預先下載，請喺硬連結目標區域 server 完成預先下載。</value>
   </data>
   <data name="GameLauncherPage_HardLinkUpdateToLatest" xml:space="preserve">
-    <value>請將硬連結嘅目標 server 更新到最新版本之後，再更新依家呢個 server 的遊戲檔案。</value>
+    <value>請將硬連結嘅目標 server 更新到最新版本之後，再更新依家呢個 server 嘅遊戲檔案。</value>
   </data>
   <data name="InstallGameDialog_LinkPath" xml:space="preserve">
     <value>連結路徑：</value>
   </data>
   <data name="InstallGameDialog_ThePathYouSelectMustBeOnTheSameDriveAsTheLinkPath" xml:space="preserve">
-    <value>選擇嘅路徑必須係係同一個連結路徑相同嘅磁碟機入面</value>
+    <value>選擇嘅路徑必須係喺同一個連結路徑相同嘅磁碟機入面</value>
   </data>
   <data name="LauncherPage_HardLink" xml:space="preserve">
     <value>硬連結</value>
@@ -1609,7 +1609,7 @@
     <value>輝彩祝福</value>
   </data>
   <data name="GameLauncherPage_RemovableStorageDeviceNotConnected" xml:space="preserve">
-    <value>可卸除式裝置未連接。</value>
+    <value>可移除式裝置未連接。</value>
   </data>
   <data name="InterKnotMonthlyReportPage_PolychromeRevenueStreams" xml:space="preserve">
     <value>菲林收入組成</value>
@@ -1666,7 +1666,7 @@
     <value>繼續下載</value>
   </data>
   <data name="StartGameButton_Waiting" xml:space="preserve">
-    <value>等緊</value>
+    <value>等待中</value>
   </data>
   <data name="GameLauncherPage_Relocate" xml:space="preserve">
     <value>重新定位</value>
@@ -1675,7 +1675,7 @@
     <value>重新定位遊戲</value>
   </data>
   <data name="GameLauncherSettingDialog_Size" xml:space="preserve">
-    <value>大小</value>
+    <value>大細</value>
   </data>
   <data name="GameLauncherSettingDialog_BasicInformation" xml:space="preserve">
     <value>基本資料</value>
@@ -1722,7 +1722,7 @@
     <comment>General Setting</comment>
   </data>
   <data name="SettingPage_ForABetterExperiencePleaseEnableTheFollowingFeaturesInSystemSettings" xml:space="preserve">
-    <value>為咗更好嘅體驗，請係系統設定入面啟用以下功能。</value>
+    <value>為咗更好嘅體驗，請喺系統設定入面啟用以下功能。</value>
   </data>
   <data name="PlayTimeButton_Last7Days" xml:space="preserve">
     <value>最近 7 日</value>
@@ -1743,25 +1743,25 @@
     <value>RPC 服務</value>
   </data>
   <data name="SettingPage_RPCService_Desc" xml:space="preserve">
-    <value>RPC 服務係一個獨立嘅處理程式，用係下載遊戲、更新軟件、以及其他需要系統管理員權限嘅功能，避免重新啟動。</value>
+    <value>RPC 服務係一個獨立嘅處理程式，用於下載遊戲、更新軟件、以及其他需要裝置管理員權限嘅功能，避免重新啟動。</value>
   </data>
   <data name="SettingPage_KeepRPCServiceRunningInTheBackground" xml:space="preserve">
-    <value>保持 RPC 服務係後台工作</value>
+    <value>保持 RPC 服務喺背景工作</value>
   </data>
   <data name="SettingPage_RPCServiceWarningIfAppInRemovableStorage" xml:space="preserve">
-    <value>偵測到應用程式處於可移動儲存裝置中，唔建議保持 RPC 服務係後台運作。</value>
+    <value>偵測到應用程式處於可移除儲存設備中，唔建議保持 RPC 服務喺背景運作。</value>
   </data>
   <data name="ZZZGachaService_ImportSignalSearchRecordsSuccessfully" xml:space="preserve">
     <value>成功匯入調頻記錄 {0} 條。</value>
   </data>
   <data name="InstallGameDialog_HardLinkDesc" xml:space="preserve">
-    <value>如果選擇嘅路徑同已安裝嘅其他區服嘅客戶端位於同一個磁碟機，可通過硬鏈接，佔用極小嘅額外儲存空間，安裝多個唔同區服嘅客戶端。</value>
+    <value>如果選擇嘅路徑同已安裝嘅其他server嘅客戶端位於同一個磁碟機，可通過硬鏈接，佔用極小嘅額外儲存空間，安裝多個唔同server嘅客戶端。</value>
   </data>
   <data name="InstallGameDialog_SupportHardLinks" xml:space="preserve">
-    <value>支持硬連結</value>
+    <value>支援硬連結</value>
   </data>
   <data name="PreDownloadDialog_NoPatchesWarning" xml:space="preserve">
-    <value>無可用嘅修補包。建議將遊戲 update 到最新版本之後再開始預先下載。</value>
+    <value>冇可用嘅修補包。建議將遊戲 update 至最新版本之後再開始預先下載。</value>
   </data>
   <data name="PreDownloadDialog_StartPreInstall" xml:space="preserve">
     <value>開始預先下載</value>
@@ -1821,13 +1821,13 @@
     <value>唔可以 delete 磁碟機根目錄。</value>
   </data>
   <data name="PreDownloadDialog_PreInstallIsNotAvailable" xml:space="preserve">
-    <value>預先下載用唔到</value>
+    <value>預先下載無法使用</value>
   </data>
   <data name="PreDownloadDialog_IncompatibilityNotice" xml:space="preserve">
-    <value>唔兼容通知</value>
+    <value>唔相容通知</value>
   </data>
   <data name="PreDownloadDialog_IncompatibilityNoticeContent" xml:space="preserve">
-    <value>Starward 同 HoYoPlay (米哈遊啟動器) 嘅預先下載檔案不相容，無辦法互相辨識。</value>
+    <value>Starward 同 HoYoPlay (米哈遊啟動器) 嘅預先下載檔案不相容，無法互相辨識。</value>
   </data>
   <data name="WelcomeView_DearPlayerWelcomeToStarward" xml:space="preserve">
     <value>親愛嘅玩家，歡迎嚟到 Starward！</value>
@@ -1842,7 +1842,7 @@
     <value>開始之前仲要檢查一啲必要嘅環境。</value>
   </data>
   <data name="WelcomeView_NetworkStatus" xml:space="preserve">
-    <value>網路狀態</value>
+    <value>網絡狀態</value>
   </data>
   <data name="WelcomeView_NotInstalled" xml:space="preserve">
     <value>未安裝</value>
@@ -1860,10 +1860,10 @@
     <value>撳呢度選擇或者切換遊戲。</value>
   </data>
   <data name="GameLauncherSettingDialog_UninstallGameUserDataFolderWarning" xml:space="preserve">
-    <value>Starward 資料目錄係遊戲資料夾入面，delete 遊戲嘅時侯會一齊 delete。請係設定修改資料目錄之後再試。</value>
+    <value>Starward 資料目錄喺遊戲資料夾入面，delete 遊戲嘅時侯會一齊 delete 埋。請喺設定修改資料目錄之後再試。</value>
   </data>
   <data name="GameLauncherSettingDialog_UninstallGameStarwardProgramFolderWarning" xml:space="preserve">
-    <value>Starward 程式係遊戲資料夾入面，delete 遊戲嘅時侯會一齊 delete。請將程式移出遊戲資料夾之後再試。</value>
+    <value>Starward 程式喺遊戲資料夾入面，delete 遊戲嘅時侯會一齊 delete 埋。請將程式移出遊戲資料夾之後再試。</value>
   </data>
   <data name="CloudGameButton_CloudGame" xml:space="preserve">
     <value>雲端遊戲</value>
@@ -1878,7 +1878,7 @@
     <value>絕區零抽卡物品圖片</value>
   </data>
   <data name="ToolboxSetting_DisplayItemImagesInZZZGachaRecordPage" xml:space="preserve">
-    <value>係絕區零抽卡紀錄頁面顯示物品圖片。</value>
+    <value>喺絕區零抽卡紀錄頁面顯示物品圖片。</value>
   </data>
   <data name="ZZZGachaInfoWindow_Miyoushe" xml:space="preserve">
     <value>米遊社</value>
@@ -1895,7 +1895,7 @@
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>呢個工具用於更新《絕區零》抽卡紀錄嘅物品圖片資料。
 撳左上角嘅「米遊社」或者「HoYoLAB」然後登入，等候獲取資料。
-獲取咗資料之後，可以選擇任意語言嘅資料儲存到資料庫或者匯出到資料夾。</value>
+獲取咗資料之後，可以選擇任何語言嘅資料儲存到資料庫或者匯出到資料夾。</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>工具箱</value>
@@ -1904,10 +1904,10 @@
     <value>抽卡記錄導入&amp;導出</value>
   </data>
   <data name="UIGFGachaService_UidMismatchDetectedExpected0ButFound1" xml:space="preserve">
-    <value>檢測到 Uid 唔符合，預期係: {0}，但是發現: {1}。</value>
+    <value>檢測到 Uid 唔符合，預期係: {0}，但係發現: {1}。</value>
   </data>
   <data name="UIGFGachaService_ImportSuccessfulButNoRecordItemName" xml:space="preserve">
-    <value>導入成功，但部分記錄缺少物品名稱。請前往抽卡記錄頁面嘅設定，修改語言並套用。</value>
+    <value>匯入成功，但部分記錄缺少物品名稱。請前往抽卡記錄頁面嘅設定，修改語言並套用。</value>
   </data>
   <data name="UIGFGachaService_ImportSuccessful" xml:space="preserve">
     <value>匯入成功。</value>
@@ -1919,7 +1919,7 @@
     <value>匯出</value>
   </data>
   <data name="GachaImportAndExportWindow_SelectTheGachaRecordsToExport" xml:space="preserve">
-    <value>選擇需要導出嘅抽卡記錄。</value>
+    <value>選擇需要匯出嘅抽卡記錄。</value>
   </data>
   <data name="GachaImportAndExportWindow_TheLastGachaPull" xml:space="preserve">
     <value>最後一次抽卡</value>
@@ -1934,13 +1934,13 @@
     <value>名稱</value>
   </data>
   <data name="GachaImportAndExportWindow_SelectTheFileToImport" xml:space="preserve">
-    <value>選擇需要導入嘅 file。</value>
+    <value>選擇需要匯入嘅 file。</value>
   </data>
   <data name="GachaImportAndExportWindow_Import" xml:space="preserve">
-    <value>導入</value>
+    <value>匯入</value>
   </data>
   <data name="GachaImportAndExportWindow_TimeZoneOffsetWarning" xml:space="preserve">
-    <value>係導入之前，請確認最後一次抽卡嘅時間係唔係同遊戲入面顯示嘅時間一致。如有不符，請調整時區偏移。</value>
+    <value>喺匯入之前，請確認最後一次抽卡嘅時間係唔係同遊戲入面顯示嘅時間一樣。如有不符，請調整時區偏移。</value>
   </data>
   <data name="GachaImportAndExportWindow_TimeZoneOffset" xml:space="preserve">
     <value>時區偏移</value>
@@ -1985,7 +1985,7 @@
     <value>每日實訓</value>
   </data>
   <data name="DailyNoteButton_StarRail_EchoOfWar" xml:space="preserve">
-    <value>歷戰餘響剩餘</value>
+    <value>歷戰餘響尚餘</value>
   </data>
   <data name="DailyNoteButton_StarRail_BonusSynchronicityPoints" xml:space="preserve">
     <value>額外擬合值</value>
@@ -2036,7 +2036,7 @@
     <value>懸賞委託進度</value>
   </data>
   <data name="DailyNoteButton_ZZZ_RemainingRefreshTime" xml:space="preserve">
-    <value>剩餘刷新時間</value>
+    <value>尚餘重新整理時間</value>
   </data>
   <data name="DailyNoteButton_ZZZ_RiduWeeklyPoints" xml:space="preserve">
     <value>麗都週記獲得積分</value>
@@ -2102,19 +2102,19 @@
     <value>開啟 HDR</value>
   </data>
   <data name="Common_RestoreDefaults" xml:space="preserve">
-    <value>回覆預設設定</value>
+    <value>恢復預設設定</value>
   </data>
   <data name="GameSettingPage_HDRBrightnessSetting" xml:space="preserve">
     <value>HDR 亮度設定</value>
   </data>
   <data name="GameSettingPage_IfYouHaveMultipleMonitorsYouNeedToSetTheHDRSupportedMonitorAsThePrimaryDisplay" xml:space="preserve">
-    <value>如果有多過1個顯示器，你要將支持 HDR 嘅顯示器設定為主要顯示器。</value>
+    <value>如果有多過1個顯示器，你要將支援 HDR 嘅顯示器設定為主要顯示器。</value>
   </data>
   <data name="GameSettingPage_TheCurrentMonitorDoesNotSupportHDROrWindowsHDRIsNotEnabled" xml:space="preserve">
-    <value>當前嘅顯示器唔支持 HDR 或者 Windows HDR 未開啟。</value>
+    <value>當前嘅顯示器唔支援 HDR 或者 Windows HDR 未開啟。</value>
   </data>
   <data name="GenshinHDRLuminanceSettingDialog_AdaptToMonitorBrightness" xml:space="preserve">
-    <value>適配顯示器亮度</value>
+    <value>適應顯示器亮度</value>
   </data>
   <data name="GenshinHDRLuminanceSettingDialog_MaxLuminance" xml:space="preserve">
     <value>最光</value>
@@ -2132,10 +2132,10 @@
     <value>顏色空間</value>
   </data>
   <data name="GenshinHDRLuminanceSettingDialog_PeakLuminance" xml:space="preserve">
-    <value>峰值亮度</value>
+    <value>最光</value>
   </data>
   <data name="GenshinHDRLuminanceSettingDialog_MaxFullScreenLuminance" xml:space="preserve">
-    <value>最高全屏亮度</value>
+    <value>最高全螢幕亮度</value>
   </data>
   <data name="GenshinHDRLuminanceSettingDialog_SDRWhiteLuminance" xml:space="preserve">
     <value>SDR 白色亮度</value>
@@ -2150,7 +2150,7 @@
     <value>高動態範圍</value>
   </data>
   <data name="WelcomeView_IfStarwardTakesALongTimeToStartItIsRecommendedToDisableSmartAppControlInWindowsSecurity" xml:space="preserve">
-    <value>如果Starward啟動時間要好耐，建議係Windows安全中停用智慧應用程式控制。</value>
+    <value>如果Starward啟動時間要好耐，建議喺Windows安全中停用智慧應用程式控制。</value>
   </data>
   <data name="WelcomeView_OpenWindowsSecurity" xml:space="preserve">
     <value>打開 Windows 安全</value>
@@ -2159,13 +2159,13 @@
     <value>了解更多</value>
   </data>
   <data name="WelcomeView_NetworkErrorYouCanContinueUsingStarwardButYouWonTReceiveFutureUpdates" xml:space="preserve">
-    <value>網絡出錯，您可以繼續使用 Starward ，但係沒辦法收到更新。</value>
+    <value>網絡出錯，您可以繼續使用 Starward ，但係沒法接收更新。</value>
   </data>
   <data name="MainView_CheckSystemProxy_SystemProxyIsEnabled" xml:space="preserve">
     <value>系統代理已開啟。</value>
   </data>
   <data name="GameSettingPage_TheCurrentMonitorDoesNotSupportHDR" xml:space="preserve">
-    <value>當前顯示器唔支持 HDR。</value>
+    <value>當前顯示器唔支援 HDR。</value>
   </data>
   <data name="GameSettingPage_WindowsHDRIsNotTurnedOn" xml:space="preserve">
     <value>Windows HDR 未開啟。</value>
@@ -2183,16 +2183,16 @@
     <value>仲有 {0} 日</value>
   </data>
   <data name="InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes" xml:space="preserve">
-    <value>唔支援映射嘅網路驅動器。請使用以雙反斜線 (\\) 開頭嘅網路共享路徑。</value>
+    <value>唔支援映射嘅網絡磁碟機。請使用以雙反斜線 (\\) 開頭嘅網絡共享路徑。</value>
   </data>
   <data name="ScreenCaptureInfoWindow_ScreenshotSaved" xml:space="preserve">
-    <value>Cap 圖已 save</value>
+    <value>截圖已儲存</value>
   </data>
   <data name="ScreenshotPage_ManageScreenshotFolders" xml:space="preserve">
-    <value>管理 Cap 圖資料夾</value>
+    <value>管理截圖資料夾</value>
   </data>
   <data name="ScreenshotFolderManageDialog_AddFolder" xml:space="preserve">
-    <value>增加資料夾</value>
+    <value>添加資料夾</value>
   </data>
   <data name="ScreenshotFolderManageDialog_BackingUp" xml:space="preserve">
     <value>Back up 緊……</value>
@@ -2201,19 +2201,19 @@
     <value>去除</value>
   </data>
   <data name="ScreenshotFolderManageDialog_FailedToBackupScreenshots" xml:space="preserve">
-    <value>Cap 圖資料夾 Back up 唔到</value>
+    <value>截圖資料夾 Back up 唔到</value>
   </data>
   <data name="ScreenCaptureInfoWindow_ScreenshotFailed" xml:space="preserve">
-    <value>Cap 圖失敗</value>
+    <value>截圖失敗</value>
   </data>
   <data name="ScreenCaptureInfoWindow_CheckTheLogForMoreInformation" xml:space="preserve">
     <value>查看日志嚟瞭解更多消息</value>
   </data>
   <data name="GameSettingPage_StarRailFpsTip" xml:space="preserve">
-    <value>請你唔好更改游戲入面嘅「畫面品質」預設，防止 FPS settings 失效。如果 set 為 120 FPS 但係游戲入面顯示為 30 FPS ，呢個係正常現象。</value>
+    <value>請你唔好更改游戲入面嘅「畫面品質」預設，防止 FPS 設定失效。如果 set 為 120 FPS 但係游戲入面顯示為 30 FPS ，呢個係正常現象。</value>
   </data>
   <data name="ScreenshotFolderManageDialog_ImagesFromTheFollowingFoldersWillBeDisplayedInTheGallery" xml:space="preserve">
-    <value>以下資料夾入面嘅圖片都會顯示係圖庫入面</value>
+    <value>以下資料夾入面嘅圖片都會顯示喺圖庫入面</value>
   </data>
   <data name="ImageViewWindow2_OpenInExplorer" xml:space="preserve">
     <value>在檔案總管中打開</value>
