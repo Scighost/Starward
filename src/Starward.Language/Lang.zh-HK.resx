@@ -2270,7 +2270,7 @@
     <value>匯出圖片</value>
   </data>
   <data name="ImageViewWindow2_ToConvertAnHDRImageToSDRPleaseUseTheEditFeature" xml:space="preserve">
-    <value>如果要將 HDR 照片片轉換成 SDR，請使用「編輯」功能。</value>
+    <value>如果要將 HDR 照片片轉換成為 SDR，請使用「編輯」功能。</value>
   </data>
   <data name="ImageViewWindow2_DeleteImageFile" xml:space="preserve">
     <value>刪除圖片檔案</value>
@@ -2279,13 +2279,13 @@
     <value>已復製到剪貼簿</value>
   </data>
   <data name="ImageViewWindow2_FileDoesNotExist" xml:space="preserve">
-    <value>檔案不存在</value>
+    <value>檔案唔存在</value>
   </data>
   <data name="ImageViewWindow2_OpenWithDefaultApp" xml:space="preserve">
     <value>使用預設程式打開</value>
   </data>
   <data name="ImageViewWindow2_NoImageToDisplay" xml:space="preserve">
-    <value>無照片可以顯示</value>
+    <value>冇照片可以顯示</value>
   </data>
   <data name="Common_OpenFiles" xml:space="preserve">
     <value>打開檔案</value>
