@@ -2342,7 +2342,7 @@
     <value>修改資料夾</value>
   </data>
   <data name="HotkeySetting_SingleKeyShortcutsTips" xml:space="preserve">
-    <value>如果註冊單鍵快捷鍵 (F1-F12)，需要以管理員權限運行 Starward，如果唔係嘅話遊戲入面嘅快捷鍵無法生效。</value>
+    <value>如果註冊單鍵快捷鍵 (F1-F12)，需要以裝置管理員權限運行 Starward，如果唔係嘅話遊戲入面嘅快捷鍵無法生效。</value>
   </data>
   <data name="SettingPage_KeyboardShortcuts" xml:space="preserve">
     <value>Keyboard 快速鍵</value>
@@ -2360,7 +2360,7 @@
     <value>無操作</value>
   </data>
   <data name="GamepadControlSetting_GameScreenshot" xml:space="preserve">
-    <value>遊戲 Cap 圖</value>
+    <value>遊戲截圖</value>
   </data>
   <data name="GamepadControlSetting_KeyboardKeys" xml:space="preserve">
     <value>Keyboard 按鍵</value>
@@ -2369,7 +2369,7 @@
     <value>輸入按鍵文本</value>
   </data>
   <data name="GamepadControlSetting_ShareButton" xml:space="preserve">
-    <value>分享鍵</value>
+    <value>分享按鈕</value>
   </data>
   <data name="GamepadControlSetting_ButtonMapping" xml:space="preserve">
     <value>按鍵映射</value>
@@ -2381,13 +2381,13 @@
     <value>僅適配 Xbox 協議手掣，不能保證其他類型手掣嘅使用體驗。</value>
   </data>
   <data name="GamepadControlSetting_SimulateInputDesc" xml:space="preserve">
-    <value>使用手掣模擬鍵鼠操作。需要以管理員權限運行 Starward，先至可以係游戲入面使用呢個功能。</value>
+    <value>使用手掣模擬滑鼠同鍵盤操作。需要以系統管理員權限執行 Starward，先至可以喺游戲入面使用呢個功能。</value>
   </data>
   <data name="GamepadControlSetting_LongPressGuideButtonDesc" xml:space="preserve">
     <value>長按導航鍵，打開 Starward 主窗口。</value>
   </data>
   <data name="GamepadControlSetting_BothThumbsticksDesc" xml:space="preserve">
-    <value>同時按下左右搖桿鍵，激活手掣模擬鍵鼠功能。</value>
+    <value>同時按下左右搖桿鍵，激活手掣模擬鍵盤同滑鼠功能。</value>
   </data>
   <data name="GamepadControlSetting_GameInputRedistComponentDetectedSimulatedInputIsUnavailable" xml:space="preserve">
     <value>偵測到已安裝 GameInputRedist 組件，模擬輸入功能不可用。</value>
@@ -2396,7 +2396,7 @@
     <value>• 映射導航鍵時，Xbox Game Bar 嘅預設快捷操作將會被禁用；其他程式（如 Steam 的大螢幕模式）也可能響應導航鍵，如有衝突需手動關閉相關功能。</value>
   </data>
   <data name="GamepadControlSetting_ButtonMappingKeyboardDesc" xml:space="preserve">
-    <value>• 映射為鍵盤按鍵時，請輸入鍵盤按鍵上的文字，多個按鍵之間用空格分隔。例如，將按鍵映射為“Ctrl + Alt + F1”組合鍵，應輸入“Ctrl + Alt + F1”，小鍵盤按鍵需在文字前添加 Pad，例如 Pad8，Pad+ 。需要以管理員權限運行 Starward，才能在遊戲中使用此功能。</value>
+    <value>• 映射為鍵盤按鍵時，請輸入鍵盤按鍵上的文字，多個按鍵之間用空格分隔。例如，將按鍵映射為“Ctrl + Alt + F1”組合鍵，應輸入“Ctrl + Alt + F1”，小鍵盤按鍵需在文字前添加 Pad，例如 Pad8，Pad+ 。需要以裝置管理員權限運行 Starward，才能在遊戲中使用此功能。</value>
   </data>
   <data name="GamepadControlSetting_ButtonMappingShareDesc" xml:space="preserve">
     <value>• 按下分享鍵仍會觸發 Xbox Game Bar 的截圖功能，暫時無好嘅解決方法。</value>
@@ -2444,13 +2444,13 @@
     <value>如果截圖為 HDR 圖像，將同時保存 SDR 圖片。</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotFetureDescAndLimit" xml:space="preserve">
-    <value>截圖功能將截取當前正在運行的遊戲畫面。如果同時運行多個遊戲，將優先截取最後獲得焦點的遊戲視窗。請注意，此功能有以下限制：
+    <value>截圖功能將截取當前正在運行的遊戲畫面。如果同時運行多個遊戲，將優先截取最後獲得焦點嘅遊戲視窗。請注意，此功能有以下限制：
  • 無法截取已最小化的遊戲視窗；
  • 超出螢幕顯示範圍的遊戲區域無法被截取； 
 • 極少數情況下，可能會截取到非遊戲視窗的內容。</value>
   </data>
   <data name="ScreenshotSetting_ScreenshotWin10Limit" xml:space="preserve">
-    <value>在 Windows 10 系統上，截圖功能還存在以下額外限制：
+    <value>喺 Windows 10 系統上，截圖功能還存在以下額外限制：
  • 遊戲視窗周圍可能會出現彩色邊框；
  • 滑鼠指針無法隱藏。</value>
   </data>
@@ -2458,13 +2458,13 @@
     <value>如果需要使用手掣截圖，請在「手掣增強」頁面啟用「按鍵映射」功能。</value>
   </data>
   <data name="TheScreenshotFeatureDoesNotSupportCloudGame" xml:space="preserve">
-    <value>Cap 圖功能不支援雲遊戲。</value>
+    <value>Cap 圖功能唔支援雲遊戲。</value>
   </data>
   <data name="SimulateInputTipsWindow_SwitchWindows" xml:space="preserve">
     <value>切換視窗</value>
   </data>
   <data name="ScreenshotSetting_AutoCopyScreenshotFile" xml:space="preserve">
-    <value>自動複製 Cap 圖檔案</value>
+    <value>自動複製截圖檔案</value>
   </data>
   <data name="GameSettingPage_UsePopupWindow" xml:space="preserve">
     <value>使用無邊框視窗</value>
@@ -2476,7 +2476,7 @@
     <value>查看 / 編輯圖片</value>
   </data>
   <data name="GamepadControlSetting_GameInputRedistInstalled" xml:space="preserve">
-    <value>檢測到已安裝 Microsoft GameInput 組件，應用在後台時模擬輸入不可用。</value>
+    <value>檢測到已安裝 Microsoft GameInput 組件，應用在背景時模擬輸入不可用。</value>
   </data>
   <data name="GamepadControlSetting_GameInputRedistOutdate" xml:space="preserve">
     <value>已安裝過時的 Microsoft GameInput 組件，需要 Delete 或 Update。</value>
@@ -2488,7 +2488,7 @@
     <value>點擊下載。</value>
   </data>
   <data name="ImageViewWindow2_CopyAsJPG" xml:space="preserve">
-    <value>複製成 JPG</value>
+    <value>複製成 JPG 格式</value>
   </data>
   <data name="ScreenshotPage_MultiSelect" xml:space="preserve">
     <value>多重選擇</value>
@@ -2542,10 +2542,10 @@
     <value>輸出資料夾</value>
   </data>
   <data name="ImageBatchConvertWindow_OriginalFileFolder" xml:space="preserve">
-    <value>原文件所在資料夾</value>
+    <value>原始文件所在資料夾</value>
   </data>
   <data name="ImageBatchConvertWindow_SameAsOriginalFileFormat" xml:space="preserve">
-    <value>原文件格式同輸出格式一樣</value>
+    <value>原始文件格式同輸出格式一樣</value>
   </data>
   <data name="ImageBatchConvertWindow_SelectOutputFormat" xml:space="preserve">
     <value>選擇輸出格式</value>
@@ -2608,10 +2608,10 @@
     <value>使用 CMD 啟動遊戲</value>
   </data>
   <data name="GameLauncherSettingDialog_AvoidShowingAlertsAboutDetectingIllegalToolInTheGame" xml:space="preserve">
-    <value>避免在遊戲中彈窗提醒檢測到非法工具。</value>
+    <value>避免喺遊戲中Pop Out提醒檢測到非法工具。</value>
   </data>
   <data name="UpdateWindow_FullPackage" xml:space="preserve">
-    <value>完整包</value>
+    <value>完整資源包</value>
   </data>
   <data name="UpdateWindow_MigrateToSetup" xml:space="preserve">
     <value>遷移到安裝版</value>
@@ -2623,7 +2623,7 @@
     <value>劇變節點第五防線</value>
   </data>
   <data name="ItIsRecommendedToInstallTheVP9VideoExtensionsToReduceCPUUsage" xml:space="preserve">
-    <value>建議安裝 VP9 視頻擴展，降低 CPU 佔用率。</value>
+    <value>建議安裝 VP9 影片擴展，降低 CPU 使用率。</value>
   </data>
   <data name="ChallengePeakPage_ChallengeAttempts" xml:space="preserve">
     <value>挑戰次數</value>
@@ -2644,31 +2644,31 @@
     <value>異相仲裁</value>
   </data>
   <data name="AboutSetting_UpdatedToTheLatestVersion" xml:space="preserve">
-    <value>已更新到最新版。</value>
+    <value>已 Update 至最新版本。</value>
   </data>
   <data name="GameLauncherPage_PlayPause" xml:space="preserve">
     <value>播放 / 暫停</value>
   </data>
   <data name="GameLauncherPage_Gallery" xml:space="preserve">
-    <value>圖庫</value>
+    <value>相簿</value>
   </data>
   <data name="BackgroundViewPage_DeleteDuplicateFiles" xml:space="preserve">
-    <value>刪除重複檔案</value>
+    <value>Delete 重複檔案</value>
   </data>
   <data name="BackgroundViewPage_0DuplicateFileSHasBeenDeleted" xml:space="preserve">
-    <value>已刪除 {0} 個重複檔案。</value>
+    <value>已 Delete {0} 個重複檔案。</value>
   </data>
   <data name="Common_All" xml:space="preserve">
     <value>全部</value>
   </data>
   <data name="Common_Video" xml:space="preserve">
-    <value>視頻</value>
+    <value>影片</value>
   </data>
   <data name="Common_Time" xml:space="preserve">
     <value>時間</value>
   </data>
   <data name="Common_FileSize" xml:space="preserve">
-    <value>檔案大小</value>
+    <value>檔案大細</value>
   </data>
   <data name="Common_Filter" xml:space="preserve">
     <value>篩選</value>
@@ -2677,19 +2677,19 @@
     <value>排序</value>
   </data>
   <data name="BackgroundViewPage_DeleteDuplicateFilesTip" xml:space="preserve">
-    <value>刪除重複檔案基於檔案數據判斷，部分相似圖片不會被刪除。</value>
+    <value>刪除重複檔案基於檔案數據判斷，部分相似圖片唔會被刪除。</value>
   </data>
   <data name="BackgroundViewPage_VP9VideoExtensionsTip" xml:space="preserve">
-    <value>VP9 視頻擴展不支援部分格式，可能無法獲取視頻封面或正常播放。</value>
+    <value>VP9 影片擴展唔支援部分格式，可能無法獲取影片封面或正常播放。</value>
   </data>
   <data name="AppBackground_ImageDecodingFailed" xml:space="preserve">
-    <value>圖像解碼失敗</value>
+    <value>圖片解碼失敗</value>
   </data>
   <data name="AppBackground_PleaseInstallTheWebPImageExtension" xml:space="preserve">
-    <value>請安裝 WebP 圖像擴展。</value>
+    <value>請安裝 WebP 圖片擴展。</value>
   </data>
   <data name="AppBackground_VideoDecodingFailed" xml:space="preserve">
-    <value>視頻解碼失敗</value>
+    <value>影片解碼失敗</value>
   </data>
   <data name="DailyNoteButton_StarRail_SimulatedUniversePoints" xml:space="preserve">
     <value>模擬宇宙積分</value>
@@ -2698,19 +2698,19 @@
     <value>貨幣戰爭積分</value>
   </data>
   <data name="AppBackground_VideoDecodingFailedPleaseInstallTheVP9VideoExtensions" xml:space="preserve">
-    <value>視頻解碼失敗，需要安裝 VP9 視頻擴展。</value>
+    <value>影片解碼失敗，需要安裝 VP9 影片擴展。</value>
   </data>
   <data name="GachaLogPage_SyncFromHoYoLAB" xml:space="preserve">
-    <value>從 HoYoLAB 同步（實驗）</value>
+    <value>從 HoYoLAB 同步（實驗性功能）</value>
   </data>
   <data name="GachaLogPage_SyncAllFromHoYoLAB" xml:space="preserve">
-    <value>從 HoYoLAB 同步全部（實驗）</value>
+    <value>從 HoYoLAB 同步全部（實驗性功能）</value>
   </data>
   <data name="AppConfig_AnUnknownIssueOccurredDuringInitialization" xml:space="preserve">
     <value>初始化過程中發生未知錯誤。</value>
   </data>
   <data name="NoPermissionWindow_NoPermissionToFolderRestartOrClose" xml:space="preserve">
-    <value>應用程式沒有權限訪問以下資料夾。請以系統管理員身份重新啟動，或移動該資料夾。</value>
+    <value>應用程式沒有權限訪問以下資料夾。請以裝置管理員身份重新啟動，或移動該資料夾。</value>
   </data>
   <data name="NoPermissionWindow_RestartAsAdministrator" xml:space="preserve">
     <value>以系統管理員身份重啟</value>
@@ -2737,7 +2737,7 @@
     <value>DX12 效果說明</value>
   </data>
   <data name="DX12IntroDialog_RegularGraphics" xml:space="preserve">
-    <value>常規畫質</value>
+    <value>原始畫質</value>
   </data>
   <data name="DX12IntroDialog_DX12EnhancedGraphics" xml:space="preserve">
     <value>DX12 增強畫質</value>
@@ -2770,34 +2770,34 @@
     <value>單日最長遊戲時間</value>
   </data>
   <data name="PlayTimeStatsDialog_Last15Days" xml:space="preserve">
-    <value>最近 15 天</value>
+    <value>最近 15 日</value>
   </data>
   <data name="PlayTimeStatsDialog_Last12Weeks" xml:space="preserve">
-    <value>最近 12 週</value>
+    <value>最近 12 個禮拜</value>
   </data>
   <data name="PlayTimeStatsDialog_Last12Months" xml:space="preserve">
     <value>最近 12 個月</value>
   </data>
   <data name="PlayTimeStatsDialog_LongestStreak" xml:space="preserve">
-    <value>最長連續天數</value>
+    <value>最長連續日數</value>
   </data>
   <data name="PlayTimeStatsDialog_LongestSession" xml:space="preserve">
     <value>單次最長遊戲時間</value>
   </data>
   <data name="PlayTimeStatsDialog_0Days" xml:space="preserve">
-    <value>{0} 天</value>
+    <value>{0} 日</value>
   </data>
   <data name="PlayTimeStatsDialog_Started0Times" xml:space="preserve">
-    <value>已啟動 {0} 次</value>
+    <value>啟動咗 {0} 次</value>
   </data>
   <data name="PlayTimeStatsDialog_PlayedFor0Days" xml:space="preserve">
-    <value>已遊玩 {0} 天</value>
+    <value>玩咗 {0} 日</value>
   </data>
   <data name="PlayTimeStatsDialog_AverageDailyPlaytime" xml:space="preserve">
     <value>平均每日遊戲時間</value>
   </data>
   <data name="PlayTimeStatsDialog_StatsTip" xml:space="preserve">
-    <value>統計基於遊戲運行時長，而非實際遊玩時長，僅供參考。</value>
+    <value>統計基於遊戲執行時長，而非實際遊玩時長，僅供參考。</value>
   </data>
   <data name="LauncherConfigView_ViewDetails" xml:space="preserve">
     <value>查看詳情</value>
@@ -2821,13 +2821,13 @@
     <value>授權登入</value>
   </data>
   <data name="LauncherConfigSettingDialog_BetaServer" xml:space="preserve">
-    <value>測試服</value>
+    <value>測試版伺服器</value>
   </data>
   <data name="FindGamesDialog_FindInstalledGames" xml:space="preserve">
     <value>尋找已安裝遊戲</value>
   </data>
   <data name="FindGamesDialog_ScanAllDrives" xml:space="preserve">
-    <value>全盤掃描</value>
+    <value>掃描所有磁碟機</value>
   </data>
   <data name="FindGamesDialog_NoGameFilesWereFound" xml:space="preserve">
     <value>搵唔到遊戲資源。</value>
@@ -2839,7 +2839,7 @@
     <value>添加遊戲</value>
   </data>
   <data name="LauncherConfigSettingDialog_IDNameAndRegionCannotBeEmpty" xml:space="preserve">
-    <value>ID、Name、Region 不可以為空</value>
+    <value>ID、Name、Region 唔可以留空</value>
   </data>
   <data name="LauncherConfigSettingDialog_NoGamesFoundForThisLauncher" xml:space="preserve">
     <value>呢個啟動器冇可用嘅遊戲</value>
@@ -2848,13 +2848,13 @@
     <value>重新登入</value>
   </data>
   <data name="MainView_UseTheCurrentAccountToLogIntoTheGame" xml:space="preserve">
-    <value>使用當前賬號登入遊戲</value>
+    <value>使用當前賬戶登入遊戲</value>
   </data>
   <data name="MainView_LoginFailed" xml:space="preserve">
     <value>登入失敗</value>
   </data>
   <data name="InstallGameDialog_LoadingDownloadResources" xml:space="preserve">
-    <value>下載資源攞緊</value>
+    <value>攞緊下載資源</value>
   </data>
   <data name="InstallGameDialog_VoiceoverResources" xml:space="preserve">
     <value>語音資源</value>
@@ -2866,7 +2866,7 @@
     <value>所需空間</value>
   </data>
   <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
-    <value>下載資源攞唔到</value>
+    <value>攞唔到下載資源</value>
   </data>
   <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
     <value>遊戲資源唔存在</value>
@@ -2875,7 +2875,7 @@
     <value>登入已失效，請重新登入</value>
   </data>
   <data name="InstallGameDialog_CurrentAccountDoesnTHaveBetaTestingAccess" xml:space="preserve">
-    <value>本帳號暫無Beta測試資格</value>
+    <value>本賬戶暫無Beta版測試資格</value>
   </data>
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>遊戲版本</value>
@@ -2905,7 +2905,7 @@
     <value>實際佔用儲存空間：</value>
   </data>
   <data name="LauncherConfigView_FindInstalledGamesOrAddChannelServers" xml:space="preserve">
-    <value>尋找已安裝遊戲或新增渠道服</value>
+    <value>尋找已安裝遊戲或新增渠道伺服器</value>
   </data>
   <data name="FindGamesDialog_QuickSearch" xml:space="preserve">
     <value>快速尋找</value>
@@ -2920,10 +2920,10 @@
     <value>管理資源</value>
   </data>
   <data name="GameLauncherSettingDialog_GameOrInstallTaskIsRunning" xml:space="preserve">
-    <value>遊戲或安裝任務正在執行</value>
+    <value>遊戲或安裝任務執行緊</value>
   </data>
   <data name="GameLauncherSettingDialog_DeletedResource" xml:space="preserve">
-    <value>已刪除資源</value>
+    <value>Delete 咗嘅資源</value>
   </data>
   <data name="GameLauncherSettingDialog_CutsceneResourceManageDesc" xml:space="preserve">
     <value>刪除部分過場動畫資源以節省儲存空間。啟用後，啟動器將接管遊戲的熱更新。</value>
@@ -2944,7 +2944,7 @@
     <value>本地資源</value>
   </data>
   <data name="HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity" xml:space="preserve">
-    <value>非官方應用程式，請注意帳號安全。</value>
+    <value>非官方應用程式，請注意賬戶安全。</value>
   </data>
   <data name="DailyNoteButton_ToTemperThyselfAndJourneyFar" xml:space="preserve">
     <value>礪行修遠</value>
@@ -2959,13 +2959,13 @@
     <value>更新於 </value>
   </data>
   <data name="Widget_FullAt" xml:space="preserve">
-    <value>回滿 </value>
+    <value>滿於</value>
   </data>
   <data name="Widget_RiduWeekly" xml:space="preserve">
     <value>麗都週記</value>
   </data>
   <data name="Widget_FullyRecovered" xml:space="preserve">
-    <value>已回滿</value>
+    <value>已完全恢復</value>
   </data>
   <data name="Widget_LoadingDailyNote" xml:space="preserve">
     <value>正在取得即時便箋…</value>
@@ -2974,7 +2974,7 @@
     <value>選擇遊戲</value>
   </data>
   <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
-    <value>先選擇要顯示的遊戲，再選擇角色。</value>
+    <value>先選擇要顯示嘅遊戲，再選擇角色。</value>
   </data>
   <data name="Widget_Next" xml:space="preserve">
     <value>下一步</value>
@@ -2983,31 +2983,31 @@
     <value>選擇角色</value>
   </data>
   <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
-    <value>請先在上方選擇遊戲。</value>
+    <value>請先喺上方選擇遊戲。</value>
   </data>
   <data name="Widget_CurrentGame" xml:space="preserve">
     <value>目前遊戲：</value>
   </data>
   <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
-    <value>此遊戲沒有可用的角色。</value>
+    <value>呢個遊戲冇可用嘅角色。</value>
   </data>
   <data name="Widget_ChooseAnotherGame" xml:space="preserve">
     <value>重新選擇遊戲</value>
   </data>
   <data name="Widget_NoGameAccount" xml:space="preserve">
-    <value>未連結遊戲帳號</value>
+    <value>未連結遊戲賬戶</value>
   </data>
   <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
-    <value>請先開啟 Starward、連結 HoYoLAB 帳號並重新整理即時便箋。</value>
+    <value>請先開啟 Starward、連結 HoYoLAB 賬戶並重新整理即時便箋。</value>
   </data>
   <data name="Widget_AccountRemoved" xml:space="preserve">
-    <value>帳號已移除</value>
+    <value>賬戶已移除</value>
   </data>
   <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
-    <value>此帳號已不存在，請移除並重新加入小工具以選擇其他帳號。</value>
+    <value>此賬戶已不存在，請移除並重新加入小工具以選擇其他帳號。</value>
   </data>
   <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
-    <value>無法取得即時便箋</value>
+    <value>無法獲取即時便箋</value>
   </data>
   <data name="Widget_ParametricTransformer" xml:space="preserve">
     <value>參量質變儀</value>
@@ -3019,10 +3019,10 @@
     <value>冷卻中</value>
   </data>
   <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
-    <value>每週首領折扣</value>
+    <value>每個禮拜首領折扣</value>
   </data>
   <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
-    <value>此伺服器不支援即時便箋。</value>
+    <value>呢個伺服器唔支援即時便箋。</value>
   </data>
   <data name="Widget_StarwardDailyNote" xml:space="preserve">
     <value>Starward 即時便箋</value>
@@ -3049,10 +3049,10 @@
     <value>懸賞委託</value>
   </data>
   <data name="Widget_Claimed" xml:space="preserve">
-    <value>已領取</value>
+    <value>攞咗</value>
   </data>
   <data name="Widget_Unclaimed" xml:space="preserve">
-    <value>未領取</value>
+    <value>未攞</value>
   </data>
   <data name="Widget_Genshin" xml:space="preserve">
     <value>原神</value>
@@ -3067,10 +3067,10 @@
     <value>背景角色圖片</value>
   </data>
   <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
-    <value>未選擇時預設顯示第一張；選擇多張後，每次重新整理卡片時會隨機切換。</value>
+    <value>未選擇時預設顯示第一張；選擇多張後，每次重新整理卡片嘅時候會隨機切換。</value>
   </data>
   <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
-    <value>沒有可用的背景圖片。</value>
+    <value>冇可用的背景圖片。</value>
   </data>
   <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
     <value>背景圖片載入失敗。</value>
@@ -3091,7 +3091,7 @@
     <value>無法移轉</value>
   </data>
   <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
-    <value>目標資料夾中已存在資料庫檔案</value>
+    <value>目標資料夾入面已經存在資料庫檔案</value>
   </data>
   <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
     <value>正在移轉資料庫……</value>
@@ -3124,7 +3124,7 @@
     <value>稍後</value>
   </data>
   <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
-    <value>已是安裝版或正在可移除式儲存裝置上執行，無需轉換。</value>
+    <value>已經係安裝版或喺可移除式儲存裝置上執行，無需轉換。</value>
   </data>
   <data name="GameRecordPage_PlanetCard" xml:space="preserve">
     <value>星球名片</value>
@@ -3133,10 +3133,10 @@
     <value>解除星布谷地滑鼠移動範圍限制</value>
   </data>
   <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
-    <value>合併預下載檔案</value>
+    <value>合併預先下載檔案</value>
   </data>
   <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
-    <value>將預下載檔案合併到已安裝遊戲的 staging 資料夾</value>
+    <value>將預先下載檔案合併到已安裝遊戲嘅 staging 資料夾</value>
   </data>
   <data name="PreMergeWindow_Loading" xml:space="preserve">
     <value>正在載入遊戲...</value>
@@ -3160,16 +3160,16 @@
     <value>關閉並中斷</value>
   </data>
   <data name="PreMergeWindow_NoGames" xml:space="preserve">
-    <value>目前沒有已安裝且處於預下載的遊戲。</value>
+    <value>依家冇已安裝且位於預先下載嘅遊戲。</value>
   </data>
   <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
-    <value>目前沒有預下載資源。</value>
+    <value>目前沒有預先下載資源。</value>
   </data>
   <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
-    <value>已安裝版本</value>
+    <value>已經安裝嘅版本</value>
   </data>
   <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
-    <value>預下載版本</value>
+    <value>預想下載版本</value>
   </data>
   <data name="PreMergeWindow_MergeMode" xml:space="preserve">
     <value>合併方式</value>
@@ -3181,7 +3181,7 @@
     <value>速度</value>
   </data>
   <data name="PreMergeWindow_Remaining" xml:space="preserve">
-    <value>剩餘</value>
+    <value>尚於</value>
   </data>
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>合併完成</value>
