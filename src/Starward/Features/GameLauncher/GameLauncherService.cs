@@ -347,11 +347,15 @@ internal partial class GameLauncherService
     /// <returns></returns>
     public async Task<string> GetGameExeNameAsync(GameId gameId, CancellationToken cancellation)
     {
-        string? name = GetGameExeName(gameId.GameBiz);
+        string? name = null;
+        try
+        {
+            name = (await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation))?.ExeFileName;
+        }
+        catch { }
         if (string.IsNullOrWhiteSpace(name))
         {
-            var config = await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation);
-            name = config?.ExeFileName;
+            name = GetGameExeName(gameId.GameBiz);
         }
         return name ?? throw new ArgumentOutOfRangeException($"Unknown game ({gameId.Id}, {gameId.GameBiz}).");
     }

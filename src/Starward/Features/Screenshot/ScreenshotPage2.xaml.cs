@@ -31,6 +31,9 @@ public sealed partial class ScreenshotPage2 : PageBase
     private readonly ILogger<ScreenshotPage2> _logger = AppConfig.GetLogger<ScreenshotPage2>();
 
 
+    private readonly GameLauncherService _gameLauncherService = AppConfig.GetService<GameLauncherService>();
+
+
     private readonly HoYoPlayService _hoyoplayService = AppConfig.GetService<HoYoPlayService>();
 
 
@@ -217,7 +220,7 @@ public sealed partial class ScreenshotPage2 : PageBase
         try
         {
             string? backupFolder = null, screenshotFolder = null;
-            string? name = GameLauncherService.GetGameExeName(CurrentGameBiz)?.Replace(".exe", "");
+            string name = (await _gameLauncherService.GetGameExeNameAsync(CurrentGameId, default)).Replace(".exe", "");
             string? relativePath = CurrentGameBiz.Game switch
             {
                 GameBiz.hk4e => "ScreenShot",
@@ -226,15 +229,7 @@ public sealed partial class ScreenshotPage2 : PageBase
                 GameBiz.nap => @"ScreenShot",
                 _ => null,
             };
-            if (name is null || relativePath is null)
-            {
-                var config = await _hoyoplayService.GetGameConfigAsync(CurrentGameId);
-                if (config is not null)
-                {
-                    name ??= config.ExeFileName.Replace(".exe", "");
-                    relativePath ??= config.GameScreenshotDir;
-                }
-            }
+            relativePath ??= (await _hoyoplayService.GetGameConfigAsync(CurrentGameId))?.GameScreenshotDir;
             string? folder = AppConfig.ScreenshotFolder;
             if (!Directory.Exists(folder))
             {

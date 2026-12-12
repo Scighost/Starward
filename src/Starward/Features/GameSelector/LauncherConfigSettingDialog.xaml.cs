@@ -135,8 +135,7 @@ public sealed partial class LauncherConfigSettingDialog : ContentDialogBase
         }
         Directory.CreateDirectory(folder);
         string hash = Convert.ToHexStringLower(XxHash3.Hash(File.ReadAllBytes(file)));
-        string name = $"{hash}{Path.GetExtension(file).ToLowerInvariant()}";
-        string target = Path.Join(folder, Path.GetFileName(file));
+        string target = Path.Join(folder, $"{hash}{Path.GetExtension(file).ToLowerInvariant()}");
         if (!File.Exists(target))
         {
             File.Copy(file, target);
