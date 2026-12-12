@@ -66,7 +66,7 @@ Starward ไม่เพียงแต่จะใช้ทรัพยาก�
 
 <img alt="cloudflare" height="72px" src="https://github.com/user-attachments/assets/c1fba88e-4cd1-45df-b681-bf5634215f41" />&nbsp;&nbsp;&nbsp;&nbsp;<img alt="signpath foundation" height="72px" src="https://github.com/user-attachments/assets/052c654a-13fa-4e7a-8f1d-9f57c83f438b" />
 
-และ[ไลบรารีของบุคคลที่สาม](./docs/ThirdParty.md) ที่ใช้ในโครงการนี้ 
+และ[ไลบรารีของบุคคลที่สาม](ThirdParty.md) ที่ใช้ในโครงการนี้ 
 
 
 ## Screenshot

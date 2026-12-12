@@ -38,7 +38,7 @@ Tiếp theo, tải xuống gói dành cho kiến ​​trúc CPU của bạn t�
 
 Starward sử dụng [Crowdin](https://crowdin.com/project/starward) cho việc dịch văn bản trong ứng dụng. Bạn có thể đóng góp bằng cách giúp chúng tôi dịch và hiệu chỉnh nội dung bằng ngôn ngữ địa phương của bạn. Chúng tôi mong muốn có thêm nhiều người tham gia cùng chúng tôi.
 
-[Hướng dẫn dịch thuật ở đây](./docs/Localization.md)
+[Hướng dẫn dịch thuật ở đây](Localization.md)
 
 ## Phát triển
 
@@ -69,7 +69,7 @@ Ngoài ra, cảm ơn [CloudFlare](https://www.cloudflare.com/) vì đã cung c�
 
 <img alt="cloudflare" height="72px" src="https://github.com/user-attachments/assets/c1fba88e-4cd1-45df-b681-bf5634215f41" />&nbsp;&nbsp;&nbsp;&nbsp;<img alt="signpath foundation" height="72px" src="https://github.com/user-attachments/assets/052c654a-13fa-4e7a-8f1d-9f57c83f438b" />
 
-Và các [thư viện bên thứ ba](./docs/ThirdParty.md) được sử dụng trong dự án này.
+Và các [thư viện bên thứ ba](ThirdParty.md) được sử dụng trong dự án này.
 
 ## Ảnh chụp màn hình
 
