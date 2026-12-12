@@ -118,16 +118,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="OSVersionLessThan17763" xml:space="preserve">
-    <value>您的作業系統版本低於 Windows 10 1809 (Build 17763)，請升級至最新版本的 Windows 以繼續安裝 Starward。</value>
+    <value>您的作業系統版本低於 Windows 10 1809 (Build 17763)，請升級至最新版本嘅 Windows 以繼續安裝 Starward。</value>
   </data>
   <data name="ASetupIsAlreadyRunning" xml:space="preserve">
-    <value>已有安裝程式正在執行</value>
+    <value>已經有安裝程式執行緊</value>
   </data>
   <data name="StarwardSetup" xml:space="preserve">
     <value>Starward 安裝程式</value>
   </data>
   <data name="StarwardLaunch" xml:space="preserve">
-    <value>Starward，起動！</value>
+    <value>Starward，啟動！</value>
   </data>
   <data name="GameLauncherForMiHoYo" xml:space="preserve">
     <value>米哈遊遊戲啟動器</value>
@@ -145,7 +145,7 @@
     <value>安裝</value>
   </data>
   <data name="RemovableDeviceDownloadPortable" xml:space="preserve">
-    <value>選擇的資料夾位於可移除裝置，建議下載便攜版 (Portable)。</value>
+    <value>選擇嘅資料夾位於可移除裝置，建議下載可攜版 (Portable)。</value>
   </data>
   <data name="AnErrorOccurredDuringInstallation" xml:space="preserve">
     <value>安裝過程中發生錯誤</value>
@@ -166,7 +166,7 @@
     <value>解除安裝</value>
   </data>
   <data name="UninstallPathCaution" xml:space="preserve">
-    <value>安裝路徑錯誤或資料夾已被移動，為避免誤刪檔案，已停用解除安裝功能，請手動刪除檔案。</value>
+    <value>安裝路徑錯誤或者資料夾已進被移動，為避免誤刪檔案，已停用解除安裝功能，請手動刪除檔案。</value>
   </data>
   <data name="UnstallDatabaseCaution" xml:space="preserve">
     <value>安裝目錄中存在資料庫檔案 StarwardDatabase.db，解除安裝後將遺失個人資料。</value>
@@ -184,21 +184,21 @@
     <value>Starward 更新程式</value>
   </data>
   <data name="Update" xml:space="preserve">
-    <value>更新</value>
+    <value>Update</value>
   </data>
   <data name="TheDestinationFolderDoesNotExistPleaseTryAgain" xml:space="preserve">
-    <value>目標資料夾不存在，請重試。</value>
+    <value>目標資料夾唔存在，請重試。</value>
   </data>
   <data name="AnErrorOccurredDuringTheUpdate" xml:space="preserve">
     <value>更新過程中發生錯誤</value>
   </data>
   <data name="StarwardIsRunningForceClose" xml:space="preserve">
-    <value>偵測到 Starward ({0}) 正在執行，是否強制關閉？</value>
+    <value>偵測到 Starward ({0}) 正在執行，係唔係強制關閉？</value>
   </data>
   <data name="IHaveReadAndAgreeToThePrivacyPolicy" xml:space="preserve">
     <value>我已閱讀並同意《私隱政策》</value>
   </data>
   <data name="CannotGuaranteeSafetyOfUninstallation" xml:space="preserve">
-    <value>檢查失敗，無法保證解除安裝操作的安全性。</value>
+    <value>檢查失敗，無法保證解除安裝操作嘅安全性。</value>
   </data>
 </root>
