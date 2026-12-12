@@ -1033,7 +1033,7 @@
     <value>私隱政策</value>
   </data>
   <data name="MainPage_Tips" xml:space="preserve">
-    <value>小技巧</value>
+    <value>Tips</value>
   </data>
   <data name="SettingPage_CDNTips" xml:space="preserve">
     <value>部分地區嘅使用者可能會遇到網絡異常，可嘗試切換 CDN 解決。</value>
@@ -1045,7 +1045,7 @@
     <value>系統工作列圖示</value>
   </data>
   <data name="SettingPage_ExitLauncherWhenClosingWindow" xml:space="preserve">
-    <value>關閉視窗嘅時侯離開啟動器</value>
+    <value>關閉視窗嘅時候離開啟動器</value>
   </data>
   <data name="Common_Exit" xml:space="preserve">
     <value>離開</value>
@@ -2207,7 +2207,7 @@
     <value>截圖失敗</value>
   </data>
   <data name="ScreenCaptureInfoWindow_CheckTheLogForMoreInformation" xml:space="preserve">
-    <value>查看日志嚟瞭解更多消息</value>
+    <value>查看日志以瞭解更多消息</value>
   </data>
   <data name="GameSettingPage_StarRailFpsTip" xml:space="preserve">
     <value>請你唔好更改游戲入面嘅「畫面品質」預設，防止 FPS 設定失效。如果 set 為 120 FPS 但係游戲入面顯示為 30 FPS ，呢個係正常現象。</value>
