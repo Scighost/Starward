@@ -75,7 +75,7 @@ Starward 使用 [Crowdin](https://crowdin.com/project/starward) 进行应用内�
 
 <img alt="cloudflare" height="72px" src="https://github.com/user-attachments/assets/c1fba88e-4cd1-45df-b681-bf5634215f41" />&nbsp;&nbsp;&nbsp;&nbsp;<img alt="signpath foundation" height="72px" src="https://github.com/user-attachments/assets/052c654a-13fa-4e7a-8f1d-9f57c83f438b" />
 
-以及本项目中使用的[第三方库](./docs/ThirdParty.md)。
+以及本项目中使用的[第三方库](ThirdParty.md)。
 
 
 ## 截图
