@@ -284,11 +284,15 @@ internal class PlayTimeRecordService
     /// <returns></returns>
     public async Task<string> GetGameExeNameWithoutExtensionAsync(GameId gameId)
     {
-        string? name = GameLauncherService.GetGameExeName(gameId.GameBiz);
+        string? name = null;
+        try
+        {
+            name = (await _hoYoPlayService.GetGameConfigAsync(gameId))?.ExeFileName;
+        }
+        catch { }
         if (string.IsNullOrWhiteSpace(name))
         {
-            var config = await _hoYoPlayService.GetGameConfigAsync(gameId);
-            name = config?.ExeFileName;
+            name = GameLauncherService.GetGameExeName(gameId.GameBiz);
         }
         return name?.Replace(".exe", "") ?? throw new ArgumentOutOfRangeException($"Unknown game ({gameId.Id}, {gameId.GameBiz}).");
     }
