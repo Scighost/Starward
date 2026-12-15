@@ -543,16 +543,18 @@ internal partial class GameLauncherService
         {
             return;
         }
+        bool? enable = AppConfig.GetEnableDX12(gameId);
         try
         {
-            var gameConfig = await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation);
+            // 两次请求共用启动游戏的 3 秒时限，网络慢时需要在此之前返回过期缓存
+            TimeSpan softTimeout = TimeSpan.FromSeconds(1);
+            var gameConfig = await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation, softTimeout);
             if (gameConfig?.EnableDxSwitch is true)
             {
-                var dxConfig = await _hoYoPlayService.GetDXConfigAsync(gameId, GPUInfoHelper.GetGPUInfos(), cancellation);
+                var dxConfig = await _hoYoPlayService.GetDXConfigAsync(gameId, GPUInfoHelper.GetGPUInfos(), cancellation, softTimeout);
                 if (dxConfig?.EnableDXSwitch is true)
                 {
                     sb.Append(' ');
-                    bool? enable = AppConfig.GetEnableDX12(gameId);
                     if (dxConfig.AutoMode && enable.HasValue)
                     {
                         sb.Append(enable.Value ? dxConfig.CmdArgs : dxConfig.DX11CmdArgs);
@@ -568,7 +570,15 @@ internal partial class GameLauncherService
                 }
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Get DX config failed ({gameId}), EnableDX12: {enable}", gameId, enable);
+            // 无法获取配置时，仍然遵循用户的选择
+            if (enable is true && gameId.GameBiz.Game is GameBiz.nap)
+            {
+                sb.Append(" -use-d3d12");
+            }
+        }
     }
 
 
