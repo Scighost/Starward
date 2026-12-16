@@ -543,10 +543,10 @@ internal partial class GameLauncherService
         }
         try
         {
-            var gameConfig = await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation);
+            var gameConfig = await _hoYoPlayService.GetGameConfigAsync(gameId, cancellation, softTimeoutOverrite: TimeSpan.FromSeconds(2));
             if (gameConfig?.EnableDxSwitch is true)
             {
-                var dxConfig = await _hoYoPlayService.GetDXConfigAsync(gameId, GPUInfoHelper.GetGPUInfos(), cancellation);
+                var dxConfig = await _hoYoPlayService.GetDXConfigAsync(gameId, GPUInfoHelper.GetGPUInfos(), cancellation, softTimeoutOverrite: TimeSpan.FromSeconds(2));
                 if (dxConfig?.EnableDXSwitch is true)
                 {
                     sb.Append(' ');

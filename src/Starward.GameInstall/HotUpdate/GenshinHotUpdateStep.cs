@@ -55,6 +55,8 @@ internal class GenshinHotUpdateStep : StepBase
 
     private List<DownloadItem> _downloadItems;
 
+    private DownloadPref? _downloadPref;
+
 
 
     public override async Task PrepareAsync(CancellationToken cancellation = default)
@@ -118,21 +120,68 @@ internal class GenshinHotUpdateStep : StepBase
         using var fs = File.OpenRead(res_version_streaming);
         string md5 = Convert.ToHexStringLower(await MD5.HashDataAsync(fs, cancellation));
         string base_res_version_hash = Path.Combine(_persistentFolder, "base_res_version_hash");
-        bool deletePatchFile = false;
-        if (!File.Exists(base_res_version_hash) || await File.ReadAllTextAsync(base_res_version_hash) != md5)
+        bool base_version_changed = !File.Exists(base_res_version_hash)
+            || !string.Equals(await File.ReadAllTextAsync(base_res_version_hash, cancellation), md5, StringComparison.OrdinalIgnoreCase);
+
+        string download_pref_path = Path.Combine(_persistentFolder, "DownloadPref");
+        DownloadPref? old_pref = null;
+        bool pref_invalid = false;
+        if (File.Exists(download_pref_path))
         {
-            deletePatchFile = true;
+            byte[] pref_bytes = await File.ReadAllBytesAsync(download_pref_path, cancellation);
+            try
+            {
+                old_pref = DownloadPref.Decode(pref_bytes);
+            }
+            catch (Exception ex)
+            {
+                pref_invalid = true;
+                _logger.LogWarning(ex, "Failed to load DownloadPref.");
+            }
+        }
+        else
+        {
+            pref_invalid = true;
+        }
+
+        bool deletePatchFile = base_version_changed || pref_invalid;
+        if (deletePatchFile)
+        {
+            _logger.LogInformation("Clear persistent state files, base version changed: {baseChanged}, DownloadPref invalid: {prefInvalid}.", base_version_changed, pref_invalid);
             DeleteFileIfExists(Path.Combine(_persistentFolder, "res_revision"));
             DeleteFileIfExists(Path.Combine(_persistentFolder, "data_revision"));
             DeleteFileIfExists(Path.Combine(_persistentFolder, "silence_revision"));
             DeleteFileIfExists(Path.Combine(_persistentFolder, "res_versions_remote"));
             DeleteFileIfExists(Path.Combine(_persistentFolder, "data_versions_remote"));
+            DeleteFileIfExists(Path.Combine(_persistentFolder, "silence_data_versions_remote"));
+            foreach (string path in Directory.EnumerateFileSystemEntries(_persistentFolder, "cache_versions*", SearchOption.TopDirectoryOnly))
+            {
+                if (Directory.Exists(path))
+                {
+                    Directory.Delete(path, true);
+                }
+                else
+                {
+                    DeleteFileIfExists(path);
+                }
+            }
         }
+
+        DownloadPref pref = old_pref ?? new DownloadPref();
+        pref.ResCategoryStatusDict ??= new Dictionary<int, int>();
+        pref.ScriptVersion = _gameBranch.Main.Tag;
+        if (deletePatchFile)
+        {
+            pref.ResCategoryStatusDict[0] = 0;
+        }
+        else if (!pref.ResCategoryStatusDict.ContainsKey(0))
+        {
+            pref.ResCategoryStatusDict[0] = 1;
+        }
+
         fs.Position = 0;
         Dictionary<string, HotPatchItem> itemsDict = new();
         IAsyncEnumerable<HotPatchItem?> patchItems = JsonSerializer.DeserializeAsyncEnumerable(fs, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
-        DownloadPref pref = new() { ScriptVersion = _gameBranch.Main.Tag };
-        pref.ResCategoryStatusDict.Add(0, 1);
         await foreach (HotPatchItem? item in patchItems)
         {
             if (item is not null)
@@ -154,7 +203,8 @@ internal class GenshinHotUpdateStep : StepBase
         await File.WriteAllTextAsync(base_res_version_hash, md5, cancellation);
         await File.WriteAllTextAsync(Path.Combine(_persistentFolder, "ChannelName"), _serverRegion is ServerRegion.miHoYo ? "CNRELWin" : "OSRELWin", cancellation);
         await File.WriteAllTextAsync(Path.Combine(_persistentFolder, "ScriptVersion"), _gameBranch.Main.Tag, cancellation);
-        await File.WriteAllBytesAsync(Path.Combine(_persistentFolder, "DownloadPref"), pref.Encode(), cancellation);
+        await File.WriteAllBytesAsync(download_pref_path, pref.Encode(), cancellation);
+        _downloadPref = pref;
 
         string url = $"{_resUrl}/patch_node_versions";
         using var hs = await _httpClient.GetStreamAsync(url, cancellation);
@@ -185,6 +235,10 @@ internal class GenshinHotUpdateStep : StepBase
             {
                 if (item is not null)
                 {
+                    if (deletePatchFile && item.IsPatch)
+                    {
+                        DeleteFileIfExists(Path.Combine(_persistentFolder, GetLocalPath(item.LocalName ?? item.RemoteName)));
+                    }
                     item.Source = HotPatchItem.Data;
                     itemsDict[item.RemoteName] = item;
                 }
@@ -199,6 +253,10 @@ internal class GenshinHotUpdateStep : StepBase
             {
                 if (item is not null)
                 {
+                    if (deletePatchFile && item.IsPatch)
+                    {
+                        DeleteFileIfExists(Path.Combine(_persistentFolder, GetLocalPath(item.LocalName ?? item.RemoteName)));
+                    }
                     item.Source = HotPatchItem.Silence;
                     itemsDict[item.RemoteName] = item;
                 }
@@ -227,18 +285,20 @@ internal class GenshinHotUpdateStep : StepBase
             {
                 string res_versions_external_url = $"{_resUrl}/res_versions_external";
                 byte[] res_versions_external_bytes = await _httpClient.GetByteArrayAsync(res_versions_external_url, cancellation);
-                await File.WriteAllBytesAsync(Path.Combine(_persistentFolder, "res_versions_persist"), res_versions_external_bytes, cancellation);
+                string res_versions_persist = Path.Combine(_persistentFolder, "res_versions_persist");
+                await DeleteObsoletePersistentFilesAsync(res_versions_persist, res_versions_external_bytes, cancellation);
+                await File.WriteAllBytesAsync(res_versions_persist, res_versions_external_bytes, cancellation);
                 ReadOnlyMemoryStream ms = new ReadOnlyMemoryStream(res_versions_external_bytes);
                 IAsyncEnumerable<HotPatchItem?> items = JsonSerializer.DeserializeAsyncEnumerable(ms, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
                 await foreach (HotPatchItem? item in items)
                 {
                     if (item is not null)
                     {
-                        if (_streamAssetItems.TryGetValue(item.RemoteName, out var oldItem) && string.Equals(item.MD5, oldItem.MD5, StringComparison.OrdinalIgnoreCase))
+                        item.Source = HotPatchItem.Res;
+                        if (await IsRemoteItemCoveredByStreamingAsync(item, cancellation))
                         {
                             continue;
                         }
-                        item.Source = HotPatchItem.Res;
                         patchItems.Add(item);
                     }
                 }
@@ -250,18 +310,20 @@ internal class GenshinHotUpdateStep : StepBase
             {
                 string data_versions_url = $"{_dataUrl}/AssetBundles/data_versions";
                 byte[] data_versions_bytes = await _httpClient.GetByteArrayAsync(data_versions_url, cancellation);
-                await File.WriteAllBytesAsync(Path.Combine(_persistentFolder, "data_versions_persist"), data_versions_bytes, cancellation);
+                string data_versions_persist = Path.Combine(_persistentFolder, "data_versions_persist");
+                await DeleteObsoletePersistentFilesAsync(data_versions_persist, data_versions_bytes, cancellation);
+                await File.WriteAllBytesAsync(data_versions_persist, data_versions_bytes, cancellation);
                 ReadOnlyMemoryStream ms = new ReadOnlyMemoryStream(data_versions_bytes);
                 IAsyncEnumerable<HotPatchItem?> items = JsonSerializer.DeserializeAsyncEnumerable(ms, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
                 await foreach (HotPatchItem? item in items)
                 {
                     if (item is not null)
                     {
-                        if (_streamAssetItems.TryGetValue(item.RemoteName, out var oldItem) && string.Equals(item.MD5, oldItem.MD5, StringComparison.OrdinalIgnoreCase))
+                        item.Source = HotPatchItem.Data;
+                        if (await IsRemoteItemCoveredByStreamingAsync(item, cancellation))
                         {
                             continue;
                         }
-                        item.Source = HotPatchItem.Data;
                         patchItems.Add(item);
                     }
                 }
@@ -273,18 +335,20 @@ internal class GenshinHotUpdateStep : StepBase
             {
                 string data_versions_url = $"{_silenceUrl}/AssetBundles/data_versions";
                 byte[] data_versions_bytes = await _httpClient.GetByteArrayAsync(data_versions_url, cancellation);
-                await File.WriteAllBytesAsync(Path.Combine(_persistentFolder, "silence_data_versions_persist"), data_versions_bytes, cancellation);
+                string silence_data_versions_persist = Path.Combine(_persistentFolder, "silence_data_versions_persist");
+                await DeleteObsoletePersistentFilesAsync(silence_data_versions_persist, data_versions_bytes, cancellation);
+                await File.WriteAllBytesAsync(silence_data_versions_persist, data_versions_bytes, cancellation);
                 ReadOnlyMemoryStream ms = new ReadOnlyMemoryStream(data_versions_bytes);
                 IAsyncEnumerable<HotPatchItem?> items = JsonSerializer.DeserializeAsyncEnumerable(ms, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
                 await foreach (HotPatchItem? item in items)
                 {
                     if (item is not null)
                     {
-                        if (_streamAssetItems.TryGetValue(item.RemoteName, out var oldItem) && string.Equals(item.MD5, oldItem.MD5, StringComparison.OrdinalIgnoreCase))
+                        item.Source = HotPatchItem.Silence;
+                        if (await IsRemoteItemCoveredByStreamingAsync(item, cancellation))
                         {
                             continue;
                         }
-                        item.Source = HotPatchItem.Silence;
                         patchItems.Add(item);
                     }
                 }
@@ -393,6 +457,11 @@ internal class GenshinHotUpdateStep : StepBase
 
     protected override async Task PostAsync(CancellationToken cancellation = default)
     {
+        if (_downloadPref is not null)
+        {
+            _downloadPref.ResCategoryStatusDict[0] = 1;
+            await File.WriteAllBytesAsync(Path.Combine(_persistentFolder, "DownloadPref"), _downloadPref.Encode(), cancellation);
+        }
         string res_revision = Path.Combine(_persistentFolder, "res_revision");
         string res_revision_eternal = Path.Combine(_persistentFolder, "res_revision_eternal");
         string audio_revision = Path.Combine(_persistentFolder, "audio_revision");
@@ -407,6 +476,95 @@ internal class GenshinHotUpdateStep : StepBase
         foreach (var item in Directory.GetFiles(_persistentFolder, "*.tmp", SearchOption.AllDirectories))
         {
             DeleteFileIfExists(item);
+        }
+    }
+
+
+
+    private async Task<bool> IsRemoteItemCoveredByStreamingAsync(HotPatchItem item, CancellationToken cancellation)
+    {
+        if (!_streamAssetItems.TryGetValue(item.RemoteName, out HotPatchItem? streamingItem)
+            || !string.Equals(item.MD5, streamingItem.MD5, StringComparison.OrdinalIgnoreCase)
+            || item.FileSize != streamingItem.FileSize)
+        {
+            return false;
+        }
+        string relativePath = GetLocalPath(item.LocalName ?? item.RemoteName);
+        string persist = Path.Combine(_persistentFolder, relativePath);
+        if (!File.Exists(persist))
+        {
+            return true;
+        }
+        if (await HashService.CheckFileMD5Async(persist, item.FileSize, item.MD5, cancellation))
+        {
+            return true;
+        }
+        string assets = Path.Combine(_streamAssetsFolder, relativePath);
+        if (await HashService.CheckFileMD5Async(assets, item.FileSize, item.MD5, cancellation))
+        {
+            DeleteFileIfExists(persist);
+            return true;
+        }
+        return false;
+    }
+
+
+
+    private async Task DeleteObsoletePersistentFilesAsync(string persist_manifest_path, byte[] remote_manifest_bytes, CancellationToken cancellation)
+    {
+        if (!File.Exists(persist_manifest_path))
+        {
+            return;
+        }
+        Dictionary<string, HotPatchItem> old_items = new(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            using FileStream old_fs = File.OpenRead(persist_manifest_path);
+            IAsyncEnumerable<HotPatchItem?> old_manifest = JsonSerializer.DeserializeAsyncEnumerable(old_fs, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
+            await foreach (HotPatchItem? item in old_manifest)
+            {
+                if (item is not null)
+                {
+                    old_items[item.RemoteName] = item;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to read old persistent manifest: {path}", persist_manifest_path);
+            return;
+        }
+
+        HashSet<string> remote_names = new(StringComparer.OrdinalIgnoreCase);
+        using (MemoryStream ms = new MemoryStream(remote_manifest_bytes, false))
+        {
+            IAsyncEnumerable<HotPatchItem?> remote_manifest = JsonSerializer.DeserializeAsyncEnumerable(ms, GenshinHotUpdateJsonContext.Default.HotPatchItem, true, cancellation);
+            await foreach (HotPatchItem? item in remote_manifest)
+            {
+                if (item is not null)
+                {
+                    remote_names.Add(item.RemoteName);
+                }
+            }
+        }
+
+        int deleted_count = 0;
+        foreach (HotPatchItem old_item in old_items.Values)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (!remote_names.Contains(old_item.RemoteName))
+            {
+                string path = Path.Combine(_persistentFolder, GetLocalPath(old_item.LocalName ?? old_item.RemoteName));
+                if (File.Exists(path))
+                {
+                    DeleteFileIfExists(path);
+                    deleted_count++;
+                }
+            }
+        }
+        if (deleted_count > 0)
+        {
+            _logger.LogInformation("Removed {count} obsolete persistent files from {path}.", deleted_count, persist_manifest_path);
         }
     }
 

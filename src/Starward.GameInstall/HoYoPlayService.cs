@@ -339,13 +339,18 @@ public class HoYoPlayService
     /// <summary>
     /// 游戏配置
     /// </summary>
-    public async Task<GameConfig?> GetGameConfigAsync(GameId gameId, CancellationToken cancellation = default)
+    public async Task<GameConfig?> GetGameConfigAsync(GameId gameId, CancellationToken cancellation = default, TimeSpan? softTimeoutOverrite = null)
     {
         IHoYoPlayClient client = GetClient(gameId);
+        FusionCacheEntryOptions options = _cache.CreateEntryOptions();
+        if (softTimeoutOverrite.HasValue)
+        {
+            options.FactorySoftTimeout = softTimeoutOverrite.Value;
+        }
         var list = await _cache.GetOrSetAsync($"{nameof(GameConfig)}_{client.LauncherConfig.Id}", async token =>
         {
             return await client.GetGameConfigAsync(null, token).ConfigureAwait(false);
-        }, tags: _tags, token: cancellation).ConfigureAwait(false);
+        }, options, tags: _tags, token: cancellation).ConfigureAwait(false);
         return list?.FirstOrDefault(x => x.GameId == gameId);
     }
 
@@ -420,14 +425,19 @@ public class HoYoPlayService
     /// <summary>
     /// 获取 DirectX 配置
     /// </summary>
-    public async Task<GameDXConfig?> GetDXConfigAsync(GameId gameId, IEnumerable<GPUInfo> gpuInfos, CancellationToken cancellation = default)
+    public async Task<GameDXConfig?> GetDXConfigAsync(GameId gameId, IEnumerable<GPUInfo> gpuInfos, CancellationToken cancellation = default, TimeSpan? softTimeoutOverrite = null)
     {
         IHoYoPlayClient client = GetClient(gameId);
         string key = $"{nameof(GameDXConfig)}_{client.LauncherConfig.Id}_{string.Join("", gpuInfos.Select(x => $"{x.Name}{x.DriverVersion}"))}";
+        FusionCacheEntryOptions options = _cache.CreateEntryOptions();
+        if (softTimeoutOverrite.HasValue)
+        {
+            options.FactorySoftTimeout = softTimeoutOverrite.Value;
+        }
         var list = await _cache.GetOrSetAsync(key, async token =>
         {
             return await client.GetDXConfigsAsync(gpuInfos, null, token).ConfigureAwait(false);
-        }, tags: _tags, token: cancellation).ConfigureAwait(false);
+        }, options, tags: _tags, token: cancellation).ConfigureAwait(false);
         return list?.FirstOrDefault(x => x.GameId == gameId);
     }
 
