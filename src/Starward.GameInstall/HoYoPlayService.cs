@@ -146,6 +146,16 @@ public class HoYoPlayService
     }
 
 
+    private FusionCacheEntryOptions CreateSoftTimeoutOptions(TimeSpan? softTimeout)
+    {
+        FusionCacheEntryOptions options = _cache.CreateEntryOptions();
+        if (softTimeout.HasValue)
+        {
+            options.FactorySoftTimeout = softTimeout.Value;
+        }
+        return options;
+    }
+
 
 
     public async Task UpdateLauncherClientMapAsync(IEnumerable<LauncherConfig> launcherConfigs, CancellationToken cancellation = default)
@@ -339,13 +349,16 @@ public class HoYoPlayService
     /// <summary>
     /// 游戏配置
     /// </summary>
-    public async Task<GameConfig?> GetGameConfigAsync(GameId gameId, CancellationToken cancellation = default)
+    /// <param name="gameId"></param>
+    /// <param name="cancellation"></param>
+    /// <param name="softTimeout">有过期缓存时，等待网络请求的最长时间，超时后返回过期缓存</param>
+    public async Task<GameConfig?> GetGameConfigAsync(GameId gameId, CancellationToken cancellation = default, TimeSpan? softTimeout = null)
     {
         IHoYoPlayClient client = GetClient(gameId);
         var list = await _cache.GetOrSetAsync($"{nameof(GameConfig)}_{client.LauncherConfig.Id}", async token =>
         {
             return await client.GetGameConfigAsync(null, token).ConfigureAwait(false);
-        }, tags: _tags, token: cancellation).ConfigureAwait(false);
+        }, CreateSoftTimeoutOptions(softTimeout), tags: _tags, token: cancellation).ConfigureAwait(false);
         return list?.FirstOrDefault(x => x.GameId == gameId);
     }
 
@@ -420,14 +433,18 @@ public class HoYoPlayService
     /// <summary>
     /// 获取 DirectX 配置
     /// </summary>
-    public async Task<GameDXConfig?> GetDXConfigAsync(GameId gameId, IEnumerable<GPUInfo> gpuInfos, CancellationToken cancellation = default)
+    /// <param name="gameId"></param>
+    /// <param name="gpuInfos"></param>
+    /// <param name="cancellation"></param>
+    /// <param name="softTimeout">有过期缓存时，等待网络请求的最长时间，超时后返回过期缓存</param>
+    public async Task<GameDXConfig?> GetDXConfigAsync(GameId gameId, IEnumerable<GPUInfo> gpuInfos, CancellationToken cancellation = default, TimeSpan? softTimeout = null)
     {
         IHoYoPlayClient client = GetClient(gameId);
         string key = $"{nameof(GameDXConfig)}_{client.LauncherConfig.Id}_{string.Join("", gpuInfos.Select(x => $"{x.Name}{x.DriverVersion}"))}";
         var list = await _cache.GetOrSetAsync(key, async token =>
         {
             return await client.GetDXConfigsAsync(gpuInfos, null, token).ConfigureAwait(false);
-        }, tags: _tags, token: cancellation).ConfigureAwait(false);
+        }, CreateSoftTimeoutOptions(softTimeout), tags: _tags, token: cancellation).ConfigureAwait(false);
         return list?.FirstOrDefault(x => x.GameId == gameId);
     }
 
