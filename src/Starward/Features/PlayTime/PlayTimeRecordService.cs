@@ -284,7 +284,7 @@ internal class PlayTimeRecordService
     /// <returns></returns>
     public async Task<string> GetGameExeNameWithoutExtensionAsync(GameId gameId)
     {
-        string? name = GameLauncherService.GetGameExeName(gameId.GameBiz);
+        string? name = GameLauncherService.GetGameExeName(gameId);
         if (string.IsNullOrWhiteSpace(name))
         {
             var config = await _hoYoPlayService.GetGameConfigAsync(gameId);

@@ -85,7 +85,7 @@ public class GenshinDispatchClient
         }
         ms.Position = 0;
         var res = QueryCurRegionHttpRsp.Parser.ParseFrom(ms);
-        if (res.Retcode is not 0)
+        if (res.Retcode is not 0 and not 11)
         {
             throw new miHoYoApiException(res.Retcode, "query_cur_region");
         }

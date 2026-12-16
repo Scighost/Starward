@@ -24,8 +24,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="Aprillz.MewUI" Version="0.19.1" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="11.0.1" />
 		<PackageReference Include="SharpCompress" Version="0.51.0-beta.174" Condition="'$(OfflineInstaller)' == 'true'" />
 		<PackageReference Include="Starward.HPatch" Version="0.1.1" />
 		<PackageReference Include="Vanara.PInvoke.ComCtl32" Version="5.0.8" />
