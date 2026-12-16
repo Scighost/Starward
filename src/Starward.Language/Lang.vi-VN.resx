@@ -3055,6 +3055,15 @@ Sau khi lấy được dữ liệu, bạn có thể lưu dữ liệu ở bất k
   <data name="Widget_Unclaimed" xml:space="preserve">
     <value>Chưa nhận</value>
   </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
   <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
     <value>Hình ảnh nhân vật nền</value>
   </data>
