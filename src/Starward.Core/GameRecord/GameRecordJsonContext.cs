@@ -57,6 +57,8 @@ namespace Starward.Core.GameRecord;
 [JsonSerializable(typeof(miHoYoApiWrapper<DeadlyAssaultInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ZZZDailyNote>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ZZZGachaRecordData>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<ZZZOfficialGachaIndexData>))]
+[JsonSerializable(typeof(miHoYoApiWrapper<ZZZOfficialGachaPoolStatData>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<BH3DailyNote>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationAbstractInfo>))]
 [JsonSerializable(typeof(miHoYoApiWrapper<ThresholdSimulationDetailInfo>))]

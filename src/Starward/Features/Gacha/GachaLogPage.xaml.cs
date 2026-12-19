@@ -87,11 +87,13 @@ public sealed partial class GachaLogPage : PageBase
             {
                 MenuFlyoutItem_SyncFromMiyoushe.Visibility = Visibility.Visible;
                 MenuFlyoutItem_SyncFromMiyousheAll.Visibility = Visibility.Visible;
+                MenuFlyoutItem_SyncOfficialGachaStat.Visibility = Visibility.Visible;
             }
             if (CurrentGameBiz == GameBiz.nap_global)
             {
                 MenuFlyoutItem_SyncFromHoYoLAB.Visibility = Visibility.Visible;
                 MenuFlyoutItem_SyncFromHoYoLABAll.Visibility = Visibility.Visible;
+                MenuFlyoutItem_SyncOfficialGachaStat.Visibility = Visibility.Visible;
             }
         }
         if (CurrentGameBiz.IsGlobalServer())
@@ -120,6 +122,19 @@ public sealed partial class GachaLogPage : PageBase
 
 
     public ObservableCollection<long> UidList { get; set => SetProperty(ref field, value); }
+
+
+    private bool _isUpdatingDataSource;
+
+    [ObservableProperty]
+    public partial int SelectedGachaDataSourceIndex { get; set; }
+    partial void OnSelectedGachaDataSourceIndexChanged(int value)
+    {
+        if (!_isUpdatingDataSource)
+        {
+            UpdateGachaTypeStats(SelectUid);
+        }
+    }
 
 
     [ObservableProperty]
@@ -339,12 +354,32 @@ public sealed partial class GachaLogPage : PageBase
 
 
 
+    private void SetDataSourceIndexSilently(int index)
+    {
+        if (SelectedGachaDataSourceIndex == index)
+        {
+            return;
+        }
+        _isUpdatingDataSource = true;
+        try
+        {
+            SelectedGachaDataSourceIndex = index;
+        }
+        finally
+        {
+            _isUpdatingDataSource = false;
+        }
+    }
+
+
     private void UpdateGachaTypeStats(long? uid)
     {
         try
         {
             if (uid is null or 0)
             {
+                ComboBox_GachaDataSource.Visibility = Visibility.Collapsed;
+                SetDataSourceIndexSilently(0);
                 gachaTypeStats = null;
                 DisplayGachaTypeStatsCollection = [];
                 GachaItemStats = null;
@@ -352,7 +387,31 @@ public sealed partial class GachaLogPage : PageBase
             }
             else
             {
-                (gachaTypeStats, GachaItemStats) = _gachaLogService.GetGachaTypeStats(uid.Value);
+                if (_gachaLogService is ZZZGachaService zzzService)
+                {
+                    bool hasOfficial = zzzService.HasOfficialGachaStat(uid.Value);
+                    bool hasLocal = zzzService.HasLocalGachaLog(uid.Value);
+                    ComboBox_GachaDataSource.Visibility = hasOfficial ? Visibility.Visible : Visibility.Collapsed;
+                    if (!hasOfficial)
+                    {
+                        SetDataSourceIndexSilently(0);
+                    }
+                    else if (!hasLocal)
+                    {
+                        SetDataSourceIndexSilently(1);
+                    }
+                    (gachaTypeStats, GachaItemStats) = SelectedGachaDataSourceIndex switch
+                    {
+                        1 when hasOfficial => zzzService.GetOfficialGachaTypeStats(uid.Value),
+                        2 when hasOfficial && hasLocal => zzzService.GetMergedGachaTypeStats(uid.Value),
+                        _ => _gachaLogService.GetGachaTypeStats(uid.Value),
+                    };
+                }
+                else
+                {
+                    ComboBox_GachaDataSource.Visibility = Visibility.Collapsed;
+                    (gachaTypeStats, GachaItemStats) = _gachaLogService.GetGachaTypeStats(uid.Value);
+                }
                 UpdateDisplayGachaTypeStats();
                 StackPanel_Emoji.Visibility = Visibility.Collapsed;
             }
@@ -654,10 +713,21 @@ public sealed partial class GachaLogPage : PageBase
             };
             InAppToast.MainWindow?.Show(infoBar);
             var progress = new Progress<string>((str) => infoBar.Message = str);
-            var uid = await zzzGachaService.GetGachaLogByGameRecordAsync(role, param is "all", GachaLanguage, progress, cancelSource.Token);
+            bool isOfficialStat = param is "official";
+            var uid = isOfficialStat
+                ? await zzzGachaService.SyncOfficialGachaStatAsync(role, GachaLanguage, progress, cancelSource.Token)
+                : await zzzGachaService.GetGachaLogByGameRecordAsync(role, param is "all", GachaLanguage, progress, cancelSource.Token);
             infoBar.Title = $"Uid {uid}";
             infoBar.Severity = InfoBarSeverity.Success;
             infoBar.ActionButton = null;
+            if (isOfficialStat && zzzGachaService.HasOfficialGachaStat(uid))
+            {
+                SetDataSourceIndexSilently(zzzGachaService.HasLocalGachaLog(uid) ? 2 : 1);
+            }
+            else if (!isOfficialStat)
+            {
+                SetDataSourceIndexSilently(0);
+            }
             if (SelectUid == uid)
             {
                 UpdateGachaTypeStats(uid);
