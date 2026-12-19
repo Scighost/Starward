@@ -90,6 +90,23 @@ public abstract partial class WindowBase : Window
 
 
 
+    protected void HideFromSwitchers()
+    {
+        try
+        {
+            AppWindow.IsShownInSwitchers = false;
+        }
+        catch (NotImplementedException)
+        {
+            // Alternative shells may not implement SetShownInSwitchers.
+            var styles = (User32.WindowStylesEx)User32.GetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE);
+            styles &= ~User32.WindowStylesEx.WS_EX_APPWINDOW;
+            styles |= User32.WindowStylesEx.WS_EX_TOOLWINDOW;
+            User32.SetWindowLong(WindowHandle, User32.WindowLongFlags.GWL_EXSTYLE, (nint)styles);
+        }
+    }
+
+
     public virtual void Minimize()
     {
         User32.ShowWindow(WindowHandle, ShowWindowCommand.SW_MINIMIZE);

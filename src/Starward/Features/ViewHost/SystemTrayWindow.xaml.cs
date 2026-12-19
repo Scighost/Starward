@@ -37,7 +37,7 @@ public sealed partial class SystemTrayWindow : WindowBase
             TintColorDark = 0xFF404040
         }).TrySetAcrylic(true);
 
-        AppWindow.IsShownInSwitchers = false;
+        HideFromSwitchers();
         AppWindow.Closing += (s, e) => e.Cancel = true;
         this.Activated += SystemTrayWindow_Activated;
         if (AppWindow.Presenter is OverlappedPresenter presenter)
@@ -59,6 +59,16 @@ public sealed partial class SystemTrayWindow : WindowBase
         Hide();
     }
 
+
+
+    internal static bool HasNotificationArea()
+    {
+        var taskbar = User32.FindWindowEx(nint.Zero, nint.Zero, "Shell_TrayWnd", null);
+        return !taskbar.IsNull && !User32.FindWindowEx(taskbar, nint.Zero, "TrayNotifyWnd", null).IsNull;
+    }
+
+    internal bool IsTrayAvailable => trayIcon is { IsDisposed: false, IsCreated: true, Icon: not null }
+        && HasNotificationArea();
 
 
     private void SetTrayIcon()
