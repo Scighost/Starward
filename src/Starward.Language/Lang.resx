@@ -322,6 +322,24 @@ closing the program during decompression will cause game file corruption.</value
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
     <value>Sync all from Miyoushe (Experimental)</value>
   </data>
+  <data name="GachaLogPage_SyncOfficialGachaStat" xml:space="preserve">
+    <value>Sync Official Stats (All-Time)</value>
+  </data>
+  <data name="GachaLogPage_DataSourceLocal" xml:space="preserve">
+    <value>Local Records</value>
+  </data>
+  <data name="GachaLogPage_DataSourceOfficial" xml:space="preserve">
+    <value>Official Stats</value>
+  </data>
+  <data name="ZZZGachaService_SyncOfficialGachaStatProgress" xml:space="preserve">
+    <value>Syncing official stats: {0}</value>
+  </data>
+  <data name="ZZZGachaService_SyncOfficialGachaStatResult" xml:space="preserve">
+    <value>Synced official stats: {0} total pulls ({1} S-Rank records)</value>
+  </data>
+  <data name="ZZZGachaService_OfficialGachaStatEmpty" xml:space="preserve">
+    <value>No official signal search statistics found for this account</value>
+  </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>Input URL</value>
   </data>

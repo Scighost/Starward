@@ -231,6 +231,42 @@ internal class GameRecordZZZService : GameRecordServiceBase
     }
 
 
+    public async Task<ZZZOfficialGachaIndexData> GetZZZOfficialGachaIndexAsync(GameRecordRole role, string? language = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(role);
+        var client = await GetClientAsync(role.GameBiz, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            client.Language = language;
+        }
+        return await client.GetZZZOfficialGachaIndexAsync(role, language, cancellationToken);
+    }
+
+
+    public async Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaCurPoolStatAsync(GameRecordRole role, int gachaType, string? language = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(role);
+        var client = await GetClientAsync(role.GameBiz, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            client.Language = language;
+        }
+        return await client.GetZZZOfficialGachaCurPoolStatAsync(role, gachaType, language, cancellationToken);
+    }
+
+
+    public async Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaHistPoolStatAsync(GameRecordRole role, int gachaType, IReadOnlyList<string> versions, string? language = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(role);
+        var client = await GetClientAsync(role.GameBiz, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            client.Language = language;
+        }
+        return await client.GetZZZOfficialGachaHistPoolStatAsync(role, gachaType, versions, language, cancellationToken);
+    }
+
+
 
 
     #endregion

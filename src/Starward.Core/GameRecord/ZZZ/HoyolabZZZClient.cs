@@ -104,6 +104,44 @@ public class HoyolabZZZClient : GameRecordClientBase, IGameRecordClient, IGameRe
     }
 
 
+    private const string OfficialGachaStatBaseUrl = "https://sg-act-public-api.hoyolab.com/event/nap_gacha_record/api/zzz";
+    private const string OfficialGachaStatReferer = "https://act.hoyolab.com/zzz/event/gacha-record/index.html";
+
+
+    public async Task<ZZZOfficialGachaIndexData> GetZZZOfficialGachaIndexAsync(GameRecordRole role, string? language = null, CancellationToken cancellationToken = default)
+    {
+        string url = $"{OfficialGachaStatBaseUrl}/index?uid={role.Uid}&region={Uri.EscapeDataString(role.Region)}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add(Cookie, role.Cookie);
+        request.Headers.Add(Referer, OfficialGachaStatReferer);
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        return await CommonSendAsync<ZZZOfficialGachaIndexData>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
+    public async Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaCurPoolStatAsync(GameRecordRole role, int gachaType, string? language = null, CancellationToken cancellationToken = default)
+    {
+        string url = $"{OfficialGachaStatBaseUrl}/cur_pool_stat?uid={role.Uid}&region={Uri.EscapeDataString(role.Region)}&gacha_type={gachaType}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add(Cookie, role.Cookie);
+        request.Headers.Add(Referer, OfficialGachaStatReferer);
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        return await CommonSendAsync<ZZZOfficialGachaPoolStatData>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
+    public async Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaHistPoolStatAsync(GameRecordRole role, int gachaType, IReadOnlyList<string> versions, string? language = null, CancellationToken cancellationToken = default)
+    {
+        string vers = string.Join(',', versions);
+        string url = $"{OfficialGachaStatBaseUrl}/hist_pool_stat?uid={role.Uid}&region={Uri.EscapeDataString(role.Region)}&gacha_type={gachaType}&vers={Uri.EscapeDataString(vers)}";
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add(Cookie, role.Cookie);
+        request.Headers.Add(Referer, OfficialGachaStatReferer);
+        request.Headers.Add(x_rpc_app_version, AppVersion);
+        return await CommonSendAsync<ZZZOfficialGachaPoolStatData>(request, cancellationToken).ConfigureAwait(false);
+    }
+
+
     /// <summary>
     /// 式舆防卫战
     /// </summary>

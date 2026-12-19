@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 using MiniExcelLibs;
 using Starward.Core;
@@ -39,6 +40,71 @@ internal class ZZZGachaService : GachaLogService
     public ZZZGachaService(ILogger<ZZZGachaService> logger, ZZZGachaClient client, GameRecordZZZService gameRecordService) : base(logger, client)
     {
         _gameRecordService = gameRecordService;
+    }
+
+
+    private static void EnsureOfficialGachaTables(SqliteConnection dapper)
+    {
+        dapper.Execute("""
+            CREATE TABLE IF NOT EXISTS ZZZOfficialGachaSummary
+            (
+                Uid           INTEGER NOT NULL,
+                GachaType     INTEGER NOT NULL,
+                TotalCount    INTEGER NOT NULL,
+                SCount        INTEGER NOT NULL,
+                UpCount       INTEGER NOT NULL,
+                NextSCurTimes INTEGER NOT NULL,
+                CurrentVer    TEXT    NOT NULL DEFAULT '',
+                UpdatedAt     TEXT    NOT NULL,
+                PRIMARY KEY (Uid, GachaType)
+            );
+            CREATE TABLE IF NOT EXISTS ZZZOfficialGachaRecord
+            (
+                Uid        INTEGER NOT NULL,
+                GachaType  INTEGER NOT NULL,
+                Sort       INTEGER NOT NULL,
+                ItemId     INTEGER NOT NULL,
+                Name       TEXT    NOT NULL,
+                Icon       TEXT    NOT NULL DEFAULT '',
+                ItemType   TEXT    NOT NULL DEFAULT '',
+                Rarity     TEXT    NOT NULL DEFAULT 'S',
+                IsUp       INTEGER NOT NULL DEFAULT 0,
+                UpTag      TEXT    NOT NULL DEFAULT '',
+                PullCount  INTEGER NOT NULL,
+                RecordTime INTEGER NOT NULL,
+                Version    TEXT    NOT NULL DEFAULT '',
+                PRIMARY KEY (Uid, GachaType, Sort)
+            );
+            CREATE INDEX IF NOT EXISTS IX_ZZZOfficialGachaRecord_Uid_Type ON ZZZOfficialGachaRecord (Uid, GachaType);
+            """);
+    }
+
+
+    public override List<long> GetUids()
+    {
+        using var dapper = DatabaseService.CreateConnection();
+        EnsureOfficialGachaTables(dapper);
+        return dapper.Query<long>("""
+            SELECT Uid FROM ZZZGachaItem
+            UNION
+            SELECT Uid FROM ZZZOfficialGachaSummary
+            ORDER BY Uid;
+            """).ToList();
+    }
+
+
+    public bool HasLocalGachaLog(long uid)
+    {
+        using var dapper = DatabaseService.CreateConnection();
+        return dapper.QueryFirstOrDefault<int>("SELECT 1 FROM ZZZGachaItem WHERE Uid = @uid LIMIT 1;", new { uid }) == 1;
+    }
+
+
+    public bool HasOfficialGachaStat(long uid)
+    {
+        using var dapper = DatabaseService.CreateConnection();
+        EnsureOfficialGachaTables(dapper);
+        return dapper.QueryFirstOrDefault<int>("SELECT 1 FROM ZZZOfficialGachaSummary WHERE Uid = @uid LIMIT 1;", new { uid }) == 1;
     }
 
 
@@ -219,6 +285,292 @@ internal class ZZZGachaService : GachaLogService
         // 获取 {list.Count} 条记录，新增 {newCount - oldCount} 条记录
         progress?.Report(string.Format(Lang.GachaLogService_GetGachaResult, list.Count, newCount - oldCount));
         return uid;
+    }
+
+
+    public async Task<long> SyncOfficialGachaStatAsync(GameRecordRole role, string? lang = null, IProgress<string>? progress = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(role);
+        progress?.Report(Lang.GachaLogService_GettingUid);
+        long uid = role.Uid;
+        if (uid == 0)
+        {
+            progress?.Report(Lang.ZZZGachaService_OfficialGachaStatEmpty);
+            return 0;
+        }
+
+        bool isGlobal = role.GameBiz?.EndsWith("_global", StringComparison.OrdinalIgnoreCase) ?? false;
+        string? requestLanguage = null;
+        if (isGlobal)
+        {
+            string sourceLanguage = string.IsNullOrWhiteSpace(lang)
+                ? System.Globalization.CultureInfo.CurrentUICulture.Name
+                : lang;
+            requestLanguage = LanguageUtil.FilterLanguage(sourceLanguage);
+        }
+
+        var index = await _gameRecordService.GetZZZOfficialGachaIndexAsync(role, requestLanguage, cancellationToken);
+        var typeStats = index?.TypeStats ?? new List<ZZZOfficialGachaTypeStat>();
+        if (typeStats.Count == 0 || typeStats.All(x => x.TotalCount <= 0))
+        {
+            progress?.Report(Lang.ZZZGachaService_OfficialGachaStatEmpty);
+            return uid;
+        }
+
+        const int requestGapMs = 350;
+        const int maxVersPerRequest = 10;
+        string updatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+        string currentVer = index?.CurVer ?? "";
+
+        var summaryRows = new List<ZZZOfficialGachaSummaryRow>();
+        var recordRows = new List<ZZZOfficialGachaRecordRow>();
+
+        foreach (var stat in typeStats)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            int gachaTypeValue = ZZZOfficialGachaTypeMapper.ParseGachaType(stat.GachaType);
+            if (gachaTypeValue <= 0)
+            {
+                continue;
+            }
+
+            summaryRows.Add(new ZZZOfficialGachaSummaryRow
+            {
+                Uid = uid,
+                GachaType = gachaTypeValue,
+                TotalCount = Math.Max(0, stat.TotalCount),
+                SCount = Math.Max(0, stat.SCount),
+                UpCount = Math.Max(0, stat.UpCount),
+                NextSCurTimes = Math.Max(0, stat.NextSCurTimes),
+                CurrentVer = currentVer,
+                UpdatedAt = updatedAt,
+            });
+
+            if (stat.TotalCount <= 0)
+            {
+                continue;
+            }
+
+            ZZZGachaType gachaType = gachaTypeValue;
+            progress?.Report(string.Format(Lang.ZZZGachaService_SyncOfficialGachaStatProgress, gachaType.ToLocalization()));
+
+            var pools = new List<ZZZOfficialGachaPoolItem>();
+            var seenPoolKeys = new HashSet<string>(StringComparer.Ordinal);
+
+            await Task.Delay(requestGapMs, cancellationToken);
+            var curPoolData = await _gameRecordService.GetZZZOfficialGachaCurPoolStatAsync(role, gachaTypeValue, requestLanguage, cancellationToken);
+            if (curPoolData?.List is not null)
+            {
+                foreach (var pool in curPoolData.List)
+                {
+                    string key = $"{pool.GachaType}|{pool.Version}|{pool.StartTs}|{pool.EndTs}";
+                    if (seenPoolKeys.Add(key))
+                    {
+                        pools.Add(pool);
+                    }
+                }
+            }
+
+            var versions = (stat.HasDataVers ?? new List<string>())
+                .Where(v => !string.IsNullOrWhiteSpace(v))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+            for (int offset = 0; offset < versions.Count; offset += maxVersPerRequest)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var batch = versions.GetRange(offset, Math.Min(maxVersPerRequest, versions.Count - offset));
+                await Task.Delay(requestGapMs, cancellationToken);
+                var histPoolData = await _gameRecordService.GetZZZOfficialGachaHistPoolStatAsync(role, gachaTypeValue, batch, requestLanguage, cancellationToken);
+                if (histPoolData?.List is not null)
+                {
+                    foreach (var pool in histPoolData.List)
+                    {
+                        string key = $"{pool.GachaType}|{pool.Version}|{pool.StartTs}|{pool.EndTs}";
+                        if (seenPoolKeys.Add(key))
+                        {
+                            pools.Add(pool);
+                        }
+                    }
+                }
+            }
+
+            var seenSorts = new HashSet<int>();
+            foreach (var pool in pools)
+            {
+                if (pool.CurRecords is null)
+                {
+                    continue;
+                }
+                foreach (var rec in pool.CurRecords)
+                {
+                    if (rec.Sort <= 0 || rec.ItemId <= 0 || !seenSorts.Add(rec.Sort))
+                    {
+                        continue;
+                    }
+                    recordRows.Add(new ZZZOfficialGachaRecordRow
+                    {
+                        Uid = uid,
+                        GachaType = gachaTypeValue,
+                        Sort = rec.Sort,
+                        ItemId = rec.ItemId,
+                        Name = rec.Name ?? "",
+                        Icon = rec.Icon ?? "",
+                        ItemType = rec.ItemType ?? "",
+                        Rarity = string.IsNullOrWhiteSpace(rec.Rarity) ? "S" : rec.Rarity,
+                        IsUp = rec.IsUp ? 1 : 0,
+                        UpTag = rec.UpTag ?? "",
+                        PullCount = Math.Max(0, rec.Count),
+                        RecordTime = rec.RecordTime,
+                        Version = pool.Version ?? "",
+                    });
+                }
+            }
+        }
+
+        using var dapper = DatabaseService.CreateConnection();
+        EnsureOfficialGachaTables(dapper);
+        using var tx = dapper.BeginTransaction();
+        dapper.Execute("DELETE FROM ZZZOfficialGachaSummary WHERE Uid = @uid;", new { uid }, tx);
+        dapper.Execute("DELETE FROM ZZZOfficialGachaRecord WHERE Uid = @uid;", new { uid }, tx);
+        if (summaryRows.Count > 0)
+        {
+            dapper.Execute("""
+                INSERT OR REPLACE INTO ZZZOfficialGachaSummary (Uid, GachaType, TotalCount, SCount, UpCount, NextSCurTimes, CurrentVer, UpdatedAt)
+                VALUES (@Uid, @GachaType, @TotalCount, @SCount, @UpCount, @NextSCurTimes, @CurrentVer, @UpdatedAt);
+                """, summaryRows, tx);
+        }
+        if (recordRows.Count > 0)
+        {
+            dapper.Execute("""
+                INSERT OR REPLACE INTO ZZZOfficialGachaRecord (Uid, GachaType, Sort, ItemId, Name, Icon, ItemType, Rarity, IsUp, UpTag, PullCount, RecordTime, Version)
+                VALUES (@Uid, @GachaType, @Sort, @ItemId, @Name, @Icon, @ItemType, @Rarity, @IsUp, @UpTag, @PullCount, @RecordTime, @Version);
+                """, recordRows, tx);
+        }
+        tx.Commit();
+
+        int totalPulls = summaryRows.Sum(x => x.TotalCount);
+        progress?.Report(string.Format(Lang.ZZZGachaService_SyncOfficialGachaStatResult, totalPulls, recordRows.Count));
+        return uid;
+    }
+
+
+    public (List<GachaTypeStats> GachaStats, List<GachaLogItemEx> ItemStats) GetOfficialGachaTypeStats(long uid)
+    {
+        var statsList = new List<GachaTypeStats>();
+        var allSItems = new List<GachaLogItemEx>();
+        using var dapper = DatabaseService.CreateConnection();
+        EnsureOfficialGachaTables(dapper);
+
+        var summaries = dapper.Query<ZZZOfficialGachaSummaryRow>(
+            "SELECT * FROM ZZZOfficialGachaSummary WHERE Uid = @uid;", new { uid }).ToDictionary(x => x.GachaType);
+        if (summaries.Count == 0)
+        {
+            return (statsList, allSItems);
+        }
+
+        var records = dapper.Query<ZZZOfficialGachaRecordRow>("""
+            SELECT r.*, COALESCE(NULLIF(r.Icon, ''), info.Icon, '') AS Icon
+            FROM ZZZOfficialGachaRecord r
+            LEFT JOIN ZZZGachaInfo info ON r.ItemId = info.Id
+            WHERE r.Uid = @uid
+            ORDER BY r.GachaType, r.Sort;
+            """, new { uid }).GroupBy(x => x.GachaType).ToDictionary(g => g.Key, g => g.ToList());
+
+        foreach (IGachaType type in QueryGachaTypes)
+        {
+            if (!summaries.TryGetValue(type.Value, out var summary) || summary.TotalCount <= 0)
+            {
+                continue;
+            }
+
+            records.TryGetValue(type.Value, out var typeRecords);
+            typeRecords ??= new List<ZZZOfficialGachaRecordRow>();
+            bool hasNoUp = GachaNoUp.Dictionary.TryGetValue($"{CurrentGameBiz}{type.Value}", out _);
+
+            var sItems = new List<GachaLogItemEx>(typeRecords.Count);
+            foreach (var rec in typeRecords)
+            {
+                DateTime itemTime = rec.RecordTime > 0
+                    ? DateTimeOffset.FromUnixTimeSeconds(rec.RecordTime).ToLocalTime().DateTime
+                    : DateTime.Now;
+                var item = new GachaLogItemEx
+                {
+                    Uid = uid,
+                    Id = rec.Sort,
+                    GachaType = type.Value,
+                    ItemId = rec.ItemId,
+                    Name = rec.Name,
+                    Icon = rec.Icon,
+                    ItemType = rec.ItemType,
+                    RankType = 4,
+                    Count = 1,
+                    Time = itemTime,
+                    Index = rec.Sort,
+                    Pity = rec.PullCount,
+                    HasUpItem = hasNoUp,
+                    IsUp = rec.IsUp != 0,
+                };
+                sItems.Add(item);
+                allSItems.Add(item);
+            }
+
+            int sCount = summary.SCount > 0 ? summary.SCount : sItems.Count;
+            int upCount = hasNoUp ? (summary.UpCount > 0 ? summary.UpCount : sItems.Count(x => x.IsUp)) : 0;
+            int pity5 = Math.Clamp(summary.NextSCurTimes, 0, summary.TotalCount);
+            int settledPulls = Math.Max(0, summary.TotalCount - pity5);
+
+            DateTime fallbackTime = DateTime.TryParse(summary.UpdatedAt, out var parsedUpdated) ? parsedUpdated : DateTime.Now;
+            DateTime startTime = sItems.Count > 0 ? sItems.First().Time : fallbackTime;
+            DateTime endTime = sItems.Count > 0 ? sItems.Last().Time : fallbackTime;
+
+            var stats = new GachaTypeStats
+            {
+                GachaType = type.Value,
+                GachaTypeText = type.ToLocalization(),
+                Count = summary.TotalCount,
+                Count_5 = sCount,
+                Count_5_Up = upCount,
+                Count_4 = 0,
+                Count_3 = 0,
+                Ratio_5 = (double)sCount / summary.TotalCount,
+                Ratio_4 = 0,
+                Ratio_3 = 0,
+                Pity_5 = pity5,
+                Pity_4 = 0,
+                Average_5 = sCount > 0 ? (double)settledPulls / sCount : 0,
+                Average_5_Up = upCount > 0 ? (double)settledPulls / upCount : 0,
+                StartTime = startTime,
+                EndTime = endTime,
+                List_5 = sItems.AsEnumerable().Reverse().ToList(),
+                List_4 = new List<GachaLogItemEx>(),
+            };
+
+            stats.List_5.Insert(0, new GachaLogItemEx
+            {
+                Name = Lang.GachaStatsCard_Pity,
+                Pity = stats.Pity_5,
+                Time = endTime,
+                HasUpItem = hasNoUp,
+            });
+
+            statsList.Add(stats);
+        }
+
+        var groupStats = allSItems
+            .GroupBy(x => x.ItemId)
+            .Select(g =>
+            {
+                var first = g.First();
+                first.ItemCount = g.Count();
+                return first;
+            })
+            .OrderByDescending(x => x.RankType)
+            .ThenByDescending(x => x.ItemCount)
+            .ThenByDescending(x => x.Time)
+            .ToList();
+
+        return (statsList, groupStats);
     }
 
 
@@ -561,6 +913,37 @@ internal class ZZZGachaService : GachaLogService
             lang = list.FirstOrDefault()?.Lang ?? "";
             export_timestamp = DateTimeOffset.Now.ToUnixTimeSeconds();
         }
+    }
+
+
+    private sealed class ZZZOfficialGachaSummaryRow
+    {
+        public long Uid { get; set; }
+        public int GachaType { get; set; }
+        public int TotalCount { get; set; }
+        public int SCount { get; set; }
+        public int UpCount { get; set; }
+        public int NextSCurTimes { get; set; }
+        public string CurrentVer { get; set; } = "";
+        public string UpdatedAt { get; set; } = "";
+    }
+
+
+    private sealed class ZZZOfficialGachaRecordRow
+    {
+        public long Uid { get; set; }
+        public int GachaType { get; set; }
+        public int Sort { get; set; }
+        public int ItemId { get; set; }
+        public string Name { get; set; } = "";
+        public string Icon { get; set; } = "";
+        public string ItemType { get; set; } = "";
+        public string Rarity { get; set; } = "S";
+        public int IsUp { get; set; }
+        public string UpTag { get; set; } = "";
+        public int PullCount { get; set; }
+        public long RecordTime { get; set; }
+        public string Version { get; set; } = "";
     }
 
 

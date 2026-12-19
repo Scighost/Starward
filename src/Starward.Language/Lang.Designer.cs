@@ -2655,6 +2655,60 @@ namespace Starward.Language {
                 return ResourceManager.GetString("GachaLogPage_SyncFromMiyousheAll", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Sync Official Stats (All-Time) 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_SyncOfficialGachaStat {
+            get {
+                return ResourceManager.GetString("GachaLogPage_SyncOfficialGachaStat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Local Records 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_DataSourceLocal {
+            get {
+                return ResourceManager.GetString("GachaLogPage_DataSourceLocal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Official Stats 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_DataSourceOfficial {
+            get {
+                return ResourceManager.GetString("GachaLogPage_DataSourceOfficial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Syncing official stats: {0} 的本地化字符串。
+        /// </summary>
+        public static string ZZZGachaService_SyncOfficialGachaStatProgress {
+            get {
+                return ResourceManager.GetString("ZZZGachaService_SyncOfficialGachaStatProgress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Synced official stats: {0} total pulls ({1} S-Rank records) 的本地化字符串。
+        /// </summary>
+        public static string ZZZGachaService_SyncOfficialGachaStatResult {
+            get {
+                return ResourceManager.GetString("ZZZGachaService_SyncOfficialGachaStatResult", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 No official signal search statistics found for this account 的本地化字符串。
+        /// </summary>
+        public static string ZZZGachaService_OfficialGachaStatEmpty {
+            get {
+                return ResourceManager.GetString("ZZZGachaService_OfficialGachaStatEmpty", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 UIGF v3.0 does not support Miliastra Wonderland Ode 的本地化字符串。

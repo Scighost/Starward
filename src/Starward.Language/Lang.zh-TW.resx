@@ -322,6 +322,24 @@
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
     <value>從米遊社同步全部（實驗性功能）</value>
   </data>
+  <data name="GachaLogPage_SyncOfficialGachaStat" xml:space="preserve">
+    <value>同步官方調頻統計（開服至今）</value>
+  </data>
+  <data name="GachaLogPage_DataSourceLocal" xml:space="preserve">
+    <value>本地逐條記錄</value>
+  </data>
+  <data name="GachaLogPage_DataSourceOfficial" xml:space="preserve">
+    <value>官方調頻統計</value>
+  </data>
+  <data name="ZZZGachaService_SyncOfficialGachaStatProgress" xml:space="preserve">
+    <value>正在同步官方調頻統計：{0}</value>
+  </data>
+  <data name="ZZZGachaService_SyncOfficialGachaStatResult" xml:space="preserve">
+    <value>已同步官方調頻統計：共 {0} 抽（{1} 條 S 級記錄）</value>
+  </data>
+  <data name="ZZZGachaService_OfficialGachaStatEmpty" xml:space="preserve">
+    <value>未取得該帳號的官方調頻統計資料</value>
+  </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>輸入URL</value>
   </data>
