@@ -9173,5 +9173,1007 @@ namespace Starward.Language {
                 return ResourceManager.GetString("ZZZGachaService_ImportSignalSearchRecordsSuccessfully", resourceCulture);
             }
         }
+
+        public static string CloudBackup_AbsolutePath {
+            get {
+                return ResourceManager.GetString("CloudBackup_AbsolutePath", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_AccessKey {
+            get {
+                return ResourceManager.GetString("CloudBackup_AccessKey", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Advanced {
+            get {
+                return ResourceManager.GetString("CloudBackup_Advanced", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_AfterLocal {
+            get {
+                return ResourceManager.GetString("CloudBackup_AfterLocal", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_AllFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_AllFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ArchiveHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_ArchiveHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ArchivePassword {
+            get {
+                return ResourceManager.GetString("CloudBackup_ArchivePassword", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ArchiveSaved {
+            get {
+                return ResourceManager.GetString("CloudBackup_ArchiveSaved", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Automation {
+            get {
+                return ResourceManager.GetString("CloudBackup_Automation", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Back {
+            get {
+                return ResourceManager.GetString("CloudBackup_Back", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_BackupFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_BackupFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Browse {
+            get {
+                return ResourceManager.GetString("CloudBackup_Browse", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Bucket {
+            get {
+                return ResourceManager.GetString("CloudBackup_Bucket", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Busy {
+            get {
+                return ResourceManager.GetString("CloudBackup_Busy", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_BusySave {
+            get {
+                return ResourceManager.GetString("CloudBackup_BusySave", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_CannotDecrypt {
+            get {
+                return ResourceManager.GetString("CloudBackup_CannotDecrypt", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ChooseFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_ChooseFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ClearPassword {
+            get {
+                return ResourceManager.GetString("CloudBackup_ClearPassword", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Close {
+            get {
+                return ResourceManager.GetString("CloudBackup_Close", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Configured {
+            get {
+                return ResourceManager.GetString("CloudBackup_Configured", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Confirm {
+            get {
+                return ResourceManager.GetString("CloudBackup_Confirm", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ConfirmDelete {
+            get {
+                return ResourceManager.GetString("CloudBackup_ConfirmDelete", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ConfirmRestore {
+            get {
+                return ResourceManager.GetString("CloudBackup_ConfirmRestore", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Count {
+            get {
+                return ResourceManager.GetString("CloudBackup_Count", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Custom {
+            get {
+                return ResourceManager.GetString("CloudBackup_Custom", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_CustomSuffix {
+            get {
+                return ResourceManager.GetString("CloudBackup_CustomSuffix", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Daily {
+            get {
+                return ResourceManager.GetString("CloudBackup_Daily", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DailySuffix {
+            get {
+                return ResourceManager.GetString("CloudBackup_DailySuffix", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Days {
+            get {
+                return ResourceManager.GetString("CloudBackup_Days", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DecryptFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_DecryptFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DecryptHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_DecryptHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DecryptPassword {
+            get {
+                return ResourceManager.GetString("CloudBackup_DecryptPassword", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DefaultFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_DefaultFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DeleteFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_DeleteFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DeletePrompt {
+            get {
+                return ResourceManager.GetString("CloudBackup_DeletePrompt", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Deleted {
+            get {
+                return ResourceManager.GetString("CloudBackup_Deleted", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Deleting {
+            get {
+                return ResourceManager.GetString("CloudBackup_Deleting", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Destinations {
+            get {
+                return ResourceManager.GetString("CloudBackup_Destinations", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DetectOneDrive {
+            get {
+                return ResourceManager.GetString("CloudBackup_DetectOneDrive", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Disabled {
+            get {
+                return ResourceManager.GetString("CloudBackup_Disabled", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Download {
+            get {
+                return ResourceManager.GetString("CloudBackup_Download", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DownloadFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_DownloadFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_DownloadNoFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_DownloadNoFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Downloaded {
+            get {
+                return ResourceManager.GetString("CloudBackup_Downloaded", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Downloading {
+            get {
+                return ResourceManager.GetString("CloudBackup_Downloading", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Empty {
+            get {
+                return ResourceManager.GetString("CloudBackup_Empty", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Enabled {
+            get {
+                return ResourceManager.GetString("CloudBackup_Enabled", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Encrypted {
+            get {
+                return ResourceManager.GetString("CloudBackup_Encrypted", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Endpoint {
+            get {
+                return ResourceManager.GetString("CloudBackup_Endpoint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_EndpointHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_EndpointHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_EntryCount {
+            get {
+                return ResourceManager.GetString("CloudBackup_EntryCount", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ExternalFolders {
+            get {
+                return ResourceManager.GetString("CloudBackup_ExternalFolders", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Failure {
+            get {
+                return ResourceManager.GetString("CloudBackup_Failure", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Folder {
+            get {
+                return ResourceManager.GetString("CloudBackup_Folder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_FolderChanged {
+            get {
+                return ResourceManager.GetString("CloudBackup_FolderChanged", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_FolderChannel {
+            get {
+                return ResourceManager.GetString("CloudBackup_FolderChannel", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_FolderExample {
+            get {
+                return ResourceManager.GetString("CloudBackup_FolderExample", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_FolderExamples {
+            get {
+                return ResourceManager.GetString("CloudBackup_FolderExamples", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_GameFolders {
+            get {
+                return ResourceManager.GetString("CloudBackup_GameFolders", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_History {
+            get {
+                return ResourceManager.GetString("CloudBackup_History", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidCredentials {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidCredentials", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidDatabase {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidDatabase", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidEndpoint {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidEndpoint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidName {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidName", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidObjectName {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidObjectName", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidObjectPath {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidObjectPath", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidPath {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidPath", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidRemoteName {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidRemoteName", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_InvalidWebDav {
+            get {
+                return ResourceManager.GetString("CloudBackup_InvalidWebDav", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_LastBackup {
+            get {
+                return ResourceManager.GetString("CloudBackup_LastBackup", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ListFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_ListFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Loading {
+            get {
+                return ResourceManager.GetString("CloudBackup_Loading", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_MissingBucket {
+            get {
+                return ResourceManager.GetString("CloudBackup_MissingBucket", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_MissingKeys {
+            get {
+                return ResourceManager.GetString("CloudBackup_MissingKeys", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_MissingPassword {
+            get {
+                return ResourceManager.GetString("CloudBackup_MissingPassword", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_MultipleDatabases {
+            get {
+                return ResourceManager.GetString("CloudBackup_MultipleDatabases", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_NewerSchema {
+            get {
+                return ResourceManager.GetString("CloudBackup_NewerSchema", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_NoDataFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_NoDataFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_NoDatabase {
+            get {
+                return ResourceManager.GetString("CloudBackup_NoDatabase", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_NotFound {
+            get {
+                return ResourceManager.GetString("CloudBackup_NotFound", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Now {
+            get {
+                return ResourceManager.GetString("CloudBackup_Now", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Off {
+            get {
+                return ResourceManager.GetString("CloudBackup_Off", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_OneDriveFound {
+            get {
+                return ResourceManager.GetString("CloudBackup_OneDriveFound", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_OneDriveMissing {
+            get {
+                return ResourceManager.GetString("CloudBackup_OneDriveMissing", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_OutsideArchive {
+            get {
+                return ResourceManager.GetString("CloudBackup_OutsideArchive", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_OutsideFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_OutsideFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Overlap {
+            get {
+                return ResourceManager.GetString("CloudBackup_Overlap", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_PartialFailure {
+            get {
+                return ResourceManager.GetString("CloudBackup_PartialFailure", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Password {
+            get {
+                return ResourceManager.GetString("CloudBackup_Password", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_PasswordHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_PasswordHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_PathStyle {
+            get {
+                return ResourceManager.GetString("CloudBackup_PathStyle", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Prefix {
+            get {
+                return ResourceManager.GetString("CloudBackup_Prefix", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Refresh {
+            get {
+                return ResourceManager.GetString("CloudBackup_Refresh", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Region {
+            get {
+                return ResourceManager.GetString("CloudBackup_Region", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Restore {
+            get {
+                return ResourceManager.GetString("CloudBackup_Restore", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_RestoreFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_RestoreFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_RestoreNoFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_RestoreNoFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_RestorePrompt {
+            get {
+                return ResourceManager.GetString("CloudBackup_RestorePrompt", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Restoring {
+            get {
+                return ResourceManager.GetString("CloudBackup_Restoring", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Retention {
+            get {
+                return ResourceManager.GetString("CloudBackup_Retention", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Auth {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Auth", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Channel {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Channel", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Delete {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Delete", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Download {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Download", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3FileUpload {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3FileUpload", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Http {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Http", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Https {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Https", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Limit {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Limit", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3List {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3List", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Screenshots {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Screenshots", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Size {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Size", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Test {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Test", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3TestError {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3TestError", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_S3Upload {
+            get {
+                return ResourceManager.GetString("CloudBackup_S3Upload", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Save {
+            get {
+                return ResourceManager.GetString("CloudBackup_Save", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SaveFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_SaveFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Schedule {
+            get {
+                return ResourceManager.GetString("CloudBackup_Schedule", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ScreenshotsIncomplete {
+            get {
+                return ResourceManager.GetString("CloudBackup_ScreenshotsIncomplete", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ScreenshotsSynced {
+            get {
+                return ResourceManager.GetString("CloudBackup_ScreenshotsSynced", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SecretKey {
+            get {
+                return ResourceManager.GetString("CloudBackup_SecretKey", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SecretKeyHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_SecretKeyHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SecretSaved {
+            get {
+                return ResourceManager.GetString("CloudBackup_SecretSaved", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Security {
+            get {
+                return ResourceManager.GetString("CloudBackup_Security", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SelectDestination {
+            get {
+                return ResourceManager.GetString("CloudBackup_SelectDestination", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Settings {
+            get {
+                return ResourceManager.GetString("CloudBackup_Settings", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Subfolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_Subfolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Success {
+            get {
+                return ResourceManager.GetString("CloudBackup_Success", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Summary {
+            get {
+                return ResourceManager.GetString("CloudBackup_Summary", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SyncFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_SyncFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_SyncedFolder {
+            get {
+                return ResourceManager.GetString("CloudBackup_SyncedFolder", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Test {
+            get {
+                return ResourceManager.GetString("CloudBackup_Test", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TestAll {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestAll", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TestFailed {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestFailed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TestFailedDetail {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestFailedDetail", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TestPassed {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestPassed", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Testing {
+            get {
+                return ResourceManager.GetString("CloudBackup_Testing", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TestingAll {
+            get {
+                return ResourceManager.GetString("CloudBackup_TestingAll", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ThreeDays {
+            get {
+                return ResourceManager.GetString("CloudBackup_ThreeDays", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_ThreeDaysSuffix {
+            get {
+                return ResourceManager.GetString("CloudBackup_ThreeDaysSuffix", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_TooLarge {
+            get {
+                return ResourceManager.GetString("CloudBackup_TooLarge", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Traversal {
+            get {
+                return ResourceManager.GetString("CloudBackup_Traversal", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Unencrypted {
+            get {
+                return ResourceManager.GetString("CloudBackup_Unencrypted", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_UnknownTime {
+            get {
+                return ResourceManager.GetString("CloudBackup_UnknownTime", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_UploadScreenshots {
+            get {
+                return ResourceManager.GetString("CloudBackup_UploadScreenshots", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_UploadedScreenshots {
+            get {
+                return ResourceManager.GetString("CloudBackup_UploadedScreenshots", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Username {
+            get {
+                return ResourceManager.GetString("CloudBackup_Username", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_UsernameHint {
+            get {
+                return ResourceManager.GetString("CloudBackup_UsernameHint", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavAddress {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavAddress", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavAuth {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavAuth", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavCreate {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavCreate", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavDelete {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavDelete", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavDownload {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavDownload", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavExample {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavExample", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavExamples {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavExamples", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavFileUpload {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavFileUpload", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavFiles {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavFiles", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavFolderAuth {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavFolderAuth", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavHttp {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavHttp", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavHttps {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavHttps", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavLimit {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavLimit", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavList {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavList", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavSize {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavSize", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavTest {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavTest", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavTestError {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavTestError", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WebDavUpload {
+            get {
+                return ResourceManager.GetString("CloudBackup_WebDavUpload", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_Weekly {
+            get {
+                return ResourceManager.GetString("CloudBackup_Weekly", resourceCulture);
+            }
+        }
+
+        public static string CloudBackup_WeeklySuffix {
+            get {
+                return ResourceManager.GetString("CloudBackup_WeeklySuffix", resourceCulture);
+            }
+        }
     }
 }
