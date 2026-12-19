@@ -491,11 +491,6 @@
                                     Value="{x:Bind VideoBgVolume, Mode=TwoWay}" />
                         </Grid>
 
-                        <!--  游戏运行时暂停背景视频播放  -->
-                        <CheckBox Margin="0,-4,0,-8"
-                                  Content="{x:Bind lang:Lang.GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning, Mode=OneTime}"
-                                  IsChecked="{x:Bind PauseVideoBackgroundWhenGameRunning, Mode=TwoWay}" />
-
                         <!--  错误提示  -->
                         <TextBlock Margin="0,0,0,-12"
                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"

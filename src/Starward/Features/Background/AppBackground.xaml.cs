@@ -452,6 +452,7 @@ public sealed partial class AppBackground : UserControl
     {
         try
         {
+            _isVideoPausedByGame = false;
             if (CurrentGameBackground is null)
             {
                 return;
@@ -470,6 +471,70 @@ public sealed partial class AppBackground : UserControl
             {
                 await SetImageBackgroundAsync(CurrentGameBackground.GameBackground);
             }
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 游戏开始运行时暂停背景视频，效果与点击暂停按钮一致
+    /// </summary>
+    private async Task PauseVideoForGameAsync()
+    {
+        try
+        {
+            if (_isVideoPausedByGame)
+            {
+                return;
+            }
+            if (CurrentGameBackground is null)
+            {
+                return;
+            }
+            if (CurrentGameBackground.GameBackground.Type is not GameBackground.BACKGROUND_TYPE_VIDEO)
+            {
+                return;
+            }
+            if (CurrentGameBackground.Type is not 1)
+            {
+                return;
+            }
+            _isVideoPausedByGame = true;
+            CurrentGameBackground.Type = 0;
+            SaveGameBackgroundSetting();
+            await SetImageBackgroundAsync(CurrentGameBackground.GameBackground);
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 游戏退出后恢复背景视频播放，效果与点击播放按钮一致
+    /// </summary>
+    private async Task ResumeVideoAfterGameAsync()
+    {
+        try
+        {
+            if (!_isVideoPausedByGame)
+            {
+                return;
+            }
+            _isVideoPausedByGame = false;
+            if (CurrentGameBackground is null)
+            {
+                return;
+            }
+            if (CurrentGameBackground.GameBackground.Type is not GameBackground.BACKGROUND_TYPE_VIDEO)
+            {
+                return;
+            }
+            if (CurrentGameBackground.Type is not 0)
+            {
+                return;
+            }
+            CurrentGameBackground.Type = 1;
+            SaveGameBackgroundSetting();
+            await SetVideoBackgroundAsync(CurrentGameBackground.GameBackground);
         }
         catch { }
     }
@@ -667,6 +732,7 @@ public sealed partial class AppBackground : UserControl
             {
                 return;
             }
+            _isVideoPausedByGame = false;
             if (model.Type is 1)
             {
                 await SetVideoBackgroundAsync(model.GameBackground);
@@ -686,6 +752,10 @@ public sealed partial class AppBackground : UserControl
     private bool _isMainWindowHidden;
 
     private bool _isSessionLocked;
+
+    private bool _isGameRunning;
+
+    private bool _isVideoPausedByGame;
 
 
     private void OnMainWindowStateChanged(object _, MainWindowStateChangedMessage message)
@@ -713,12 +783,58 @@ public sealed partial class AppBackground : UserControl
 
     private void RunningGameService_RunningGameCountChanged(int count)
     {
-        DispatcherQueue?.TryEnqueue(RefreshVideoPlaybackState);
+        DispatcherQueue?.TryEnqueue(() =>
+        {
+            try
+            {
+                bool isGameRunning = count > 0;
+                if (_isGameRunning == isGameRunning)
+                {
+                    return;
+                }
+                _isGameRunning = isGameRunning;
+                if (isGameRunning)
+                {
+                    if (AppConfig.PauseVideoBackgroundWhenGameRunning)
+                    {
+                        _ = PauseVideoForGameAsync();
+                    }
+                }
+                else
+                {
+                    _ = ResumeVideoAfterGameAsync();
+                }
+            }
+            catch { }
+        });
     }
 
 
     /// <summary>
-    /// 根据主窗口状态、锁屏状态和游戏运行状态刷新背景视频的播放状态
+    /// 游戏运行时暂停背景视频播放的开关发生变化
+    /// </summary>
+    public void OnPauseVideoBackgroundWhenGameRunningChanged()
+    {
+        try
+        {
+            if (AppConfig.PauseVideoBackgroundWhenGameRunning)
+            {
+                if (RunningGameService.GetRunningGameCount() > 0)
+                {
+                    _ = PauseVideoForGameAsync();
+                }
+            }
+            else
+            {
+                _ = ResumeVideoAfterGameAsync();
+            }
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 根据主窗口状态和锁屏状态刷新背景视频的播放状态
     /// </summary>
     public void RefreshVideoPlaybackState()
     {
@@ -726,7 +842,7 @@ public sealed partial class AppBackground : UserControl
         {
             if (_mediaPlayer is not null)
             {
-                bool shouldPause = _isMainWindowHidden || _isSessionLocked || (AppConfig.PauseVideoBackgroundWhenGameRunning && RunningGameService.GetRunningGameCount() > 0);
+                bool shouldPause = _isMainWindowHidden || _isSessionLocked;
                 if (shouldPause)
                 {
                     _mediaPlayer.Pause();
