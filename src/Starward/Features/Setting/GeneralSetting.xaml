@@ -53,6 +53,12 @@
                              Tag="{x:Bind sfv:MainWindowCloseOption.Exit, Mode=OneTime}" />
             </StackPanel>
 
+            <!--  游戏运行时暂停背景视频播放  -->
+            <ToggleSwitch Margin="0,20,0,0"
+                          IsOn="{x:Bind PauseVideoBackgroundWhenGameRunning, Mode=TwoWay}"
+                          OffContent="{x:Bind lang:Lang.SettingPage_PauseVideoBackgroundWhenGameRunning, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.SettingPage_PauseVideoBackgroundWhenGameRunning, Mode=OneTime}" />
+
             <MenuFlyoutSeparator Margin="0,20,0,0" />
 
             <!--  透明/动画效果  -->

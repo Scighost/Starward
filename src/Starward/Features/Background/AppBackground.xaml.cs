@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Codec;
+using Starward.Features.Overlay;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
 using System;
@@ -49,6 +50,7 @@ public sealed partial class AppBackground : UserControl
         this.InitializeComponent();
         this.Unloaded += AppBackground_Unloaded;
         WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, OnMainWindowStateChanged);
+        RunningGameService.RunningGameCountChanged += RunningGameService_RunningGameCountChanged;
     }
 
 
@@ -57,6 +59,7 @@ public sealed partial class AppBackground : UserControl
     {
         this.Unloaded -= AppBackground_Unloaded;
         CanvasDevice.GetSharedDevice().DeviceLost -= CanvasDevice_DeviceLost;
+        RunningGameService.RunningGameCountChanged -= RunningGameService_RunningGameCountChanged;
         DisposeVideoResource();
         WeakReferenceMessenger.Default.UnregisterAll(this);
     }
@@ -449,6 +452,7 @@ public sealed partial class AppBackground : UserControl
     {
         try
         {
+            _isVideoPausedByGame = false;
             if (CurrentGameBackground is null)
             {
                 return;
@@ -467,6 +471,70 @@ public sealed partial class AppBackground : UserControl
             {
                 await SetImageBackgroundAsync(CurrentGameBackground.GameBackground);
             }
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 游戏开始运行时暂停背景视频，效果与点击暂停按钮一致
+    /// </summary>
+    private async Task PauseVideoForGameAsync()
+    {
+        try
+        {
+            if (_isVideoPausedByGame)
+            {
+                return;
+            }
+            if (CurrentGameBackground is null)
+            {
+                return;
+            }
+            if (CurrentGameBackground.GameBackground.Type is not GameBackground.BACKGROUND_TYPE_VIDEO)
+            {
+                return;
+            }
+            if (CurrentGameBackground.Type is not 1)
+            {
+                return;
+            }
+            _isVideoPausedByGame = true;
+            CurrentGameBackground.Type = 0;
+            SaveGameBackgroundSetting();
+            await SetImageBackgroundAsync(CurrentGameBackground.GameBackground);
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 游戏退出后恢复背景视频播放，效果与点击播放按钮一致
+    /// </summary>
+    private async Task ResumeVideoAfterGameAsync()
+    {
+        try
+        {
+            if (!_isVideoPausedByGame)
+            {
+                return;
+            }
+            _isVideoPausedByGame = false;
+            if (CurrentGameBackground is null)
+            {
+                return;
+            }
+            if (CurrentGameBackground.GameBackground.Type is not GameBackground.BACKGROUND_TYPE_VIDEO)
+            {
+                return;
+            }
+            if (CurrentGameBackground.Type is not 0)
+            {
+                return;
+            }
+            CurrentGameBackground.Type = 1;
+            SaveGameBackgroundSetting();
+            await SetVideoBackgroundAsync(CurrentGameBackground.GameBackground);
         }
         catch { }
     }
@@ -513,6 +581,7 @@ public sealed partial class AppBackground : UserControl
         _mediaPlayer.MediaFailed += MediaPlayer_MediaFailed;
         _mediaPlayer.Play();
         IsVideoPlaying = true;
+        RefreshVideoPlaybackState();
     }
 
 
@@ -663,6 +732,7 @@ public sealed partial class AppBackground : UserControl
             {
                 return;
             }
+            _isVideoPausedByGame = false;
             if (model.Type is 1)
             {
                 await SetVideoBackgroundAsync(model.GameBackground);
@@ -679,20 +749,107 @@ public sealed partial class AppBackground : UserControl
 
 
 
+    private bool _isMainWindowHidden;
+
+    private bool _isSessionLocked;
+
+    private bool _isGameRunning;
+
+    private bool _isVideoPausedByGame;
+
+
     private void OnMainWindowStateChanged(object _, MainWindowStateChangedMessage message)
+    {
+        try
+        {
+            if (message.Activate)
+            {
+                _isMainWindowHidden = false;
+                _isSessionLocked = false;
+            }
+            if (message.Hide)
+            {
+                _isMainWindowHidden = true;
+            }
+            if (message.SessionLock)
+            {
+                _isSessionLocked = true;
+            }
+            RefreshVideoPlaybackState();
+        }
+        catch { }
+    }
+
+
+    private void RunningGameService_RunningGameCountChanged(int count)
+    {
+        DispatcherQueue?.TryEnqueue(() =>
+        {
+            try
+            {
+                bool isGameRunning = count > 0;
+                if (_isGameRunning == isGameRunning)
+                {
+                    return;
+                }
+                _isGameRunning = isGameRunning;
+                if (isGameRunning)
+                {
+                    if (AppConfig.PauseVideoBackgroundWhenGameRunning)
+                    {
+                        _ = PauseVideoForGameAsync();
+                    }
+                }
+                else
+                {
+                    _ = ResumeVideoAfterGameAsync();
+                }
+            }
+            catch { }
+        });
+    }
+
+
+    /// <summary>
+    /// 游戏运行时暂停背景视频播放的开关发生变化
+    /// </summary>
+    public void OnPauseVideoBackgroundWhenGameRunningChanged()
+    {
+        try
+        {
+            if (AppConfig.PauseVideoBackgroundWhenGameRunning)
+            {
+                if (RunningGameService.GetRunningGameCount() > 0)
+                {
+                    _ = PauseVideoForGameAsync();
+                }
+            }
+            else
+            {
+                _ = ResumeVideoAfterGameAsync();
+            }
+        }
+        catch { }
+    }
+
+
+    /// <summary>
+    /// 根据主窗口状态和锁屏状态刷新背景视频的播放状态
+    /// </summary>
+    public void RefreshVideoPlaybackState()
     {
         try
         {
             if (_mediaPlayer is not null)
             {
-                var state = _mediaPlayer.PlaybackSession.PlaybackState;
-                if (message.Activate && state is not MediaPlaybackState.Playing)
-                {
-                    _mediaPlayer.Play();
-                }
-                else if (message.Hide || message.SessionLock)
+                bool shouldPause = _isMainWindowHidden || _isSessionLocked;
+                if (shouldPause)
                 {
                     _mediaPlayer.Pause();
+                }
+                else if (_mediaPlayer.PlaybackSession.PlaybackState is not MediaPlaybackState.Playing)
+                {
+                    _mediaPlayer.Play();
                 }
             }
         }

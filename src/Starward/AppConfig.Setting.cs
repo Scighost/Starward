@@ -112,6 +112,15 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    /// <summary>
+    /// 游戏运行时暂停背景视频播放
+    /// </summary>
+    public static bool PauseVideoBackgroundWhenGameRunning
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
     public static bool AcceptHoyolabToolboxAgreement
     {
         get => GetValue<bool>();

@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Starward.Features.Background;
 using Starward.Features.ViewHost;
 using Starward.GameInstall;
 using System;
@@ -172,6 +173,31 @@ public sealed partial class GeneralSetting : PageBase
         }
         catch { }
     }
+
+
+
+    #endregion
+
+
+
+    #region 背景视频
+
+
+
+    /// <summary>
+    /// 游戏运行时暂停背景视频播放
+    /// </summary>
+    public bool PauseVideoBackgroundWhenGameRunning
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                AppConfig.PauseVideoBackgroundWhenGameRunning = value;
+                AppBackground.Current?.OnPauseVideoBackgroundWhenGameRunningChanged();
+            }
+        }
+    } = AppConfig.PauseVideoBackgroundWhenGameRunning;
 
 
 

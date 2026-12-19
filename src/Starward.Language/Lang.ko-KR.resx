@@ -2881,6 +2881,9 @@
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>게임 버전</value>
   </data>
+  <data name="SettingPage_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>게임 실행 중 배경 동영상 일시정지</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>시작 설정</value>
   </data>

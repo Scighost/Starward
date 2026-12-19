@@ -1,5 +1,6 @@
 using Starward.Core;
 using Starward.Features.GamepadControl;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -27,6 +28,12 @@ internal static class RunningGameService
     private static readonly User32.WinEventProc hookProc;
 
 
+    /// <summary>
+    /// 运行中的游戏数量发生变化
+    /// </summary>
+    public static event Action<int>? RunningGameCountChanged;
+
+
     static RunningGameService()
     {
         _timer.Elapsed += CheckGameExit;
@@ -39,6 +46,7 @@ internal static class RunningGameService
     {
         try
         {
+            bool added = false;
             lock (_runningGameLock)
             {
                 if (_runningGames.FirstOrDefault(x => x.Pid == process.Id) is not RunningGame runningGame)
@@ -47,10 +55,15 @@ internal static class RunningGameService
                     runningGame.WinEventHook = User32.SetWinEventHook(User32.EventConstant.EVENT_SYSTEM_FOREGROUND, User32.EventConstant.EVENT_SYSTEM_FOREGROUND, HINSTANCE.NULL, hookProc, (uint)process.Id, 0, User32.WINEVENT.WINEVENT_OUTOFCONTEXT);
                     _runningGames.Add(runningGame);
                     _latestActiveGame = runningGame;
+                    added = true;
                     Debug.WriteLine($"Added running game: {runningGame.Name} ({runningGame.Pid})");
                 }
                 GamepadController.DisableGamepadGuideButtonForGameBarBecauseOfGameStart();
                 _timer.Start();
+            }
+            if (added)
+            {
+                RunningGameCountChanged?.Invoke(GetRunningGameCount());
             }
         }
         catch { }
@@ -72,6 +85,7 @@ internal static class RunningGameService
 
     private static void CheckGameExit(object? sender, ElapsedEventArgs e)
     {
+        bool removed = false;
         lock (_runningGameLock)
         {
             for (int i = 0; i < _runningGames.Count; i++)
@@ -86,6 +100,7 @@ internal static class RunningGameService
                         _latestActiveGame = null;
                     }
                     i--; // Adjust index after removal
+                    removed = true;
                     Debug.WriteLine($"Running game exited: {runningGame.Name} ({runningGame.Pid})");
                 }
             }
@@ -100,6 +115,10 @@ internal static class RunningGameService
                 });
                 GamepadController.RestoreGamepadGuideButtonForGameBarBecauseOfGameExit();
             }
+        }
+        if (removed)
+        {
+            RunningGameCountChanged?.Invoke(GetRunningGameCount());
         }
     }
 
