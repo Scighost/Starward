@@ -2881,6 +2881,9 @@ Sau khi lấy được dữ liệu, bạn có thể lưu dữ liệu ở bất k
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Phiên bản trò chơi</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Tạm dừng video nền khi trò chơi đang chạy</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Cài đặt khởi động</value>
   </data>

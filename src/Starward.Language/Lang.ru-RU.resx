@@ -2885,6 +2885,9 @@
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Версия игры</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Приостанавливать фоновое видео во время запущенной игры</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Настройки запуска</value>
   </data>

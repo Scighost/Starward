@@ -2881,6 +2881,9 @@ Dopo aver recuperato i dati, puoi salvarli nel database in qualsiasi lingua o es
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Versione del gioco</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Metti in pausa il video di sfondo mentre il gioco è in esecuzione</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Impostazioni di avvio</value>
   </data>

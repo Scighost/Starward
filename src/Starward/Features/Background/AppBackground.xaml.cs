@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Starward.Core.HoYoPlay;
 using Starward.Features.Codec;
+using Starward.Features.Overlay;
 using Starward.Features.ViewHost;
 using Starward.Helpers;
 using System;
@@ -49,6 +50,7 @@ public sealed partial class AppBackground : UserControl
         this.InitializeComponent();
         this.Unloaded += AppBackground_Unloaded;
         WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, OnMainWindowStateChanged);
+        RunningGameService.RunningGameCountChanged += RunningGameService_RunningGameCountChanged;
     }
 
 
@@ -57,6 +59,7 @@ public sealed partial class AppBackground : UserControl
     {
         this.Unloaded -= AppBackground_Unloaded;
         CanvasDevice.GetSharedDevice().DeviceLost -= CanvasDevice_DeviceLost;
+        RunningGameService.RunningGameCountChanged -= RunningGameService_RunningGameCountChanged;
         DisposeVideoResource();
         WeakReferenceMessenger.Default.UnregisterAll(this);
     }
@@ -513,6 +516,7 @@ public sealed partial class AppBackground : UserControl
         _mediaPlayer.MediaFailed += MediaPlayer_MediaFailed;
         _mediaPlayer.Play();
         IsVideoPlaying = true;
+        RefreshVideoPlaybackState();
     }
 
 
@@ -679,20 +683,57 @@ public sealed partial class AppBackground : UserControl
 
 
 
+    private bool _isMainWindowHidden;
+
+    private bool _isSessionLocked;
+
+
     private void OnMainWindowStateChanged(object _, MainWindowStateChangedMessage message)
+    {
+        try
+        {
+            if (message.Activate)
+            {
+                _isMainWindowHidden = false;
+                _isSessionLocked = false;
+            }
+            if (message.Hide)
+            {
+                _isMainWindowHidden = true;
+            }
+            if (message.SessionLock)
+            {
+                _isSessionLocked = true;
+            }
+            RefreshVideoPlaybackState();
+        }
+        catch { }
+    }
+
+
+    private void RunningGameService_RunningGameCountChanged(int count)
+    {
+        DispatcherQueue?.TryEnqueue(RefreshVideoPlaybackState);
+    }
+
+
+    /// <summary>
+    /// 根据主窗口状态、锁屏状态和游戏运行状态刷新背景视频的播放状态
+    /// </summary>
+    public void RefreshVideoPlaybackState()
     {
         try
         {
             if (_mediaPlayer is not null)
             {
-                var state = _mediaPlayer.PlaybackSession.PlaybackState;
-                if (message.Activate && state is not MediaPlaybackState.Playing)
-                {
-                    _mediaPlayer.Play();
-                }
-                else if (message.Hide || message.SessionLock)
+                bool shouldPause = _isMainWindowHidden || _isSessionLocked || (AppConfig.PauseVideoBackgroundWhenGameRunning && RunningGameService.GetRunningGameCount() > 0);
+                if (shouldPause)
                 {
                     _mediaPlayer.Pause();
+                }
+                else if (_mediaPlayer.PlaybackSession.PlaybackState is not MediaPlaybackState.Playing)
+                {
+                    _mediaPlayer.Play();
                 }
             }
         }

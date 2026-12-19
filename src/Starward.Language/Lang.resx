@@ -2881,6 +2881,9 @@ After retrieving the data, you can save it to the database in any language or ex
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Game Version</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Pause background video while the game is running</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Startup Setting</value>
   </data>

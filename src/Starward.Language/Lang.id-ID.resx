@@ -2881,6 +2881,9 @@ Setelah data diambil, kamu dapat menyimpannya ke basis data dalam bahasa apa pun
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Versi Game</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Jeda pemutaran video latar belakang saat game sedang berjalan</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Pengaturan Peluncuran</value>
   </data>

@@ -3089,6 +3089,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Pause background video while the game is running 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Relocate Game 的本地化字符串。
         /// </summary>
         public static string GameLauncherSettingDialog_RelocateGame {

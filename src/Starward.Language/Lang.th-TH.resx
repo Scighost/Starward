@@ -2875,6 +2875,9 @@
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>เวอร์ชันเกม</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>หยุดชั่วคราวการเล่นวิดีโอพื้นหลังขณะเกมกำลังทำงาน</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>ตั้งค่าการเริ่มต้น</value>
   </data>

@@ -2881,6 +2881,9 @@
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>游戏版本</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>游戏运行时暂停背景视频播放</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>启动设置</value>
   </data>

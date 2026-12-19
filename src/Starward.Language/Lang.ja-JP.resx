@@ -2880,6 +2880,9 @@
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>ゲームバージョン</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>ゲーム実行中は背景動画を一時停止する</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>起動設定</value>
   </data>

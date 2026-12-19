@@ -2879,6 +2879,9 @@ Nach dem Abrufen der Daten können Sie diese in einer beliebigen Sprache in der 
   <data name="InstallGameDialog_GameVersion" xml:space="preserve">
     <value>Spielversion</value>
   </data>
+  <data name="GameLauncherSettingDialog_PauseVideoBackgroundWhenGameRunning" xml:space="preserve">
+    <value>Hintergrundvideo pausieren, während das Spiel läuft</value>
+  </data>
   <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
     <value>Starteinstellung</value>
   </data>
