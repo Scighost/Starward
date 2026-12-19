@@ -2684,6 +2684,15 @@ namespace Starward.Language {
         }
 
         /// <summary>
+        ///   查找类似 Merged View 的本地化字符串。
+        /// </summary>
+        public static string GachaLogPage_DataSourceMerged {
+            get {
+                return ResourceManager.GetString("GachaLogPage_DataSourceMerged", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Syncing official stats: {0} 的本地化字符串。
         /// </summary>
         public static string ZZZGachaService_SyncOfficialGachaStatProgress {

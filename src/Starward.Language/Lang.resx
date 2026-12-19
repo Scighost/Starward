@@ -331,6 +331,9 @@ closing the program during decompression will cause game file corruption.</value
   <data name="GachaLogPage_DataSourceOfficial" xml:space="preserve">
     <value>Official Stats</value>
   </data>
+  <data name="GachaLogPage_DataSourceMerged" xml:space="preserve">
+    <value>Merged View</value>
+  </data>
   <data name="ZZZGachaService_SyncOfficialGachaStatProgress" xml:space="preserve">
     <value>Syncing official stats: {0}</value>
   </data>

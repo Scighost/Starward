@@ -400,9 +400,12 @@ public sealed partial class GachaLogPage : PageBase
                     {
                         SetDataSourceIndexSilently(1);
                     }
-                    (gachaTypeStats, GachaItemStats) = SelectedGachaDataSourceIndex == 1 && hasOfficial
-                        ? zzzService.GetOfficialGachaTypeStats(uid.Value)
-                        : _gachaLogService.GetGachaTypeStats(uid.Value);
+                    (gachaTypeStats, GachaItemStats) = SelectedGachaDataSourceIndex switch
+                    {
+                        1 when hasOfficial => zzzService.GetOfficialGachaTypeStats(uid.Value),
+                        2 when hasOfficial && hasLocal => zzzService.GetMergedGachaTypeStats(uid.Value),
+                        _ => _gachaLogService.GetGachaTypeStats(uid.Value),
+                    };
                 }
                 else
                 {
@@ -719,7 +722,7 @@ public sealed partial class GachaLogPage : PageBase
             infoBar.ActionButton = null;
             if (isOfficialStat && zzzGachaService.HasOfficialGachaStat(uid))
             {
-                SetDataSourceIndexSilently(1);
+                SetDataSourceIndexSilently(zzzGachaService.HasLocalGachaLog(uid) ? 2 : 1);
             }
             else if (!isOfficialStat)
             {

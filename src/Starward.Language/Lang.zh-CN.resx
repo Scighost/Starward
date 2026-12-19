@@ -331,6 +331,9 @@
   <data name="GachaLogPage_DataSourceOfficial" xml:space="preserve">
     <value>官方调频统计</value>
   </data>
+  <data name="GachaLogPage_DataSourceMerged" xml:space="preserve">
+    <value>合并显示</value>
+  </data>
   <data name="ZZZGachaService_SyncOfficialGachaStatProgress" xml:space="preserve">
     <value>正在同步官方调频统计：{0}</value>
   </data>

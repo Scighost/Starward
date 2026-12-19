@@ -43,6 +43,7 @@
                       Visibility="Collapsed">
                 <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceLocal, Mode=OneTime}" />
                 <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceOfficial, Mode=OneTime}" />
+                <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceMerged, Mode=OneTime}" />
             </ComboBox>
             <!--  Uid List  -->
             <ComboBox Name="ComboBox_Uid"

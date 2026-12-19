@@ -574,6 +574,149 @@ internal class ZZZGachaService : GachaLogService
     }
 
 
+    /// <summary>
+    /// 仅在显示层合并本地逐条记录与官方调频统计，不修改任何数据库表。
+    /// - 总抽数、S 级历史与 UP 统计优先采用官方全量统计，并补齐官方快照之后本地新增的 S 级记录；
+    /// - A/B 级统计、保底与概率保留本地逐条记录口径，避免被官方全量抽数稀释。
+    /// </summary>
+    public (List<GachaTypeStats> GachaStats, List<GachaLogItemEx> ItemStats) GetMergedGachaTypeStats(long uid)
+    {
+        var (localStatsList, localGroupStats) = GetGachaTypeStats(uid);
+        var (officialStatsList, officialGroupStats) = GetOfficialGachaTypeStats(uid);
+
+        if (officialStatsList.Count == 0)
+        {
+            return (localStatsList, localGroupStats);
+        }
+        if (localStatsList.Count == 0)
+        {
+            return (officialStatsList, officialGroupStats);
+        }
+
+        var localMap = localStatsList.ToDictionary(x => x.GachaType);
+        var officialMap = officialStatsList.ToDictionary(x => x.GachaType);
+        var mergedStatsList = new List<GachaTypeStats>();
+        var mergedSItemsForGroup = new List<GachaLogItemEx>();
+
+        foreach (IGachaType type in QueryGachaTypes)
+        {
+            localMap.TryGetValue(type.Value, out var local);
+            officialMap.TryGetValue(type.Value, out var official);
+
+            if (official is null && local is null)
+            {
+                continue;
+            }
+            if (official is null)
+            {
+                mergedStatsList.Add(local!);
+                mergedSItemsForGroup.AddRange((local!.List_5 ?? new List<GachaLogItemEx>()).Where(x => x.ItemId > 0));
+                continue;
+            }
+            if (local is null)
+            {
+                mergedStatsList.Add(official);
+                mergedSItemsForGroup.AddRange((official.List_5 ?? new List<GachaLogItemEx>()).Where(x => x.ItemId > 0));
+                continue;
+            }
+
+            var officialS = (official.List_5 ?? new List<GachaLogItemEx>()).Where(x => x.ItemId > 0).ToList();
+            var localS = (local.List_5 ?? new List<GachaLogItemEx>()).Where(x => x.ItemId > 0).ToList();
+            bool hasNoUp = GachaNoUp.Dictionary.TryGetValue($"{CurrentGameBiz}{type.Value}", out _);
+
+            DateTime? officialLatestSTime = officialS.Count > 0 ? officialS.Max(x => x.Time) : null;
+            var newerLocalS = new List<GachaLogItemEx>();
+            foreach (var item in localS)
+            {
+                bool alreadyInOfficial = officialS.Any(o =>
+                    o.ItemId == item.ItemId && Math.Abs((o.Time - item.Time).TotalSeconds) <= 2);
+                if (!alreadyInOfficial && (officialLatestSTime is null || item.Time > officialLatestSTime.Value))
+                {
+                    newerLocalS.Add(item);
+                }
+            }
+
+            var combinedS = newerLocalS
+                .Concat(officialS)
+                .OrderByDescending(x => x.Time)
+                .ThenByDescending(x => x.Id)
+                .ToList();
+
+            int totalCount = official.Count;
+            int sCount = official.Count_5 + newerLocalS.Count;
+            int upCount = hasNoUp
+                ? official.Count_5_Up + newerLocalS.Count(x => x.IsUp)
+                : 0;
+            int pity5 = newerLocalS.Count > 0 ? local.Pity_5 : official.Pity_5;
+            if (newerLocalS.Count > 0)
+            {
+                int addedPulls = newerLocalS.Sum(x => x.Pity) + Math.Max(0, local.Pity_5 - official.Pity_5);
+                if (addedPulls > 0)
+                {
+                    totalCount += addedPulls;
+                }
+            }
+            int settledPulls = Math.Max(0, totalCount - pity5);
+            DateTime startTime = official.StartTime < local.StartTime ? official.StartTime : local.StartTime;
+            DateTime endTime = official.EndTime > local.EndTime ? official.EndTime : local.EndTime;
+
+            var merged = new GachaTypeStats
+            {
+                GachaType = type.Value,
+                GachaTypeText = type.ToLocalization(),
+                Count = totalCount,
+                Count_5 = sCount,
+                Count_5_Up = upCount,
+                Ratio_5 = totalCount > 0 ? (double)sCount / totalCount : 0,
+                // A/B 级数据仅存在于本地逐条记录中，保留本地口径的概率与保底
+                Count_4 = local.Count_4,
+                Count_3 = local.Count_3,
+                Ratio_4 = local.Ratio_4,
+                Ratio_3 = local.Ratio_3,
+                Pity_4 = local.Pity_4,
+                List_4 = local.List_4 ?? new List<GachaLogItemEx>(),
+                Pity_5 = pity5,
+                Average_5 = sCount > 0 ? (double)settledPulls / sCount : 0,
+                Average_5_Up = upCount > 0 ? (double)settledPulls / upCount : 0,
+                StartTime = startTime,
+                EndTime = endTime,
+                List_5 = combinedS,
+            };
+
+            merged.List_5.Insert(0, new GachaLogItemEx
+            {
+                Name = Lang.GachaStatsCard_Pity,
+                Pity = merged.Pity_5,
+                Time = endTime,
+                HasUpItem = hasNoUp,
+            });
+
+            mergedStatsList.Add(merged);
+            mergedSItemsForGroup.AddRange(combinedS);
+        }
+
+        var mergedGroupS = mergedSItemsForGroup
+            .GroupBy(x => x.ItemId)
+            .Select(g =>
+            {
+                var first = g.First();
+                first.ItemCount = g.Count();
+                return first;
+            });
+
+        var localNonSGroup = localGroupStats.Where(x => x.RankType < 4);
+
+        var mergedGroupStats = mergedGroupS
+            .Concat(localNonSGroup)
+            .OrderByDescending(x => x.RankType)
+            .ThenByDescending(x => x.ItemCount)
+            .ThenByDescending(x => x.Time)
+            .ToList();
+
+        return (mergedStatsList, mergedGroupStats);
+    }
+
+
     public override (List<GachaTypeStats> GachaStats, List<GachaLogItemEx> ItemStats) GetGachaTypeStats(long uid)
     {
         var statsList = new List<GachaTypeStats>();
