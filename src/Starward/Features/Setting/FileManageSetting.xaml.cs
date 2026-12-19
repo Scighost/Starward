@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
 using SharpSevenZip;
 using Starward.Features.Database;
+using Starward.Features.Database.CloudBackup;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -20,6 +21,7 @@ public sealed partial class FileManageSetting : PageBase
 {
 
     private readonly ILogger<FileManageSetting> _logger = AppConfig.GetLogger<FileManageSetting>();
+    private readonly CloudBackupService _cloudBackupService = AppConfig.GetService<CloudBackupService>();
 
 
     public FileManageSetting()
@@ -32,6 +34,7 @@ public sealed partial class FileManageSetting : PageBase
     protected override void OnLoaded()
     {
         GetLastBackupTime();
+        RefreshCloudBackupStatus();
         _ = UpdateCacheSizeAsync();
     }
 
@@ -129,6 +132,7 @@ public sealed partial class FileManageSetting : PageBase
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary)
             {
+                _cloudBackupService.ClearAllCredentialsAndConfig();
                 AppConfig.DeleteAllSettings();
                 AppInstance.GetCurrent().UnregisterKey();
                 Process.Start(AppConfig.StarwardExecutePath);
@@ -187,22 +191,105 @@ public sealed partial class FileManageSetting : PageBase
                 var folder = Path.Combine(AppConfig.UserDataFolder, "DatabaseBackup");
                 Directory.CreateDirectory(folder);
                 DateTime time = DateTime.Now;
+                string archive = Path.Combine(folder, $"StarwardDatabase_{time:yyyyMMdd_HHmmss}.7z");
                 await Task.Run(() =>
                 {
-                    string file = Path.Combine(folder, $"StarwardDatabase_{time:yyyyMMdd_HHmmss}.db");
-                    string archive = Path.ChangeExtension(file, ".7z");
+                    string file = Path.ChangeExtension(archive, ".db");
                     DatabaseService.BackupDatabase(file);
                     new SharpSevenZipCompressor().CompressFiles(archive, file);
                     DatabaseService.SetValue("LastBackupDatabase", Path.GetFileName(archive), time);
                     File.Delete(file);
                 });
                 LastDatabaseBackupTime = $"{Lang.SettingPage_LastBackup}  {time:yyyy-MM-dd HH:mm:ss}";
+                if (_cloudBackupService.IsConfigured(out var cloudSettings) && cloudSettings.AutoBackupOnLocalBackup)
+                {
+                    try
+                    {
+                        await _cloudBackupService.AutoSyncAfterLocalBackupAsync(archive);
+                        RefreshCloudBackupStatus();
+                    }
+                    catch (Exception cloudEx)
+                    {
+                        _logger.LogWarning(cloudEx, "Auto cloud backup failed after local backup");
+                        LastCloudBackupStatus = string.Format(Lang.CloudBackup_SyncFailed, cloudEx.Message);
+                    }
+                }
             }
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Backup database");
             LastDatabaseBackupTime = ex.Message;
+        }
+    }
+
+
+    public bool IsCloudBackupEnabled { get; set => SetProperty(ref field, value); }
+
+    public string? LastCloudBackupStatus { get; set => SetProperty(ref field, value); }
+
+    private void RefreshCloudBackupStatus()
+    {
+        var settings = _cloudBackupService.LoadSettings();
+        var enabledProviders = settings.GetEnabledProviders();
+        IsCloudBackupEnabled = enabledProviders.Count > 0;
+        if (!IsCloudBackupEnabled)
+        {
+            LastCloudBackupStatus = null;
+            return;
+        }
+        string providerName = string.Join(" + ", enabledProviders.Select(CloudBackupService.GetProviderDisplayName));
+        string scheduleSuffix = settings.AutoBackupSchedule switch
+        {
+            CloudBackupSchedule.Daily => Lang.CloudBackup_DailySuffix,
+            CloudBackupSchedule.EveryThreeDays => Lang.CloudBackup_ThreeDaysSuffix,
+            CloudBackupSchedule.Weekly => Lang.CloudBackup_WeeklySuffix,
+            CloudBackupSchedule.CustomDays => string.Format(Lang.CloudBackup_CustomSuffix, Math.Clamp(settings.CustomScheduleDays, 1, 365)),
+            _ => string.Empty,
+        };
+        if (settings.LastBackupTimeUtc is { } lastUtc)
+        {
+            string screenshotSuffix = settings.SyncScreenshots && settings.LastScreenshotSyncTimeUtc is not null
+                ? (settings.LastScreenshotUploadedCount > 0 ? string.Format(Lang.CloudBackup_UploadedScreenshots, settings.LastScreenshotUploadedCount) : Lang.CloudBackup_ScreenshotsSynced)
+                : string.Empty;
+            LastCloudBackupStatus = string.Format(Lang.CloudBackup_LastBackup, providerName, lastUtc.ToLocalTime(), screenshotSuffix, scheduleSuffix);
+        }
+        else
+        {
+            LastCloudBackupStatus = string.Format(Lang.CloudBackup_Configured, providerName, scheduleSuffix);
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenCloudBackupSettingAsync()
+    {
+        try
+        {
+            var dialog = new CloudBackupSettingDialog(_cloudBackupService)
+            {
+                XamlRoot = this.XamlRoot,
+            };
+            await dialog.ShowAsync();
+            RefreshCloudBackupStatus();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Open cloud backup setting");
+        }
+    }
+
+    [RelayCommand]
+    private async Task CloudBackupNowAsync()
+    {
+        try
+        {
+            await _cloudBackupService.BackupNowAsync();
+            RefreshCloudBackupStatus();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Cloud backup now");
+            LastCloudBackupStatus = string.Format(Lang.CloudBackup_BackupFailed, ex.Message);
         }
     }
 

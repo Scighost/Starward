@@ -3,6 +3,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Database;
+using Starward.Features.Database.CloudBackup;
 using Starward.Features.GamepadControl;
 using Starward.Features.Passport;
 using Starward.Features.ViewHost;
@@ -110,6 +111,8 @@ public partial class App : Application
             m_MainWindow = new MainWindow();
             m_MainWindow.Activate();
         }
+
+        try { AppConfig.GetService<CloudBackupService>().ScheduleStartupAutoBackupCheck(); } catch { }
     }
 
 

@@ -3187,4 +3187,505 @@ After retrieving the data, you can save it to the database in any language or ex
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Merge completed</value>
   </data>
+  <data name="CloudBackup_AbsolutePath" xml:space="preserve">
+    <value>Absolute paths are not allowed in backups: {0}</value>
+  </data>
+  <data name="CloudBackup_AccessKey" xml:space="preserve">
+    <value>Access key ID</value>
+  </data>
+  <data name="CloudBackup_Advanced" xml:space="preserve">
+    <value>Encryption and retention</value>
+  </data>
+  <data name="CloudBackup_AfterLocal" xml:space="preserve">
+    <value>Upload to enabled destinations after a manual database backup</value>
+  </data>
+  <data name="CloudBackup_AllFailed" xml:space="preserve">
+    <value>Cloud backup failed: </value>
+  </data>
+  <data name="CloudBackup_ArchiveHint" xml:space="preserve">
+    <value>Leave blank for unencrypted backups or enter a password to enable AES-256.</value>
+  </data>
+  <data name="CloudBackup_ArchivePassword" xml:space="preserve">
+    <value>Archive password (optional, 7z AES-256)</value>
+  </data>
+  <data name="CloudBackup_ArchiveSaved" xml:space="preserve">
+    <value>Leave blank to keep the saved archive password</value>
+  </data>
+  <data name="CloudBackup_Automation" xml:space="preserve">
+    <value>Automation and screenshots</value>
+  </data>
+  <data name="CloudBackup_Back" xml:space="preserve">
+    <value>← Back to settings</value>
+  </data>
+  <data name="CloudBackup_BackupFailed" xml:space="preserve">
+    <value>Cloud backup failed: {0}</value>
+  </data>
+  <data name="CloudBackup_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="CloudBackup_Bucket" xml:space="preserve">
+    <value>Bucket name</value>
+  </data>
+  <data name="CloudBackup_Busy" xml:space="preserve">
+    <value>A backup or restore is in progress. Try again later.</value>
+  </data>
+  <data name="CloudBackup_BusySave" xml:space="preserve">
+    <value>A backup or restore is in progress. Save your settings later.</value>
+  </data>
+  <data name="CloudBackup_CannotDecrypt" xml:space="preserve">
+    <value>Windows DPAPI could not decrypt the local backup credentials.</value>
+  </data>
+  <data name="CloudBackup_ChooseFolder" xml:space="preserve">
+    <value>Select a local or synced folder first.</value>
+  </data>
+  <data name="CloudBackup_ClearPassword" xml:space="preserve">
+    <value>Remove the saved archive password</value>
+  </data>
+  <data name="CloudBackup_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CloudBackup_Configured" xml:space="preserve">
+    <value>{0} configured · No backups yet{1}</value>
+  </data>
+  <data name="CloudBackup_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="CloudBackup_ConfirmDelete" xml:space="preserve">
+    <value>Confirm deletion</value>
+  </data>
+  <data name="CloudBackup_ConfirmRestore" xml:space="preserve">
+    <value>Restore and restart</value>
+  </data>
+  <data name="CloudBackup_Count" xml:space="preserve">
+    <value>{0} backups, newest first ({1})</value>
+  </data>
+  <data name="CloudBackup_Custom" xml:space="preserve">
+    <value>Custom interval…</value>
+  </data>
+  <data name="CloudBackup_CustomSuffix" xml:space="preserve">
+    <value> · Backup interval in days: {0}</value>
+  </data>
+  <data name="CloudBackup_Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="CloudBackup_DailySuffix" xml:space="preserve">
+    <value> · Daily backup</value>
+  </data>
+  <data name="CloudBackup_Days" xml:space="preserve">
+    <value>Interval in days</value>
+  </data>
+  <data name="CloudBackup_DecryptFailed" xml:space="preserve">
+    <value>Windows DPAPI could not decrypt the backup credentials ({0}). Backup stopped to avoid an unencrypted upload. Save your passwords again in Cloud backup settings.</value>
+  </data>
+  <data name="CloudBackup_DecryptHint" xml:space="preserve">
+    <value>Leave blank to use the saved password</value>
+  </data>
+  <data name="CloudBackup_DecryptPassword" xml:space="preserve">
+    <value>Archive password (enter if not saved locally)</value>
+  </data>
+  <data name="CloudBackup_DefaultFolder" xml:space="preserve">
+    <value>Default screenshot folder</value>
+  </data>
+  <data name="CloudBackup_DeleteFailed" xml:space="preserve">
+    <value>Deletion failed: {0}</value>
+  </data>
+  <data name="CloudBackup_DeletePrompt" xml:space="preserve">
+    <value>Permanently delete {0} from this destination?</value>
+  </data>
+  <data name="CloudBackup_Deleted" xml:space="preserve">
+    <value>Deleted {0}.</value>
+  </data>
+  <data name="CloudBackup_Deleting" xml:space="preserve">
+    <value>Deleting {0}…</value>
+  </data>
+  <data name="CloudBackup_Destinations" xml:space="preserve">
+    <value>Backup destinations (select one or more)</value>
+  </data>
+  <data name="CloudBackup_DetectOneDrive" xml:space="preserve">
+    <value>Find OneDrive</value>
+  </data>
+  <data name="CloudBackup_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="CloudBackup_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="CloudBackup_DownloadFailed" xml:space="preserve">
+    <value>Download failed: {0}</value>
+  </data>
+  <data name="CloudBackup_DownloadNoFolder" xml:space="preserve">
+    <value>Set a user data folder before downloading a backup.</value>
+  </data>
+  <data name="CloudBackup_Downloaded" xml:space="preserve">
+    <value>Downloaded to {0}</value>
+  </data>
+  <data name="CloudBackup_Downloading" xml:space="preserve">
+    <value>Downloading {0}…</value>
+  </data>
+  <data name="CloudBackup_Empty" xml:space="preserve">
+    <value>No Starward database backups (StarwardDatabase_*.7z) found in {0}.</value>
+  </data>
+  <data name="CloudBackup_Enabled" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CloudBackup_Encrypted" xml:space="preserve">
+    <value>AES-256 enabled</value>
+  </data>
+  <data name="CloudBackup_Endpoint" xml:space="preserve">
+    <value>S3 endpoint</value>
+  </data>
+  <data name="CloudBackup_EndpointHint" xml:space="preserve">
+    <value>e.g. https://&lt;account&gt;.r2.cloudflarestorage.com</value>
+  </data>
+  <data name="CloudBackup_EntryCount" xml:space="preserve">
+    <value>Cannot extract the archive. Invalid entry count: {0}.</value>
+  </data>
+  <data name="CloudBackup_ExternalFolders" xml:space="preserve">
+    <value>Custom folders</value>
+  </data>
+  <data name="CloudBackup_Failure" xml:space="preserve">
+    <value>{0}: failed ({1})</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>Local or synced folder</value>
+  </data>
+  <data name="CloudBackup_FolderChanged" xml:space="preserve">
+    <value>The user data folder changed. Try again.</value>
+  </data>
+  <data name="CloudBackup_FolderChannel" xml:space="preserve">
+    <value>Local or synced folder</value>
+  </data>
+  <data name="CloudBackup_FolderExample" xml:space="preserve">
+    <value>e.g. C:\Users\&lt;username&gt;\OneDrive\StarwardBackup</value>
+  </data>
+  <data name="CloudBackup_FolderExamples" xml:space="preserve">
+    <value>OneDrive, Dropbox or a network share</value>
+  </data>
+  <data name="CloudBackup_GameFolders" xml:space="preserve">
+    <value>In-game screenshot folders</value>
+  </data>
+  <data name="CloudBackup_History" xml:space="preserve">
+    <value>Backups and restore</value>
+  </data>
+  <data name="CloudBackup_InvalidCredentials" xml:space="preserve">
+    <value>Local backup credentials are empty or damaged. Save your passwords again in Cloud backup settings.</value>
+  </data>
+  <data name="CloudBackup_InvalidDatabase" xml:space="preserve">
+    <value>The backup failed the Starward schema or SQLite integrity check.</value>
+  </data>
+  <data name="CloudBackup_InvalidEndpoint" xml:space="preserve">
+    <value>Enter a valid S3 endpoint, such as https://s3.amazonaws.com or an R2, MinIO or OSS endpoint.</value>
+  </data>
+  <data name="CloudBackup_InvalidName" xml:space="preserve">
+    <value>Invalid backup file name: {0}</value>
+  </data>
+  <data name="CloudBackup_InvalidObjectName" xml:space="preserve">
+    <value>Invalid object name: {0}</value>
+  </data>
+  <data name="CloudBackup_InvalidObjectPath" xml:space="preserve">
+    <value>Invalid relative object path: {0}</value>
+  </data>
+  <data name="CloudBackup_InvalidPath" xml:space="preserve">
+    <value>Invalid relative path: {0}</value>
+  </data>
+  <data name="CloudBackup_InvalidRemoteName" xml:space="preserve">
+    <value>Invalid remote backup name: {0}</value>
+  </data>
+  <data name="CloudBackup_InvalidWebDav" xml:space="preserve">
+    <value>Enter a valid WebDAV address, such as https://dav.jianguoyun.com/dav/.</value>
+  </data>
+  <data name="CloudBackup_LastBackup" xml:space="preserve">
+    <value>{0} · Last backup: {1:g}{2}{3}</value>
+  </data>
+  <data name="CloudBackup_ListFailed" xml:space="preserve">
+    <value>Could not list backups from {0}: {1}</value>
+  </data>
+  <data name="CloudBackup_Loading" xml:space="preserve">
+    <value>Loading backups from {0}…</value>
+  </data>
+  <data name="CloudBackup_MissingBucket" xml:space="preserve">
+    <value>Enter an S3 bucket name.</value>
+  </data>
+  <data name="CloudBackup_MissingKeys" xml:space="preserve">
+    <value>Enter the S3 access key ID and secret access key.</value>
+  </data>
+  <data name="CloudBackup_MissingPassword" xml:space="preserve">
+    <value>Encryption is enabled but no password is available. Backup stopped to avoid an unencrypted upload. Set or explicitly remove the archive password in Cloud backup settings.</value>
+  </data>
+  <data name="CloudBackup_MultipleDatabases" xml:space="preserve">
+    <value>The backup contains multiple databases. Restore cannot continue.</value>
+  </data>
+  <data name="CloudBackup_NewerSchema" xml:space="preserve">
+    <value>This backup uses a newer database version. Update Starward first.</value>
+  </data>
+  <data name="CloudBackup_NoDataFolder" xml:space="preserve">
+    <value>The user data folder has not been initialized.</value>
+  </data>
+  <data name="CloudBackup_NoDatabase" xml:space="preserve">
+    <value>No SQLite database found. For an encrypted archive, check the password.</value>
+  </data>
+  <data name="CloudBackup_NotFound" xml:space="preserve">
+    <value>The requested backup was not found.</value>
+  </data>
+  <data name="CloudBackup_Now" xml:space="preserve">
+    <value>Back up now</value>
+  </data>
+  <data name="CloudBackup_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="CloudBackup_OneDriveFound" xml:space="preserve">
+    <value>OneDrive folder detected: {0}</value>
+  </data>
+  <data name="CloudBackup_OneDriveMissing" xml:space="preserve">
+    <value>OneDrive was not detected. Select a folder manually.</value>
+  </data>
+  <data name="CloudBackup_OutsideArchive" xml:space="preserve">
+    <value>Archive entry outside the extraction folder: {0}</value>
+  </data>
+  <data name="CloudBackup_OutsideFolder" xml:space="preserve">
+    <value>Destination outside the allowed folder: {0}</value>
+  </data>
+  <data name="CloudBackup_Overlap" xml:space="preserve">
+    <value>The synced folder must not overlap with the local database backup folder.</value>
+  </data>
+  <data name="CloudBackup_PartialFailure" xml:space="preserve">
+    <value>Some backup destinations failed: </value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>Password or app password</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>An app password is recommended</value>
+  </data>
+  <data name="CloudBackup_PathStyle" xml:space="preserve">
+    <value>Use path-style addressing (recommended for MinIO, R2 and self-hosted S3)</value>
+  </data>
+  <data name="CloudBackup_Prefix" xml:space="preserve">
+    <value>Object key prefix (optional)</value>
+  </data>
+  <data name="CloudBackup_Refresh" xml:space="preserve">
+    <value>Refresh list</value>
+  </data>
+  <data name="CloudBackup_Region" xml:space="preserve">
+    <value>Region</value>
+  </data>
+  <data name="CloudBackup_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="CloudBackup_RestoreFailed" xml:space="preserve">
+    <value>Restore failed: {0}</value>
+  </data>
+  <data name="CloudBackup_RestoreNoFolder" xml:space="preserve">
+    <value>The user data folder does not exist. Restore cannot continue.</value>
+  </data>
+  <data name="CloudBackup_RestorePrompt" xml:space="preserve">
+    <value>Replace the local database with {0}? A recovery copy will be saved to DatabaseBackup\StarwardDatabase_BeforeRestore_*.7z first. Local screenshots will not change. Starward will restart after restoration.</value>
+  </data>
+  <data name="CloudBackup_Restoring" xml:space="preserve">
+    <value>Downloading and verifying {0}. Starward will restart after restoration.</value>
+  </data>
+  <data name="CloudBackup_Retention" xml:space="preserve">
+    <value>Backups per destination (oldest backups are removed first)</value>
+  </data>
+  <data name="CloudBackup_S3Auth" xml:space="preserve">
+    <value>S3 authentication failed (HTTP {0}). Check the keys, region and bucket permissions.</value>
+  </data>
+  <data name="CloudBackup_S3Channel" xml:space="preserve">
+    <value>S3-compatible storage</value>
+  </data>
+  <data name="CloudBackup_S3Delete" xml:space="preserve">
+    <value>S3 deletion failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3Download" xml:space="preserve">
+    <value>S3 download failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3FileUpload" xml:space="preserve">
+    <value>S3 file upload failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3Http" xml:space="preserve">
+    <value>Allow HTTP for S3 (trusted local networks only)</value>
+  </data>
+  <data name="CloudBackup_S3Https" xml:space="preserve">
+    <value>S3 requires HTTPS by default. Only allow HTTP for a trusted local service such as MinIO.</value>
+  </data>
+  <data name="CloudBackup_S3Limit" xml:space="preserve">
+    <value>S3 response exceeded the limit of {0} bytes.</value>
+  </data>
+  <data name="CloudBackup_S3List" xml:space="preserve">
+    <value>Could not list S3 backups (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3Screenshots" xml:space="preserve">
+    <value>Could not list S3 screenshots (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3Size" xml:space="preserve">
+    <value>S3 response too large ({0} bytes).</value>
+  </data>
+  <data name="CloudBackup_S3Test" xml:space="preserve">
+    <value>Test S3 connection</value>
+  </data>
+  <data name="CloudBackup_S3TestError" xml:space="preserve">
+    <value>S3 connection test failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_S3Upload" xml:space="preserve">
+    <value>S3 upload failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_Save" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="CloudBackup_SaveFailed" xml:space="preserve">
+    <value>Could not save settings: {0}</value>
+  </data>
+  <data name="CloudBackup_Schedule" xml:space="preserve">
+    <value>Automatic backup interval (checked at startup)</value>
+  </data>
+  <data name="CloudBackup_ScreenshotsIncomplete" xml:space="preserve">
+    <value>{0}: the database was uploaded, but some screenshots could not be synced.</value>
+  </data>
+  <data name="CloudBackup_ScreenshotsSynced" xml:space="preserve">
+    <value> (screenshots synced)</value>
+  </data>
+  <data name="CloudBackup_SecretKey" xml:space="preserve">
+    <value>Secret access key</value>
+  </data>
+  <data name="CloudBackup_SecretKeyHint" xml:space="preserve">
+    <value>Enter the S3 secret access key</value>
+  </data>
+  <data name="CloudBackup_SecretSaved" xml:space="preserve">
+    <value>Protected by Windows DPAPI. Leave blank to keep the saved value.</value>
+  </data>
+  <data name="CloudBackup_Security" xml:space="preserve">
+    <value>Windows DPAPI protects passwords and S3 secret keys for the current user outside the database. Archive encryption covers only the database. Screenshots are uploaded as original images and are not restored with the database.</value>
+  </data>
+  <data name="CloudBackup_SelectDestination" xml:space="preserve">
+    <value>Enable at least one backup destination.</value>
+  </data>
+  <data name="CloudBackup_Settings" xml:space="preserve">
+    <value>Cloud backup settings</value>
+  </data>
+  <data name="CloudBackup_Subfolder" xml:space="preserve">
+    <value>Remote backup subfolder</value>
+  </data>
+  <data name="CloudBackup_Success" xml:space="preserve">
+    <value>{0}: success</value>
+  </data>
+  <data name="CloudBackup_Summary" xml:space="preserve">
+    <value>Keep {0} · {1}</value>
+  </data>
+  <data name="CloudBackup_SyncFailed" xml:space="preserve">
+    <value>Cloud sync failed: {0}</value>
+  </data>
+  <data name="CloudBackup_SyncedFolder" xml:space="preserve">
+    <value>Synced folder</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="CloudBackup_TestAll" xml:space="preserve">
+    <value>Test enabled destinations</value>
+  </data>
+  <data name="CloudBackup_TestFailed" xml:space="preserve">
+    <value>{0} connection test failed: {1}</value>
+  </data>
+  <data name="CloudBackup_TestFailedDetail" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>{0} connection test passed.</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>Testing connection and permissions for {0}…</value>
+  </data>
+  <data name="CloudBackup_TestingAll" xml:space="preserve">
+    <value>Testing enabled destinations ({0})…</value>
+  </data>
+  <data name="CloudBackup_ThreeDays" xml:space="preserve">
+    <value>Every 3 days</value>
+  </data>
+  <data name="CloudBackup_ThreeDaysSuffix" xml:space="preserve">
+    <value> · Backup every 3 days</value>
+  </data>
+  <data name="CloudBackup_TooLarge" xml:space="preserve">
+    <value>Extraction stopped. The uncompressed backup exceeds 2 GB.</value>
+  </data>
+  <data name="CloudBackup_Traversal" xml:space="preserve">
+    <value>Unsafe archive path: {0}</value>
+  </data>
+  <data name="CloudBackup_Unencrypted" xml:space="preserve">
+    <value>Unencrypted</value>
+  </data>
+  <data name="CloudBackup_UnknownTime" xml:space="preserve">
+    <value>Unknown time</value>
+  </data>
+  <data name="CloudBackup_UploadScreenshots" xml:space="preserve">
+    <value>Upload screenshots separately to the Screenshots folder</value>
+  </data>
+  <data name="CloudBackup_UploadedScreenshots" xml:space="preserve">
+    <value> (screenshots uploaded: {0})</value>
+  </data>
+  <data name="CloudBackup_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="CloudBackup_UsernameHint" xml:space="preserve">
+    <value>Email address or username</value>
+  </data>
+  <data name="CloudBackup_WebDavAddress" xml:space="preserve">
+    <value>WebDAV server address</value>
+  </data>
+  <data name="CloudBackup_WebDavAuth" xml:space="preserve">
+    <value>WebDAV authentication failed (HTTP {0}). Check your username and app password.</value>
+  </data>
+  <data name="CloudBackup_WebDavCreate" xml:space="preserve">
+    <value>Could not create the WebDAV folder (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavDelete" xml:space="preserve">
+    <value>WebDAV deletion failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavDownload" xml:space="preserve">
+    <value>WebDAV download failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavExample" xml:space="preserve">
+    <value>e.g. https://dav.jianguoyun.com/dav/</value>
+  </data>
+  <data name="CloudBackup_WebDavExamples" xml:space="preserve">
+    <value>Jianguoyun, Nextcloud, Alist or NAS</value>
+  </data>
+  <data name="CloudBackup_WebDavFileUpload" xml:space="preserve">
+    <value>WebDAV file upload failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavFiles" xml:space="preserve">
+    <value>Could not list the WebDAV folder (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavFolderAuth" xml:space="preserve">
+    <value>Authentication failed when creating a WebDAV folder (HTTP {0}). Check your credentials.</value>
+  </data>
+  <data name="CloudBackup_WebDavHttp" xml:space="preserve">
+    <value>Allow HTTP for WebDAV (trusted local networks only)</value>
+  </data>
+  <data name="CloudBackup_WebDavHttps" xml:space="preserve">
+    <value>WebDAV requires HTTPS by default. Only allow HTTP for trusted local services.</value>
+  </data>
+  <data name="CloudBackup_WebDavLimit" xml:space="preserve">
+    <value>WebDAV response exceeded the limit of {0} bytes.</value>
+  </data>
+  <data name="CloudBackup_WebDavList" xml:space="preserve">
+    <value>Could not list WebDAV backups (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavSize" xml:space="preserve">
+    <value>WebDAV response too large ({0} bytes).</value>
+  </data>
+  <data name="CloudBackup_WebDavTest" xml:space="preserve">
+    <value>Test WebDAV connection</value>
+  </data>
+  <data name="CloudBackup_WebDavTestError" xml:space="preserve">
+    <value>WebDAV connection test failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_WebDavUpload" xml:space="preserve">
+    <value>WebDAV upload failed (HTTP {0} {1}).</value>
+  </data>
+  <data name="CloudBackup_Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="CloudBackup_WeeklySuffix" xml:space="preserve">
+    <value> · Weekly backup</value>
+  </data>
 </root>
