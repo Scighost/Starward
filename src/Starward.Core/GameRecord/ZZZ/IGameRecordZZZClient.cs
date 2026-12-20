@@ -33,6 +33,24 @@ public interface IGameRecordZZZClient : IGameRecordClient
 
 
     /// <summary>
+    /// 绝区零官方调频统计概览（开服至今）
+    /// </summary>
+    public abstract Task<ZZZOfficialGachaIndexData> GetZZZOfficialGachaIndexAsync(GameRecordRole role, string? language = null, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 绝区零官方调频统计当前卡池
+    /// </summary>
+    public abstract Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaCurPoolStatAsync(GameRecordRole role, int gachaType, string? language = null, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
+    /// 绝区零官方调频统计历史卡池
+    /// </summary>
+    public abstract Task<ZZZOfficialGachaPoolStatData> GetZZZOfficialGachaHistPoolStatAsync(GameRecordRole role, int gachaType, IReadOnlyList<string> versions, string? language = null, CancellationToken cancellationToken = default);
+
+
+    /// <summary>
     /// 绳网月报总结
     /// </summary>
     /// <param name="role"></param>

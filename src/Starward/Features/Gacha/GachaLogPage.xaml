@@ -35,6 +35,16 @@
         <StackPanel HorizontalAlignment="Right"
                     Orientation="Horizontal"
                     Spacing="16">
+            <!--  ZZZ Gacha Data Source  -->
+            <ComboBox x:Name="ComboBox_GachaDataSource"
+                      MinWidth="136"
+                      VerticalAlignment="Center"
+                      SelectedIndex="{x:Bind SelectedGachaDataSourceIndex, Mode=TwoWay}"
+                      Visibility="Collapsed">
+                <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceLocal, Mode=OneTime}" />
+                <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceOfficial, Mode=OneTime}" />
+                <ComboBoxItem Content="{x:Bind lang:Lang.GachaLogPage_DataSourceMerged, Mode=OneTime}" />
+            </ComboBox>
             <!--  Uid List  -->
             <ComboBox Name="ComboBox_Uid"
                       MinWidth="140"
@@ -79,6 +89,12 @@
                                         Command="{x:Bind SyncFromMiyousheCommand}"
                                         CommandParameter="all"
                                         Text="{x:Bind lang:Lang.GachaLogPage_SyncAllFromHoYoLAB, Mode=OneTime}"
+                                        Visibility="Collapsed" />
+                        <!--  同步官方调频统计（开服至今）  -->
+                        <MenuFlyoutItem x:Name="MenuFlyoutItem_SyncOfficialGachaStat"
+                                        Command="{x:Bind SyncFromMiyousheCommand}"
+                                        CommandParameter="official"
+                                        Text="{x:Bind lang:Lang.GachaLogPage_SyncOfficialGachaStat, Mode=OneTime}"
                                         Visibility="Collapsed" />
                         <!--  输入 URL  -->
                         <MenuFlyoutItem Command="{x:Bind InputUrlCommand}" Text="{x:Bind lang:Lang.GachaLogPage_InputURL, Mode=OneTime}" />
