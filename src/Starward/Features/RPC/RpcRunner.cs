@@ -18,6 +18,7 @@ using System.Net.Http;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace Starward.Features.RPC;
 
@@ -120,8 +121,8 @@ public static class RpcRunner
                                              op.Duration = TimeSpan.FromMinutes(5);
                                              op.EagerRefreshThreshold = 0.6f;
                                              op.AllowStaleOnReadOnly = true;
-                                         });
-
+                                         })
+                                        .WithMemoryLocker(new AsyncKeyedMemoryLocker());
 
         var app = builder.Build();
 

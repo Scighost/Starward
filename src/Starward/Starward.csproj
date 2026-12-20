@@ -64,7 +64,7 @@
 		<PackageReference Include="Vanara.PInvoke.Ole" Version="5.0.8" />
 		<PackageReference Include="Vanara.PInvoke.SetupAPI" Version="5.0.8" />
 		<PackageReference Include="Vanara.PInvoke.Shell32" Version="5.0.8" />
-		<PackageReference Include="ZiggyCreatures.FusionCache" Version="2.10.0" />
+		<PackageReference Include="ZiggyCreatures.FusionCache.Locking.AsyncKeyed" Version="2.10.0" />
 		<PackageReference Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.10.0" />
 		<Manifest Include="$(ApplicationManifest)" />
 	</ItemGroup>

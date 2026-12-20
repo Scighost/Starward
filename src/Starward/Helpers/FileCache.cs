@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace Starward.Helpers;
 
@@ -33,8 +34,8 @@ internal static class FileCache
                 Duration = TimeSpan.MaxValue,
                 FactoryHardTimeout = TimeSpan.FromMinutes(1),
                 AllowTimedOutFactoryBackgroundCompletion = false,
-            },
-        });
+            }            
+        }, memoryLocker: new AsyncKeyedMemoryLocker());
         _httpClient = new HttpClient(new SocketsHttpHandler
         {
             EnableMultipleHttp2Connections = true,

@@ -42,6 +42,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 using ZiggyCreatures.Caching.Fusion.Serialization.SystemTextJson;
 
 namespace Starward;
@@ -91,7 +92,8 @@ public static partial class AppConfig
                                op.FailSafeThrottleDuration = TimeSpan.FromSeconds(10);
                                op.AllowStaleOnReadOnly = true;
                                op.FactorySoftTimeout = TimeSpan.FromSeconds(5);
-                           });
+                           })
+                           .WithMemoryLocker(new AsyncKeyedMemoryLocker());
 
         sc.AddSingleton<HoYoPlayService>();
         sc.AddSingleton<HoYoPlayClient>();
