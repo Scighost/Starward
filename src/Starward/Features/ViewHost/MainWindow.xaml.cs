@@ -159,6 +159,11 @@ public sealed partial class MainWindow : WindowBase
 
     public override void Hide()
     {
+        if (!App.Current.CanHideToTray)
+        {
+            Minimize();
+            return;
+        }
         base.Hide();
         WeakReferenceMessenger.Default.Send(new MainWindowStateChangedMessage { Hide = true, CurrentTime = DateTimeOffset.Now });
         GC.Collect();
