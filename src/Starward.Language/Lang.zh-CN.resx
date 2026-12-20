@@ -3187,4 +3187,505 @@
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>合并完成</value>
   </data>
+  <data name="CloudBackup_AbsolutePath" xml:space="preserve">
+    <value>备份归档包含非法绝对路径条目：{0}</value>
+  </data>
+  <data name="CloudBackup_AccessKey" xml:space="preserve">
+    <value>访问密钥 ID</value>
+  </data>
+  <data name="CloudBackup_Advanced" xml:space="preserve">
+    <value>加密与保留策略</value>
+  </data>
+  <data name="CloudBackup_AfterLocal" xml:space="preserve">
+    <value>点击「备份数据库」时自动同步上传到已启用通道</value>
+  </data>
+  <data name="CloudBackup_AllFailed" xml:space="preserve">
+    <value>云端备份失败：</value>
+  </data>
+  <data name="CloudBackup_ArchiveHint" xml:space="preserve">
+    <value>留空则不加密；设置后上传的 .7z 将启用 AES-256 加密</value>
+  </data>
+  <data name="CloudBackup_ArchivePassword" xml:space="preserve">
+    <value>备份压缩包加密密码（可选，7z AES-256）</value>
+  </data>
+  <data name="CloudBackup_ArchiveSaved" xml:space="preserve">
+    <value>已设置备份加密密码（留空保持不变）</value>
+  </data>
+  <data name="CloudBackup_Automation" xml:space="preserve">
+    <value>自动化与截图同步</value>
+  </data>
+  <data name="CloudBackup_Back" xml:space="preserve">
+    <value>← 返回设置</value>
+  </data>
+  <data name="CloudBackup_BackupFailed" xml:space="preserve">
+    <value>云端备份失败：{0}</value>
+  </data>
+  <data name="CloudBackup_Browse" xml:space="preserve">
+    <value>浏览目录...</value>
+  </data>
+  <data name="CloudBackup_Bucket" xml:space="preserve">
+    <value>Bucket 名称</value>
+  </data>
+  <data name="CloudBackup_Busy" xml:space="preserve">
+    <value>备份或恢复进行中，请稍后重试。</value>
+  </data>
+  <data name="CloudBackup_BusySave" xml:space="preserve">
+    <value>备份或恢复进行中，请稍后再保存设置。</value>
+  </data>
+  <data name="CloudBackup_CannotDecrypt" xml:space="preserve">
+    <value>无法解密本机云端备份凭证文件（Windows DPAPI 解密失败）。</value>
+  </data>
+  <data name="CloudBackup_ChooseFolder" xml:space="preserve">
+    <value>请先指定本地或网盘同步目录路径。</value>
+  </data>
+  <data name="CloudBackup_ClearPassword" xml:space="preserve">
+    <value>清除已保存的备份压缩包加密密码</value>
+  </data>
+  <data name="CloudBackup_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="CloudBackup_Configured" xml:space="preserve">
+    <value>已配置 {0}（尚未执行云端备份）{1}</value>
+  </data>
+  <data name="CloudBackup_Confirm" xml:space="preserve">
+    <value>确认执行</value>
+  </data>
+  <data name="CloudBackup_ConfirmDelete" xml:space="preserve">
+    <value>确认删除</value>
+  </data>
+  <data name="CloudBackup_ConfirmRestore" xml:space="preserve">
+    <value>确认恢复并重启</value>
+  </data>
+  <data name="CloudBackup_Count" xml:space="preserve">
+    <value>{0} 共找到 {1} 份备份（按最新排序）：</value>
+  </data>
+  <data name="CloudBackup_Custom" xml:space="preserve">
+    <value>自定义天数...</value>
+  </data>
+  <data name="CloudBackup_CustomSuffix" xml:space="preserve">
+    <value> · 每 {0} 天自动备份</value>
+  </data>
+  <data name="CloudBackup_Daily" xml:space="preserve">
+    <value>每天一次</value>
+  </data>
+  <data name="CloudBackup_DailySuffix" xml:space="preserve">
+    <value> · 每天自动备份</value>
+  </data>
+  <data name="CloudBackup_Days" xml:space="preserve">
+    <value>间隔（天）</value>
+  </data>
+  <data name="CloudBackup_DecryptFailed" xml:space="preserve">
+    <value>无法解密本机云端备份凭证文件（Windows DPAPI 解密失败：{0}），为防止明文泄露已中止自动使用空密码，请在「云端备份设置」中重新保存密码。</value>
+  </data>
+  <data name="CloudBackup_DecryptHint" xml:space="preserve">
+    <value>留空则使用当前已保存的加密密码</value>
+  </data>
+  <data name="CloudBackup_DecryptPassword" xml:space="preserve">
+    <value>归档解密密码（若归档已加密且本机未保存密码，请在此输入）</value>
+  </data>
+  <data name="CloudBackup_DefaultFolder" xml:space="preserve">
+    <value>默认截图目录</value>
+  </data>
+  <data name="CloudBackup_DeleteFailed" xml:space="preserve">
+    <value>删除失败：{0}</value>
+  </data>
+  <data name="CloudBackup_DeletePrompt" xml:space="preserve">
+    <value>确认从当前通道永久删除备份 {0} 吗？</value>
+  </data>
+  <data name="CloudBackup_Deleted" xml:space="preserve">
+    <value>已删除云端备份：{0}</value>
+  </data>
+  <data name="CloudBackup_Deleting" xml:space="preserve">
+    <value>正在删除云端备份 {0}...</value>
+  </data>
+  <data name="CloudBackup_Destinations" xml:space="preserve">
+    <value>备份通道（可自由多选，同时备份到多个目标）</value>
+  </data>
+  <data name="CloudBackup_DetectOneDrive" xml:space="preserve">
+    <value>自动填入 OneDrive</value>
+  </data>
+  <data name="CloudBackup_Disabled" xml:space="preserve">
+    <value>未启用</value>
+  </data>
+  <data name="CloudBackup_Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="CloudBackup_DownloadFailed" xml:space="preserve">
+    <value>下载失败：{0}</value>
+  </data>
+  <data name="CloudBackup_DownloadNoFolder" xml:space="preserve">
+    <value>当前用户数据目录未配置，无法下载备份。</value>
+  </data>
+  <data name="CloudBackup_Downloaded" xml:space="preserve">
+    <value>已下载到本地备份目录：{0}</value>
+  </data>
+  <data name="CloudBackup_Downloading" xml:space="preserve">
+    <value>正在下载 {0}...</value>
+  </data>
+  <data name="CloudBackup_Empty" xml:space="preserve">
+    <value>{0} 中暂无 Starward 数据库备份（StarwardDatabase_*.7z）。</value>
+  </data>
+  <data name="CloudBackup_Enabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="CloudBackup_Encrypted" xml:space="preserve">
+    <value>已启用 AES-256 加密</value>
+  </data>
+  <data name="CloudBackup_Endpoint" xml:space="preserve">
+    <value>S3 服务地址</value>
+  </data>
+  <data name="CloudBackup_EndpointHint" xml:space="preserve">
+    <value>例如 https://&lt;account&gt;.r2.cloudflarestorage.com</value>
+  </data>
+  <data name="CloudBackup_EntryCount" xml:space="preserve">
+    <value>备份归档条目数异常（{0}），已拒绝解压。</value>
+  </data>
+  <data name="CloudBackup_ExternalFolders" xml:space="preserve">
+    <value>外部自定义目录</value>
+  </data>
+  <data name="CloudBackup_Failure" xml:space="preserve">
+    <value>{0}：失败（{1}）</value>
+  </data>
+  <data name="CloudBackup_Folder" xml:space="preserve">
+    <value>本地或网盘同步目录</value>
+  </data>
+  <data name="CloudBackup_FolderChanged" xml:space="preserve">
+    <value>用户数据目录已变化，请重试。</value>
+  </data>
+  <data name="CloudBackup_FolderChannel" xml:space="preserve">
+    <value>本地 / 网盘同步目录</value>
+  </data>
+  <data name="CloudBackup_FolderExample" xml:space="preserve">
+    <value>例如 C:\Users\&lt;用户名&gt;\OneDrive\StarwardBackup</value>
+  </data>
+  <data name="CloudBackup_FolderExamples" xml:space="preserve">
+    <value>OneDrive / Dropbox / 局域网共享目录</value>
+  </data>
+  <data name="CloudBackup_GameFolders" xml:space="preserve">
+    <value>各游戏原生目录</value>
+  </data>
+  <data name="CloudBackup_History" xml:space="preserve">
+    <value>云端备份与恢复</value>
+  </data>
+  <data name="CloudBackup_InvalidCredentials" xml:space="preserve">
+    <value>本机云端备份凭证文件为空或已损坏，请在「云端备份设置」中重新保存密码。</value>
+  </data>
+  <data name="CloudBackup_InvalidDatabase" xml:space="preserve">
+    <value>下载的备份归档中的数据库未通过 Starward 数据库结构或 SQLite 完整性校验。</value>
+  </data>
+  <data name="CloudBackup_InvalidEndpoint" xml:space="preserve">
+    <value>请输入有效的 S3 Endpoint 地址（例如 https://s3.amazonaws.com 或 R2/MinIO/OSS 地址）。</value>
+  </data>
+  <data name="CloudBackup_InvalidName" xml:space="preserve">
+    <value>非法的备份文件名：{0}</value>
+  </data>
+  <data name="CloudBackup_InvalidObjectName" xml:space="preserve">
+    <value>非法的对象文件名：{0}</value>
+  </data>
+  <data name="CloudBackup_InvalidObjectPath" xml:space="preserve">
+    <value>非法的对象相对路径：{0}</value>
+  </data>
+  <data name="CloudBackup_InvalidPath" xml:space="preserve">
+    <value>无效的相对路径：{0}</value>
+  </data>
+  <data name="CloudBackup_InvalidRemoteName" xml:space="preserve">
+    <value>无效的远端文件名：{0}</value>
+  </data>
+  <data name="CloudBackup_InvalidWebDav" xml:space="preserve">
+    <value>请输入有效的 WebDAV 服务器地址（例如 https://dav.jianguoyun.com/dav/）。</value>
+  </data>
+  <data name="CloudBackup_LastBackup" xml:space="preserve">
+    <value>{0} 上次备份  {1:g}{2}{3}</value>
+  </data>
+  <data name="CloudBackup_ListFailed" xml:space="preserve">
+    <value>获取 {0} 备份列表失败：{1}</value>
+  </data>
+  <data name="CloudBackup_Loading" xml:space="preserve">
+    <value>正在拉取 {0} 云端备份列表...</value>
+  </data>
+  <data name="CloudBackup_MissingBucket" xml:space="preserve">
+    <value>请输入 S3 Bucket 名称。</value>
+  </data>
+  <data name="CloudBackup_MissingKeys" xml:space="preserve">
+    <value>请输入 S3 Access Key ID 与 Secret Access Key。</value>
+  </data>
+  <data name="CloudBackup_MissingPassword" xml:space="preserve">
+    <value>已启用备份加密，但未读取到加密密码。为防止明文上传已中止备份，请在「云端备份设置」中重新设置或显式清除密码。</value>
+  </data>
+  <data name="CloudBackup_MultipleDatabases" xml:space="preserve">
+    <value>备份包含多个数据库，无法确定恢复目标。</value>
+  </data>
+  <data name="CloudBackup_NewerSchema" xml:space="preserve">
+    <value>备份来自更新的数据库版本，请先升级 Starward。</value>
+  </data>
+  <data name="CloudBackup_NoDataFolder" xml:space="preserve">
+    <value>用户数据目录尚未初始化。</value>
+  </data>
+  <data name="CloudBackup_NoDatabase" xml:space="preserve">
+    <value>下载的备份归档中未找到有效的 SQLite 数据库文件（若归档已加密，请检查备份加密密码）。</value>
+  </data>
+  <data name="CloudBackup_NotFound" xml:space="preserve">
+    <value>未找到指定的备份文件。</value>
+  </data>
+  <data name="CloudBackup_Now" xml:space="preserve">
+    <value>立即云端备份</value>
+  </data>
+  <data name="CloudBackup_Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="CloudBackup_OneDriveFound" xml:space="preserve">
+    <value>已检测到 OneDrive 目录：{0}</value>
+  </data>
+  <data name="CloudBackup_OneDriveMissing" xml:space="preserve">
+    <value>未检测到本机 OneDrive 环境变量目录，请点击「浏览目录...」手动选择。</value>
+  </data>
+  <data name="CloudBackup_OutsideArchive" xml:space="preserve">
+    <value>备份归档条目超出允许解压目录：{0}</value>
+  </data>
+  <data name="CloudBackup_OutsideFolder" xml:space="preserve">
+    <value>目标路径超出允许目录：{0}</value>
+  </data>
+  <data name="CloudBackup_Overlap" xml:space="preserve">
+    <value>同步目录不能与本地数据库备份目录重叠。</value>
+  </data>
+  <data name="CloudBackup_PartialFailure" xml:space="preserve">
+    <value>部分通道备份失败：</value>
+  </data>
+  <data name="CloudBackup_Password" xml:space="preserve">
+    <value>密码 / 应用专用密码</value>
+  </data>
+  <data name="CloudBackup_PasswordHint" xml:space="preserve">
+    <value>建议使用应用专用密码</value>
+  </data>
+  <data name="CloudBackup_PathStyle" xml:space="preserve">
+    <value>使用 Path-Style 路径模式（MinIO / R2 / 自建 S3 推荐）</value>
+  </data>
+  <data name="CloudBackup_Prefix" xml:space="preserve">
+    <value>对象路径前缀（可选）</value>
+  </data>
+  <data name="CloudBackup_Refresh" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="CloudBackup_Region" xml:space="preserve">
+    <value>区域</value>
+  </data>
+  <data name="CloudBackup_Restore" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="CloudBackup_RestoreFailed" xml:space="preserve">
+    <value>恢复失败：{0}</value>
+  </data>
+  <data name="CloudBackup_RestoreNoFolder" xml:space="preserve">
+    <value>当前用户数据目录不存在，无法执行恢复。</value>
+  </data>
+  <data name="CloudBackup_RestorePrompt" xml:space="preserve">
+    <value>确认使用 {0} 覆盖当前本地数据库？操作前会自动将现有数据库备份到 DatabaseBackup\StarwardDatabase_BeforeRestore_*.7z（仅恢复数据库，不影响本地截图），恢复完成后 Starward 将自动重启。</value>
+  </data>
+  <data name="CloudBackup_Restoring" xml:space="preserve">
+    <value>正在下载并校验 {0}，完成后将自动重启 Starward...</value>
+  </data>
+  <data name="CloudBackup_Retention" xml:space="preserve">
+    <value>每个通道最多保留备份份数（超出自动清理最早备份）</value>
+  </data>
+  <data name="CloudBackup_S3Auth" xml:space="preserve">
+    <value>S3 鉴权失败（HTTP {0}），请检查 AccessKey / SecretKey / Region 与 Bucket 权限。</value>
+  </data>
+  <data name="CloudBackup_S3Channel" xml:space="preserve">
+    <value>S3 兼容对象存储</value>
+  </data>
+  <data name="CloudBackup_S3Delete" xml:space="preserve">
+    <value>S3 删除失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3Download" xml:space="preserve">
+    <value>S3 下载失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3FileUpload" xml:space="preserve">
+    <value>S3 上传文件失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3Http" xml:space="preserve">
+    <value>允许 S3 使用 HTTP（仅限局域网自建 MinIO 等）</value>
+  </data>
+  <data name="CloudBackup_S3Https" xml:space="preserve">
+    <value>为保障密钥安全，S3 默认仅允许 HTTPS Endpoint；若为局域网 MinIO 等服务，请勾选「允许 HTTP（仅限局域网）」。</value>
+  </data>
+  <data name="CloudBackup_S3Limit" xml:space="preserve">
+    <value>S3 响应体积超过上限（{0} 字节），已中止解析。</value>
+  </data>
+  <data name="CloudBackup_S3List" xml:space="preserve">
+    <value>获取 S3 备份列表失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3Screenshots" xml:space="preserve">
+    <value>获取 S3 截图列表失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3Size" xml:space="preserve">
+    <value>S3 响应体积过大（{0} 字节），已拒绝解析。</value>
+  </data>
+  <data name="CloudBackup_S3Test" xml:space="preserve">
+    <value>测试 S3 连接</value>
+  </data>
+  <data name="CloudBackup_S3TestError" xml:space="preserve">
+    <value>S3 连接测试失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_S3Upload" xml:space="preserve">
+    <value>S3 上传失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_Save" xml:space="preserve">
+    <value>保存设置</value>
+  </data>
+  <data name="CloudBackup_SaveFailed" xml:space="preserve">
+    <value>保存设置失败：{0}</value>
+  </data>
+  <data name="CloudBackup_Schedule" xml:space="preserve">
+    <value>按周期自动备份（启动后后台静默检查）</value>
+  </data>
+  <data name="CloudBackup_ScreenshotsIncomplete" xml:space="preserve">
+    <value>{0}：数据库已上传，但截图同步未全部完成。</value>
+  </data>
+  <data name="CloudBackup_ScreenshotsSynced" xml:space="preserve">
+    <value>（截图已同步）</value>
+  </data>
+  <data name="CloudBackup_SecretKey" xml:space="preserve">
+    <value>秘密访问密钥</value>
+  </data>
+  <data name="CloudBackup_SecretKeyHint" xml:space="preserve">
+    <value>输入 S3 Secret Access Key</value>
+  </data>
+  <data name="CloudBackup_SecretSaved" xml:space="preserve">
+    <value>已通过 Windows DPAPI 加密保存（留空保持不变）</value>
+  </data>
+  <data name="CloudBackup_Security" xml:space="preserve">
+    <value>安全说明：所有密码与 S3 SecretKey 均通过 Windows DPAPI（当前用户）加密保存在本机独立文件中，不会写入数据库。加密密码仅保护数据库 .7z 归档（增量同步的截图以原图存于云端 Screenshots 目录，云端恢复仅恢复数据库）。</value>
+  </data>
+  <data name="CloudBackup_SelectDestination" xml:space="preserve">
+    <value>请先启用至少一个备份通道。</value>
+  </data>
+  <data name="CloudBackup_Settings" xml:space="preserve">
+    <value>云端备份设置</value>
+  </data>
+  <data name="CloudBackup_Subfolder" xml:space="preserve">
+    <value>远端备份子目录</value>
+  </data>
+  <data name="CloudBackup_Success" xml:space="preserve">
+    <value>{0}：成功</value>
+  </data>
+  <data name="CloudBackup_Summary" xml:space="preserve">
+    <value>保留 {0} 份 · {1}</value>
+  </data>
+  <data name="CloudBackup_SyncFailed" xml:space="preserve">
+    <value>云端同步失败：{0}</value>
+  </data>
+  <data name="CloudBackup_SyncedFolder" xml:space="preserve">
+    <value>同步目录</value>
+  </data>
+  <data name="CloudBackup_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="CloudBackup_TestAll" xml:space="preserve">
+    <value>测试已启用通道</value>
+  </data>
+  <data name="CloudBackup_TestFailed" xml:space="preserve">
+    <value>{0} 连接测试失败：{1}</value>
+  </data>
+  <data name="CloudBackup_TestFailedDetail" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="CloudBackup_TestPassed" xml:space="preserve">
+    <value>{0} 连接测试成功！配置与权限均正常。</value>
+  </data>
+  <data name="CloudBackup_Testing" xml:space="preserve">
+    <value>正在测试 {0} 连接与读写权限...</value>
+  </data>
+  <data name="CloudBackup_TestingAll" xml:space="preserve">
+    <value>正在测试 {0} 个已启用通道...</value>
+  </data>
+  <data name="CloudBackup_ThreeDays" xml:space="preserve">
+    <value>每 3 天一次</value>
+  </data>
+  <data name="CloudBackup_ThreeDaysSuffix" xml:space="preserve">
+    <value> · 每 3 天自动备份</value>
+  </data>
+  <data name="CloudBackup_TooLarge" xml:space="preserve">
+    <value>解压后文件超过 2 GB，已中止解压。</value>
+  </data>
+  <data name="CloudBackup_Traversal" xml:space="preserve">
+    <value>备份归档包含路径遍历条目：{0}</value>
+  </data>
+  <data name="CloudBackup_Unencrypted" xml:space="preserve">
+    <value>未加密</value>
+  </data>
+  <data name="CloudBackup_UnknownTime" xml:space="preserve">
+    <value>未知时间</value>
+  </data>
+  <data name="CloudBackup_UploadScreenshots" xml:space="preserve">
+    <value>同时增量同步图库截图（独立存于云端 Screenshots 目录）</value>
+  </data>
+  <data name="CloudBackup_UploadedScreenshots" xml:space="preserve">
+    <value>（截图增量 +{0}）</value>
+  </data>
+  <data name="CloudBackup_Username" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="CloudBackup_UsernameHint" xml:space="preserve">
+    <value>账号邮箱或用户名</value>
+  </data>
+  <data name="CloudBackup_WebDavAddress" xml:space="preserve">
+    <value>WebDAV 服务器地址</value>
+  </data>
+  <data name="CloudBackup_WebDavAuth" xml:space="preserve">
+    <value>WebDAV 认证失败（HTTP {0}），请检查用户名或应用专用密码。</value>
+  </data>
+  <data name="CloudBackup_WebDavCreate" xml:space="preserve">
+    <value>WebDAV 创建远端目录失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavDelete" xml:space="preserve">
+    <value>WebDAV 删除失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavDownload" xml:space="preserve">
+    <value>WebDAV 下载失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavExample" xml:space="preserve">
+    <value>例如 https://dav.jianguoyun.com/dav/</value>
+  </data>
+  <data name="CloudBackup_WebDavExamples" xml:space="preserve">
+    <value>坚果云 / Nextcloud / Alist / NAS 等</value>
+  </data>
+  <data name="CloudBackup_WebDavFileUpload" xml:space="preserve">
+    <value>WebDAV 上传文件失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavFiles" xml:space="preserve">
+    <value>获取 WebDAV 子目录文件列表失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavFolderAuth" xml:space="preserve">
+    <value>WebDAV 创建目录认证失败（HTTP {0}），请检查用户名或密码。</value>
+  </data>
+  <data name="CloudBackup_WebDavHttp" xml:space="preserve">
+    <value>允许 WebDAV 使用 HTTP（仅限局域网自建 NAS）</value>
+  </data>
+  <data name="CloudBackup_WebDavHttps" xml:space="preserve">
+    <value>为保障凭证安全，WebDAV 默认仅允许 HTTPS 地址；若为局域网自建服务，请勾选「允许 HTTP（仅限局域网）」。</value>
+  </data>
+  <data name="CloudBackup_WebDavLimit" xml:space="preserve">
+    <value>WebDAV 响应体积超过上限（{0} 字节），已中止解析。</value>
+  </data>
+  <data name="CloudBackup_WebDavList" xml:space="preserve">
+    <value>获取 WebDAV 备份列表失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavSize" xml:space="preserve">
+    <value>WebDAV 响应体积过大（{0} 字节），已拒绝解析。</value>
+  </data>
+  <data name="CloudBackup_WebDavTest" xml:space="preserve">
+    <value>测试 WebDAV 连接</value>
+  </data>
+  <data name="CloudBackup_WebDavTestError" xml:space="preserve">
+    <value>WebDAV 连接测试失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_WebDavUpload" xml:space="preserve">
+    <value>WebDAV 上传失败（HTTP {0} {1}）。</value>
+  </data>
+  <data name="CloudBackup_Weekly" xml:space="preserve">
+    <value>每周一次</value>
+  </data>
+  <data name="CloudBackup_WeeklySuffix" xml:space="preserve">
+    <value> · 每周自动备份</value>
+  </data>
 </root>

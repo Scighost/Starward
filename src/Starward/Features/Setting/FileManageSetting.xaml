@@ -108,6 +108,43 @@
             </StackPanel>
 
 
+            <!--  云端备份（WebDAV / S3 / 同步目录）  -->
+            <StackPanel Margin="0,8,0,0"
+                        Orientation="Horizontal"
+                        Spacing="16">
+                <Button Height="40"
+                        Padding="16,0,16,0"
+                        BorderThickness="0"
+                        Command="{x:Bind OpenCloudBackupSettingCommand}"
+                        CornerRadius="8,20,20,8"
+                        Style="{ThemeResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE753;" />
+                        <TextBlock Text="{x:Bind lang:Lang.CloudBackup_Settings, Mode=OneTime}" />
+                    </StackPanel>
+                </Button>
+                <Button Height="40"
+                        Padding="16,0,16,0"
+                        BorderThickness="0"
+                        Command="{x:Bind CloudBackupNowCommand}"
+                        CornerRadius="20"
+                        Visibility="{x:Bind IsCloudBackupEnabled}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE898;" />
+                        <TextBlock Text="{x:Bind lang:Lang.CloudBackup_Now, Mode=OneTime}" />
+                    </StackPanel>
+                </Button>
+                <ProgressRing Width="28"
+                              Height="28"
+                              IsIndeterminate="{x:Bind CloudBackupNowCommand.IsRunning}"
+                              Visibility="{x:Bind CloudBackupNowCommand.IsRunning}" />
+            </StackPanel>
+            <TextBlock TextWrapping="Wrap"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind LastCloudBackupStatus}"
+                       Visibility="{x:Bind LastCloudBackupStatus, Converter={StaticResource ObjectToVisibilityConverter}}" />
+
+
             <!--  删除所有设置  -->
             <Button Height="40"
                     Margin="0,8,0,0"

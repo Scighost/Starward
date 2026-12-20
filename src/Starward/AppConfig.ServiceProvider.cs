@@ -17,6 +17,7 @@ using Starward.Core.Passport;
 using Starward.Core.SelfQuery;
 using Starward.Features.Background;
 using Starward.Features.Database;
+using Starward.Features.Database.CloudBackup;
 using Starward.Features.Gacha;
 using Starward.Features.Gacha.UIGF;
 using Starward.Features.GameAccount;
@@ -152,6 +153,7 @@ public static partial class AppConfig
         sc.AddSingleton<WidgetDataService>();
 
         sc.AddSingleton<ScreenCaptureService>();
+        sc.AddSingleton<CloudBackupService>();
 
         sc.AddHttpClient<LogUploadClient>().ConfigStarwardHttpClient();
     }
