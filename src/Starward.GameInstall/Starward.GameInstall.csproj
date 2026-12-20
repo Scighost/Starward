@@ -22,7 +22,7 @@
 		<PackageReference Include="Starward.SharpSevenZip" Version="2.0.130" />
 		<PackageReference Include="System.Threading.RateLimiting" Version="11.0.1" />
 		<PackageReference Include="Vanara.PInvoke.Kernel32" Version="5.0.8" />
-		<PackageReference Include="ZiggyCreatures.FusionCache" Version="2.10.0" />
+		<PackageReference Include="ZiggyCreatures.FusionCache.Locking.AsyncKeyed" Version="2.10.0" />
 	</ItemGroup>
 
 	<ItemGroup>
