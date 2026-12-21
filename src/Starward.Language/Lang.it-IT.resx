@@ -3187,4 +3187,10 @@ Dopo aver recuperato i dati, puoi salvarli nel database in qualsiasi lingua o es
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Unione completata</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Prova</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Supporto</value>
+  </data>
 </root>

@@ -142,25 +142,21 @@
         <ScrollViewer Grid.RowSpan="2"
                       Grid.Column="1"
                       Visibility="{x:Bind CurrentTheater, Converter={StaticResource ObjectToVisibilityConverter}}">
-            <StackPanel Margin="12,24,24,24" Spacing="8">
+            <StackPanel Margin="12,24,24,24" Spacing="16">
                 <Grid>
                     <!--  统计周期  -->
-                    <TextBlock HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                         <Run Text="{x:Bind lang:Lang.ForgottenHallPage_Period, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentTheater.StartTime.ToString('yyyy/MM/dd', x:Null)}" />
                         <Run Text=" - " />
                         <Run Text="{x:Bind CurrentTheater.EndTime.ToString('yyyy/MM/dd', x:Null)}" />
                     </TextBlock>
-                    <!--  演出回顾  -->
-                    <TextBlock FontSize="16"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Text="{x:Bind lang:Lang.ImaginariumTheaterPage_PastPerformances, Mode=OneTime}"
-                               Visibility="{x:Bind HasData}" />
                 </Grid>
 
                 <!--  演出回顾  -->
-                <Grid Padding="24,0,24,0"
+                <Grid Margin="0,-4,0,0"
+                      Padding="24,0,24,0"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
                       CornerRadius="8"
                       Shadow="{ThemeResource ThemeShadow}"
@@ -206,7 +202,6 @@
                                VerticalAlignment="Center"
                                Text="{x:Bind lang:Lang.ImaginariumTheaterPage_SupportingCastCharactersAssistOtherPlayers, Mode=OneTime}" />
 
-
                     <StackPanel Grid.Row="0"
                                 Grid.Column="1"
                                 Orientation="Horizontal"
@@ -226,31 +221,58 @@
                             <Run Text="{x:Bind CurrentTheater.Stat.TarotFinishedCnt}" />
                         </TextBlock>
                     </StackPanel>
-
-
-                    <ItemsControl Grid.Row="1"
-                                  Grid.Column="1"
-                                  ItemsSource="{x:Bind CurrentTheater.Stat.GetMedalRoundList}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="x:Int32">
-                                <Grid>
-                                    <Image Width="20"
-                                           Height="20"
-                                           Opacity="0.6"
-                                           Source="{StaticResource StarIcon_2}" />
-                                    <Image Width="20"
-                                           Height="20"
-                                           Source="{StaticResource StarIcon_1}"
-                                           Visibility="{x:Bind Converter={StaticResource TheaterStarIconVisibilityConverter}, Mode=OneTime}" />
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <StackPanel Grid.Row="1"
+                                Grid.Column="1"
+                                Orientation="Horizontal">
+                        <ItemsControl ItemsSource="{x:Bind local:ImaginariumTheaterPage.GetNormalMedalRoundList(CurrentTheater.Stat.GetMedalRoundList, CurrentTheater.Stat.DifficultyId)}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:Int32">
+                                    <Grid>
+                                        <Image Width="20"
+                                               Height="20"
+                                               Opacity="0.6"
+                                               Source="{StaticResource StarIcon_2}" />
+                                        <Image Width="20"
+                                               Height="20"
+                                               Source="{StaticResource StarIcon_1}"
+                                               Visibility="{x:Bind Converter={StaticResource TheaterStarIconVisibilityConverter}, Mode=OneTime}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Border Width="1"
+                                Height="12"
+                                Margin="4,0,4,0"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                Visibility="{x:Bind local:ImaginariumTheaterPage.ExtraMedalDividerVisibility(CurrentTheater.Stat.GetMedalRoundList, CurrentTheater.Stat.DifficultyId)}" />
+                        <ItemsControl ItemsSource="{x:Bind local:ImaginariumTheaterPage.GetExtraMedalRoundList(CurrentTheater.Stat.GetMedalRoundList, CurrentTheater.Stat.DifficultyId)}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:Int32">
+                                    <Grid>
+                                        <Image Width="20"
+                                               Height="20"
+                                               Opacity="0.6"
+                                               Source="{StaticResource StarIcon_2}" />
+                                        <Image Width="20"
+                                               Height="20"
+                                               Source="{StaticResource StarIcon_1}"
+                                               Visibility="{x:Bind Converter={StaticResource TheaterStarIconVisibilityConverter}, Mode=OneTime}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                     <StackPanel Grid.Row="2"
                                 Grid.Column="1"
                                 Orientation="Horizontal"
@@ -281,19 +303,18 @@
 
 
                 <!--  战斗统计  -->
-                <Grid Margin="0,8,0,0"
-                      Padding="24,0,24,0"
+                <Grid Padding="24,0,24,0"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
                       CornerRadius="8"
                       Shadow="{ThemeResource ThemeShadow}"
                       Translation="0,0,16"
                       Visibility="{x:Bind local:ImaginariumTheaterPage.FightStatisicVisibility(CurrentTheater.Detail.FightStatisic.TotalUseTime)}">
                     <Grid.RowDefinitions>
-                        <RowDefinition MinHeight="32" />
-                        <RowDefinition MinHeight="32" />
-                        <RowDefinition MinHeight="32" />
-                        <RowDefinition MinHeight="32" />
-                        <RowDefinition MinHeight="32" />
+                        <RowDefinition MinHeight="36" />
+                        <RowDefinition MinHeight="36" />
+                        <RowDefinition MinHeight="36" />
+                        <RowDefinition MinHeight="36" />
+                        <RowDefinition MinHeight="36" />
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="4*" />
@@ -384,109 +405,227 @@
 
 
                 <!--  参演名单  -->
-                <Grid Margin="0,8,0,0"
-                      Padding="24,12,24,12"
-                      Background="{ThemeResource CustomOverlayAcrylicBrush}"
-                      CornerRadius="8"
-                      Shadow="{ThemeResource ThemeShadow}"
-                      Translation="0,0,16"
-                      Visibility="{x:Bind CurrentTheater.Detail.RoundsData, Converter={StaticResource CollectionToVisibilityConverter}}">
+                <Grid Visibility="{x:Bind CurrentTheater.Detail.RoundsData, Converter={StaticResource CollectionToVisibilityConverter}}">
                     <ItemsRepeater ItemsSource="{x:Bind CurrentTheater.Detail.RoundsData}">
                         <ItemsRepeater.Layout>
                             <StackLayout Spacing="16" />
                         </ItemsRepeater.Layout>
                         <ItemsRepeater.ItemTemplate>
                             <DataTemplate x:DataType="scggi:ImaginariumTheaterRoundsData">
-                                <Grid ColumnSpacing="24" RowSpacing="4">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="28" />
-                                        <RowDefinition />
-                                    </Grid.RowDefinitions>
+                                <Grid Padding="24,12,24,12"
+                                      Background="{ThemeResource CustomOverlayAcrylicBrush}"
+                                      ColumnSpacing="12"
+                                      CornerRadius="8"
+                                      Shadow="{ThemeResource ThemeShadow}"
+                                      Translation="0,0,16">
                                     <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition />
                                     </Grid.ColumnDefinitions>
-                                    <!--  第几幕  -->
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <Grid>
-                                            <Image Width="24"
-                                                   Height="24"
-                                                   Opacity="0.6"
-                                                   Source="{StaticResource StarIcon_2}" />
-                                            <Image Width="24"
-                                                   Height="24"
-                                                   Source="{StaticResource StarIcon_1}"
-                                                   Visibility="{x:Bind IsGetMedal, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
-                                        </Grid>
-                                        <TextBlock VerticalAlignment="Center"
-                                                   FontSize="16"
-                                                   Text="{x:Bind local:ImaginariumTheaterPage.ActX(RoundId)}"
-                                                   Visibility="{x:Bind IsTarot, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}" />
-                                        <TextBlock VerticalAlignment="Center"
-                                                   FontSize="16"
-                                                   Text="{x:Bind local:ImaginariumTheaterPage.ArcanaChallengeX(TarotSerialNo)}"
-                                                   Visibility="{x:Bind IsTarot, Mode=OneTime}" />
-                                        <TextBlock VerticalAlignment="Center"
+                                    <Grid VerticalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <!--  幕次信息  -->
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <!--  第几幕  -->
+                                            <Grid>
+                                                <Image Width="24"
+                                                       Height="24"
+                                                       Opacity="0.6"
+                                                       Source="{StaticResource StarIcon_2}" />
+                                                <Image Width="24"
+                                                       Height="24"
+                                                       Source="{StaticResource StarIcon_1}"
+                                                       Visibility="{x:Bind IsGetMedal, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
+                                            </Grid>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       FontSize="16"
+                                                       Text="{x:Bind local:ImaginariumTheaterPage.ActX(RoundId)}"
+                                                       Visibility="{x:Bind IsTarot, Converter={StaticResource BoolToVisibilityReversedConverter}, Mode=OneTime}" />
+                                            <TextBlock VerticalAlignment="Center"
+                                                       FontSize="16"
+                                                       Text="{x:Bind local:ImaginariumTheaterPage.ArcanaChallengeX(TarotSerialNo)}"
+                                                       Visibility="{x:Bind IsTarot, Mode=OneTime}" />
+                                            <!--  敌人详情  -->
+                                            <Button Padding="2"
+                                                    VerticalAlignment="Bottom"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Style="{ThemeResource DateTimePickerFlyoutButtonStyle}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock VerticalAlignment="Center" Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails, Mode=OneTime}" />
+                                                    <TextBlock Margin="2,1,0,0"
+                                                               VerticalAlignment="Center"
+                                                               FontFamily="{ThemeResource SegoeFluentIcons}"
+                                                               FontSize="10"
+                                                               Text="&#xF08F;" />
+                                                </StackPanel>
+                                                <Button.Flyout>
+                                                    <Flyout Placement="Right">
+                                                        <Flyout.FlyoutPresenterStyle>
+                                                            <Style BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+                                                                <Setter Property="Padding" Value="8" />
+                                                            </Style>
+                                                        </Flyout.FlyoutPresenterStyle>
+                                                        <StackPanel Width="188" Spacing="8">
+                                                            <TextBlock HorizontalAlignment="Left"
+                                                                       FontSize="14"
+                                                                       FontWeight="SemiBold"
+                                                                       Text="{x:Bind lang:Lang.ShiyuDefensePage_EnemyDetails, Mode=OneTime}" />
+                                                            <Border Height="1"
+                                                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                                            <ItemsControl ItemsSource="{x:Bind Enemies, Mode=OneTime}">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <StackPanel Spacing="8" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate x:DataType="scggi:ImaginariumTheaterEnemy">
+                                                                        <Grid Width="188"
+                                                                              Padding="8"
+                                                                              Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                                              CornerRadius="8">
+                                                                            <Grid ColumnSpacing="12">
+                                                                                <Grid.ColumnDefinitions>
+                                                                                    <ColumnDefinition Width="Auto" />
+                                                                                    <ColumnDefinition />
+                                                                                </Grid.ColumnDefinitions>
+                                                                                <!--  敌人头像  -->
+                                                                                <sc:CachedImage Width="60"
+                                                                                                Height="60"
+                                                                                                Source="{x:Bind Icon, Mode=OneTime}" />
+                                                                                <Grid Grid.Column="1">
+                                                                                    <Grid.RowDefinitions>
+                                                                                        <RowDefinition Height="Auto" />
+                                                                                        <RowDefinition />
+                                                                                    </Grid.RowDefinitions>
+                                                                                    <!--  敌人名称  -->
+                                                                                    <TextBlock VerticalAlignment="Top"
+                                                                                               Text="{x:Bind Name, Mode=OneTime}"
+                                                                                               TextWrapping="Wrap" />
+                                                                                    <!--  敌人等级  -->
+                                                                                    <TextBlock Grid.Row="1"
+                                                                                               VerticalAlignment="Bottom"
+                                                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
+                                                                                    </TextBlock>
+                                                                                </Grid>
+                                                                            </Grid>
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                        </StackPanel>
+                                                    </Flyout>
+                                                </Button.Flyout>
+                                            </Button>
+                                        </StackPanel>
+                                        <!--  时间  -->
+                                        <TextBlock Grid.Row="1"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    Text="{x:Bind FinishDateTime.ToString('yyyy-MM-dd HH:mm:ss', x:Null), Mode=OneTime}" />
-                                    </StackPanel>
-                                    <!--  阵容  -->
-                                    <ItemsControl Grid.Row="1"
-                                                  HorizontalAlignment="Left"
-                                                  VerticalAlignment="Top"
-                                                  ItemsSource="{x:Bind Avatars, Mode=OneTime}">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <StackPanel Orientation="Horizontal" Spacing="12" />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="scggi:ImaginariumTheaterAvatar">
-                                                <Grid Width="80" Height="97">
-                                                    <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
-                                                    <sc:CachedImage VerticalAlignment="Top"
-                                                                    CornerRadius="0,0,12,0"
-                                                                    Source="{x:Bind Image, Mode=OneTime}" />
-                                                    <TextBlock HorizontalAlignment="Center"
-                                                               VerticalAlignment="Bottom"
-                                                               FontSize="14"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="#84603D"
-                                                               IsTextScaleFactorEnabled="False">
-                                                        <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
-                                                    </TextBlock>
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                        <!--  阵容  -->
+                                        <ItemsControl Grid.Row="2"
+                                                      Margin="0,8,0,8"
+                                                      HorizontalAlignment="Left"
+                                                      VerticalAlignment="Top"
+                                                      ItemsSource="{x:Bind Avatars, Mode=OneTime}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="12" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="scggi:ImaginariumTheaterAvatar">
+                                                    <Grid Width="80" Height="97">
+                                                        <sc:CachedImage Source="{x:Bind Rarity, Converter={StaticResource RarityToGIBgConverter}, Mode=OneTime}" />
+                                                        <sc:CachedImage VerticalAlignment="Top"
+                                                                        CornerRadius="0,0,12,0"
+                                                                        Source="{x:Bind Image, Mode=OneTime}" />
+                                                        <TextBlock HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Bottom"
+                                                                   FontSize="14"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="#84603D"
+                                                                   IsTextScaleFactorEnabled="False">
+                                                            <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
+                                                        </TextBlock>
+                                                        <!--  试用 / 助演  -->
+                                                        <Border Margin="0,-2,-2,0"
+                                                                Padding="4,0,4,1"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Top"
+                                                                Background="{x:Bind local:ImaginariumTheaterPage.AvatarTypeBrush(AvatarType), Mode=OneTime}"
+                                                                CornerRadius="2"
+                                                                IsHitTestVisible="False"
+                                                                Visibility="{x:Bind local:ImaginariumTheaterPage.AvatarTypeVisibility(AvatarType), Mode=OneTime}">
+                                                            <TextBlock FontSize="12"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="White"
+                                                                       IsTextScaleFactorEnabled="False"
+                                                                       Text="{x:Bind local:ImaginariumTheaterPage.AvatarTypeText(AvatarType), Mode=OneTime}" />
+                                                        </Border>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+
+                                    <Border Grid.Column="1"
+                                            Width="1"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Stretch"
+                                            Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
                                     <!--  Buff  -->
-                                    <StackPanel Grid.Row="1"
-                                                Grid.Column="1"
-                                                HorizontalAlignment="Left"
-                                                VerticalAlignment="Top"
-                                                Spacing="8">
+                                    <Grid Grid.Column="2"
+                                          VerticalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
                                         <!--  辉彩祝福  -->
-                                        <Grid RowSpacing="4" Visibility="{x:Bind local:ImaginariumTheaterPage.IsBrilliantBlessingVisibility(SplendourBuff.Summary.TotalLevel)}">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition />
-                                            </Grid.RowDefinitions>
+                                        <StackPanel Spacing="4" Visibility="{x:Bind local:ImaginariumTheaterPage.IsBrilliantBlessingVisibility(SplendourBuff.Summary.TotalLevel)}">
                                             <TextBlock VerticalAlignment="Center"
                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                        Text="{x:Bind lang:Lang.ImaginariumTheaterPage_BrilliantBlessing, Mode=OneTime}" />
-                                            <sc:ColorfulTextBlock Grid.Row="1"
-                                                                  FontSize="12"
-                                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                  Text="{x:Bind SplendourBuff.Summary.Desc, Mode=OneTime}"
-                                                                  TextWrapping="Wrap" />
-                                            <StackPanel Grid.Row="2"
-                                                        Orientation="Horizontal"
+                                            <StackPanel Orientation="Horizontal"
                                                         Spacing="16">
                                                 <StackPanel>
                                                     <Image Width="32"
                                                            Height="32"
-                                                           Source="ms-appx:///Assets/Image/UI_Icon_RoleCombat_Buff_Blessing_LevelUp.png" />
+                                                           Source="ms-appx:///Assets/Image/UI_Icon_RoleCombat_Buff_Blessing_LevelUp.png">
+                                                        <ToolTipService.ToolTip>
+                                                            <ToolTip>
+                                                                <StackPanel Margin="8" Spacing="12">
+                                                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                                                        <Image Width="32"
+                                                                               Height="32"
+                                                                               Source="ms-appx:///Assets/Image/UI_Icon_RoleCombat_Buff_Blessing_LevelUp.png" />
+                                                                        <TextBlock VerticalAlignment="Center"
+                                                                                   FontSize="14"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                                            <Run Text="Lv." /><Run Text="{x:Bind SplendourBuff.Summary.TotalLevel, Mode=OneTime}" />
+                                                                        </TextBlock>
+                                                                        <TextBlock VerticalAlignment="Center"
+                                                                                   FontSize="14"
+                                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                   Text="{x:Bind lang:Lang.ImaginariumTheaterPage_BrilliantBlessing, Mode=OneTime}" />
+                                                                    </StackPanel>
+                                                                    <sc:ColorfulTextBlock FontSize="12"
+                                                                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                          Text="{x:Bind SplendourBuff.Summary.Desc, Mode=OneTime}"
+                                                                                          TextWrapping="Wrap" />
+                                                                </StackPanel>
+                                                            </ToolTip>
+                                                        </ToolTipService.ToolTip>
+                                                    </Image>
                                                     <TextBlock HorizontalAlignment="Center"
                                                                FontSize="12"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}">
@@ -513,8 +652,7 @@
                                                                                     <sc:CachedImage Width="32"
                                                                                                     Height="32"
                                                                                                     Source="{x:Bind Icon, Mode=OneTime}" />
-                                                                                    <TextBlock HorizontalAlignment="Center"
-                                                                                               VerticalAlignment="Center"
+                                                                                    <TextBlock VerticalAlignment="Center"
                                                                                                FontSize="14"
                                                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                                                                         <Run Text="Lv." /><Run Text="{x:Bind Level, Mode=OneTime}" />
@@ -563,20 +701,22 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                             </StackPanel>
-                                        </Grid>
+                                        </StackPanel>
                                         <!--  奇妙助益  -->
-                                        <Grid RowSpacing="4" Visibility="{x:Bind Buffs, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition />
-                                            </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="1"
+                                                    Margin="0,8,0,0"
+                                                    Spacing="4"
+                                                    Visibility="{x:Bind Buffs, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}">
+                                            <Border Height="1"
+                                                    Margin="0,0,0,4"
+                                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
                                             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                                 <Run Text="{x:Bind lang:Lang.ImaginariumTheaterPage_WondrousBoon, Mode=OneTime}" />
                                                 <Run Text="" />
                                                 <Run Text="x" />
                                                 <Run Text="{x:Bind Buffs.Count, Mode=OneTime}" />
                                             </TextBlock>
-                                            <ItemsControl Grid.Row="1" ItemsSource="{x:Bind Buffs, Mode=OneTime}">
+                                            <ItemsControl ItemsSource="{x:Bind Buffs, Mode=OneTime}">
                                                 <ItemsControl.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <StackPanel Orientation="Horizontal" Spacing="4" />
@@ -607,54 +747,61 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                        </Grid>
+                                        </StackPanel>
                                         <!--  神秘收获  -->
-                                        <Grid RowSpacing="4" Visibility="{x:Bind ChoiceCards, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition />
-                                            </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="2"
+                                                    Margin="0,8,0,0"
+                                                    Spacing="4"
+                                                    Visibility="{x:Bind ChoiceCards, Converter={StaticResource CollectionToVisibilityConverter}, Mode=OneTime}">
+                                            <Border Height="1"
+                                                    Margin="0,0,0,4"
+                                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
                                             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                                 <Run Text="{x:Bind lang:Lang.ImaginariumTheaterPage_MysteryCache, Mode=OneTime}" />
                                                 <Run Text="" />
                                                 <Run Text="x" />
                                                 <Run Text="{x:Bind ChoiceCards.Count, Mode=OneTime}" />
                                             </TextBlock>
-                                            <ItemsControl Grid.Row="1"
-                                                          HorizontalAlignment="Left"
-                                                          ItemsSource="{x:Bind ChoiceCards, Mode=OneTime}">
-                                                <ItemsControl.ItemsPanel>
-                                                    <ItemsPanelTemplate>
-                                                        <StackPanel Orientation="Horizontal" Spacing="4" />
-                                                    </ItemsPanelTemplate>
-                                                </ItemsControl.ItemsPanel>
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate x:DataType="scggi:ImaginariumTheaterBuff">
-                                                        <sc:CachedImage Width="32"
-                                                                        Height="32"
-                                                                        Source="{x:Bind Icon, Mode=OneTime}">
-                                                            <ToolTipService.ToolTip>
-                                                                <StackPanel MaxWidth="220" Margin="8">
-                                                                    <sc:CachedImage Width="60"
-                                                                                    Height="60"
-                                                                                    Source="{x:Bind Icon, Mode=OneTime}" />
-                                                                    <TextBlock Margin="0,8,0,0"
-                                                                               HorizontalAlignment="Center"
-                                                                               FontSize="16"
-                                                                               Text="{x:Bind Name, Mode=OneTime}" />
-                                                                    <sc:ColorfulTextBlock Margin="0,12,0,0"
-                                                                                          FontSize="14"
-                                                                                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                          Text="{x:Bind Desc, Mode=OneTime}"
-                                                                                          TextWrapping="Wrap" />
-                                                                </StackPanel>
-                                                            </ToolTipService.ToolTip>
-                                                        </sc:CachedImage>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                        </Grid>
-                                    </StackPanel>
+                                            <ScrollViewer Margin="0,0,0,-12"
+                                                          Padding="0,0,0,12"
+                                                          HorizontalScrollBarVisibility="Auto"
+                                                          HorizontalScrollMode="Auto"
+                                                          VerticalScrollBarVisibility="Disabled"
+                                                          VerticalScrollMode="Disabled">
+                                                <ItemsControl ItemsSource="{x:Bind ChoiceCards, Mode=OneTime}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal" Spacing="4" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="scggi:ImaginariumTheaterBuff">
+                                                            <sc:CachedImage Width="32"
+                                                                            Height="32"
+                                                                            Source="{x:Bind Icon, Mode=OneTime}">
+                                                                <ToolTipService.ToolTip>
+                                                                    <StackPanel MaxWidth="220" Margin="8">
+                                                                        <sc:CachedImage Width="60"
+                                                                                        Height="60"
+                                                                                        Source="{x:Bind Icon, Mode=OneTime}" />
+                                                                        <TextBlock Margin="0,8,0,0"
+                                                                                   HorizontalAlignment="Center"
+                                                                                   FontSize="16"
+                                                                                   Text="{x:Bind Name, Mode=OneTime}" />
+                                                                        <sc:ColorfulTextBlock Margin="0,12,0,0"
+                                                                                              FontSize="14"
+                                                                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                              Text="{x:Bind Desc, Mode=OneTime}"
+                                                                                              TextWrapping="Wrap" />
+                                                                    </StackPanel>
+                                                                </ToolTipService.ToolTip>
+                                                            </sc:CachedImage>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Grid>
                                 </Grid>
                             </DataTemplate>
                         </ItemsRepeater.ItemTemplate>

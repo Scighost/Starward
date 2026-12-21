@@ -3187,4 +3187,10 @@ Setelah data diambil, kamu dapat menyimpannya ke basis data dalam bahasa apa pun
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Penggabungan selesai</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Coba</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Pendukung</value>
+  </data>
 </root>

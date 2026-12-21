@@ -3181,4 +3181,10 @@
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>ผสานเสร็จสิ้น</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>ทดลองใช้</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>สนุน</value>
+  </data>
 </root>

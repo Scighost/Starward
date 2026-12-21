@@ -3185,4 +3185,10 @@ Nach dem Abrufen der Daten können Sie diese in einer beliebigen Sprache in der 
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Zusammenführung abgeschlossen</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Probieren</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Gastfigur</value>
+  </data>
 </root>

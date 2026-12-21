@@ -3187,4 +3187,10 @@
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>合并完成</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>试用</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>助演</value>
+  </data>
 </root>

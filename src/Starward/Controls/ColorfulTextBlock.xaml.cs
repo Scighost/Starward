@@ -39,79 +39,94 @@ public sealed partial class ColorfulTextBlock : UserControl
     public partial string Text { get; set; }
     partial void OnTextChanged(string value)
     {
+        var text = ThisTextBlock;
+        text.Inlines.Clear();
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
         try
         {
-            var text = ThisTextBlock;
-            text.Inlines.Clear();
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                return;
-            }
             var desc = value.AsSpan();
             int lastIndex = 0;
-            for (int i = 0; i < desc.Length; i++)
+            int i = 0;
+            while (i < desc.Length)
             {
                 // 换行
-                if (desc[i] == '\\' && desc[i + 1] == 'n')
+                if (desc[i] == '\\' && i + 1 < desc.Length && desc[i + 1] == 'n')
                 {
-                    text.Inlines.Add(new Run { Text = desc[lastIndex..i].ToString() });
+                    AddRun(text.Inlines, desc[lastIndex..i]);
                     text.Inlines.Add(new LineBreak());
-                    i += 1;
-                    lastIndex = i + 1;
+                    i += 2;
+                    lastIndex = i;
+                    continue;
                 }
                 // 颜色
-                if (desc[i] == '<' && desc[i + 1] == 'c')
+                if (desc[i] == '<' && desc[i..].StartsWith("<color=#"))
                 {
-                    text.Inlines.Add(new Run { Text = desc[lastIndex..i].ToString() });
-                    var colorLength = desc.Slice(i + 8).IndexOf('>');
-                    var colorString = desc.Slice(i + 8, colorLength);
-                    var color = Convert.FromHexString(colorString);
-                    var textLength = desc.Slice(i + 9 + colorLength).IndexOf('<');
-                    if (colorLength == 8)
+                    int colorEnd = desc[i..].IndexOf('>');
+                    if (colorEnd > 0)
                     {
-                        text.Inlines.Add(new Run
+                        var colorString = desc.Slice(i + 8, colorEnd - 8);
+                        int contentStart = i + colorEnd + 1;
+                        int textLength = desc[contentStart..].IndexOf("</color>");
+                        if (textLength >= 0 && TryParseColor(colorString, out var color))
                         {
-                            Text = desc.Slice(i + 9 + colorLength, textLength).ToString(),
-                            Foreground = new SolidColorBrush(Color.FromArgb(color[3], color[0], color[1], color[2])),
-                        });
+                            AddRun(text.Inlines, desc[lastIndex..i]);
+                            text.Inlines.Add(new Run
+                            {
+                                Text = desc.Slice(contentStart, textLength).ToString(),
+                                Foreground = new SolidColorBrush(color),
+                            });
+                            i = contentStart + textLength + 8;
+                            lastIndex = i;
+                            continue;
+                        }
                     }
-                    else if (colorLength == 6)
-                    {
-                        text.Inlines.Add(new Run
-                        {
-                            Text = desc.Slice(i + 9 + colorLength, textLength).ToString(),
-                            Foreground = new SolidColorBrush(Color.FromArgb(0xFF, color[0], color[1], color[2])),
-                        });
-                    }
-                    else
-                    {
-                        text.Inlines.Add(new Run
-                        {
-                            Text = desc.Slice(i + 9 + colorLength, textLength).ToString(),
-                        });
-                    }
-                    i += 16 + colorLength + textLength;
-                    lastIndex = i + 1;
                 }
                 // 引用
-                if (desc[i] == '<' && desc[i + 1] == 'i')
+                if (desc[i] == '<' && desc[i..].StartsWith("<i>"))
                 {
-                    text.Inlines.Add(new Run { Text = desc[lastIndex..i].ToString() });
-                    var length = desc.Slice(i + 3).IndexOf('<');
-                    text.Inlines.Add(new Run
+                    int contentStart = i + 3;
+                    int textLength = desc[contentStart..].IndexOf("</i>");
+                    if (textLength >= 0)
                     {
-                        Text = desc.Slice(i + 3, length).ToString(),
-                        FontStyle = Windows.UI.Text.FontStyle.Italic,
-                    });
-                    i += length + 6;
-                    lastIndex = i + 1;
+                        AddRun(text.Inlines, desc[lastIndex..i]);
+                        text.Inlines.Add(new Run
+                        {
+                            Text = desc.Slice(contentStart, textLength).ToString(),
+                            FontStyle = Windows.UI.Text.FontStyle.Italic,
+                        });
+                        i = contentStart + textLength + 4;
+                        lastIndex = i;
+                        continue;
+                    }
                 }
-                // 结尾
-                if (i == desc.Length - 1)
+                // 链接
+                if (desc[i] == '{' && desc[i..].StartsWith("{LINK#"))
                 {
-                    text.Inlines.Add(new Run { Text = desc.Slice(lastIndex).ToString() });
+                    int idEnd = desc[i..].IndexOf('}');
+                    if (idEnd > 0)
+                    {
+                        int contentStart = i + idEnd + 1;
+                        int textLength = desc[contentStart..].IndexOf("{/LINK}");
+                        if (textLength >= 0)
+                        {
+                            AddRun(text.Inlines, desc[lastIndex..i]);
+                            text.Inlines.Add(new Run
+                            {
+                                Text = desc.Slice(contentStart, textLength).ToString(),
+                                TextDecorations = Windows.UI.Text.TextDecorations.Underline,
+                            });
+                            i = contentStart + textLength + 7;
+                            lastIndex = i;
+                            continue;
+                        }
+                    }
                 }
+                i++;
             }
+            AddRun(text.Inlines, desc[lastIndex..]);
         }
         catch (Exception ex)
         {
@@ -119,6 +134,52 @@ public sealed partial class ColorfulTextBlock : UserControl
             ThisTextBlock.Inlines.Clear();
             ThisTextBlock.Text = value;
         }
+    }
+
+
+    private static void AddRun(InlineCollection inlines, ReadOnlySpan<char> text)
+    {
+        if (!text.IsEmpty)
+        {
+            inlines.Add(new Run { Text = text.ToString() });
+        }
+    }
+
+
+    private static bool TryParseColor(ReadOnlySpan<char> text, out Color color)
+    {
+        color = default;
+        if (text.Length is not (6 or 8))
+        {
+            return false;
+        }
+        Span<byte> bytes = stackalloc byte[4];
+        for (int i = 0; i < text.Length; i += 2)
+        {
+            int high = HexValue(text[i]);
+            int low = HexValue(text[i + 1]);
+            if (high < 0 || low < 0)
+            {
+                return false;
+            }
+            bytes[i / 2] = (byte)((high << 4) | low);
+        }
+        color = text.Length == 6
+            ? Color.FromArgb(0xFF, bytes[0], bytes[1], bytes[2])
+            : Color.FromArgb(bytes[3], bytes[0], bytes[1], bytes[2]);
+        return true;
+    }
+
+
+    private static int HexValue(char c)
+    {
+        return c switch
+        {
+            >= '0' and <= '9' => c - '0',
+            >= 'a' and <= 'f' => c - 'a' + 10,
+            >= 'A' and <= 'F' => c - 'A' + 10,
+            _ => -1,
+        };
     }
 
 
