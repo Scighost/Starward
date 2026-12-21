@@ -3191,4 +3191,10 @@
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Объединение завершено</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Пробный</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Поддержка</value>
+  </data>
 </root>

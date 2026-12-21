@@ -3187,4 +3187,10 @@ After retrieving the data, you can save it to the database in any language or ex
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Merge completed</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Trial</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Support</value>
+  </data>
 </root>

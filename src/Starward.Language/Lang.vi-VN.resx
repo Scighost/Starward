@@ -3187,4 +3187,10 @@ Sau khi lấy được dữ liệu, bạn có thể lưu dữ liệu ở bất k
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Hợp nhất hoàn tất</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Dùng Thử</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Hỗ Trợ</value>
+  </data>
 </root>

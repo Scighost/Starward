@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using Starward.Core;
@@ -14,6 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Windows.UI;
 
 
 namespace Starward.Features.GameRecord.Genshin;
@@ -190,6 +192,35 @@ public sealed partial class ImaginariumTheaterPage : PageBase
 
 
 
+    public static List<int> GetNormalMedalRoundList(List<int>? list, int difficultyId)
+    {
+        if (list is null)
+        {
+            return new List<int>();
+        }
+        return difficultyId == 5 ? list.Take(10).ToList() : list;
+    }
+
+
+
+    public static List<int> GetExtraMedalRoundList(List<int>? list, int difficultyId)
+    {
+        if (list is null || difficultyId != 5)
+        {
+            return new List<int>();
+        }
+        return list.Skip(10).ToList();
+    }
+
+
+
+    public static Visibility ExtraMedalDividerVisibility(List<int>? list, int difficultyId)
+    {
+        return difficultyId == 5 && list?.Count > 10 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+
+
     public static string PerformancesTime(int second)
     {
         var ts = TimeSpan.FromSeconds(second);
@@ -254,6 +285,42 @@ public sealed partial class ImaginariumTheaterPage : PageBase
         {
             0 => 0.3,
             _ => 1,
+        };
+    }
+
+
+
+    private static readonly SolidColorBrush TrialAvatarBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0xE5, 0x78, 0x82));
+
+    private static readonly SolidColorBrush SupportAvatarBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x4F, 0x8C, 0xC9));
+
+    private static readonly SolidColorBrush TransparentBrush = new SolidColorBrush(Color.FromArgb(0x00, 0x00, 0x00, 0x00));
+
+
+    public static Visibility AvatarTypeVisibility(int avatarType)
+    {
+        return avatarType is 2 or 3 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+
+    public static Brush AvatarTypeBrush(int avatarType)
+    {
+        return avatarType switch
+        {
+            2 => TrialAvatarBrush,
+            3 => SupportAvatarBrush,
+            _ => TransparentBrush,
+        };
+    }
+
+
+    public static string AvatarTypeText(int avatarType)
+    {
+        return avatarType switch
+        {
+            2 => Lang.ImaginariumTheaterPage_TrialAvatar,
+            3 => Lang.ImaginariumTheaterPage_SupportAvatar,
+            _ => "",
         };
     }
 

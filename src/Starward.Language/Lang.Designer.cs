@@ -4867,6 +4867,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Support 的本地化字符串。
+        /// </summary>
+        public static string ImaginariumTheaterPage_SupportAvatar {
+            get {
+                return ResourceManager.GetString("ImaginariumTheaterPage_SupportAvatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Supporting Cast Characters Assist Other Players 的本地化字符串。
         /// </summary>
         public static string ImaginariumTheaterPage_SupportingCastCharactersAssistOtherPlayers {
@@ -4890,6 +4899,15 @@ namespace Starward.Language {
         public static string ImaginariumTheaterPage_TotalPerformanceDuration {
             get {
                 return ResourceManager.GetString("ImaginariumTheaterPage_TotalPerformanceDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Trial 的本地化字符串。
+        /// </summary>
+        public static string ImaginariumTheaterPage_TrialAvatar {
+            get {
+                return ResourceManager.GetString("ImaginariumTheaterPage_TrialAvatar", resourceCulture);
             }
         }
         

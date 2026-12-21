@@ -3187,4 +3187,10 @@ Después de recuperar los datos, puede guardarlos en la base de datos en cualqui
   <data name="PreMergeWindow_Completed" xml:space="preserve">
     <value>Combinación completada</value>
   </data>
+  <data name="ImaginariumTheaterPage_TrialAvatar" xml:space="preserve">
+    <value>Prueba</value>
+  </data>
+  <data name="ImaginariumTheaterPage_SupportAvatar" xml:space="preserve">
+    <value>Apoyo</value>
+  </data>
 </root>
