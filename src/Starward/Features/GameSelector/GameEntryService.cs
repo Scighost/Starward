@@ -27,7 +27,7 @@ public class GameEntryService
     public static List<GameEntry> GetInstalledEntries()
     {
         using var dapper = DatabaseService.CreateConnection();
-        return dapper.Query<GameEntry>("SELECT * FROM GameEntry WHERE InstallPath IS NOT NULL ORDER BY GameBiz, LauncherId;").ToList();
+        return dapper.Query<GameEntry>("SELECT * FROM GameEntry WHERE InstallPath IS NOT NULL ORDER BY IsPinned DESC, PinnedOrder, GameBiz, LauncherId;").ToList();
     }
 
 

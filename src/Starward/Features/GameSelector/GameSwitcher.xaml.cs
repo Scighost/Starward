@@ -209,6 +209,7 @@ public sealed partial class GameSwitcher : UserControl
         try
         {
             GameEntryService.SavePinnedIcons(PinnedGameIcons);
+            WeakReferenceMessenger.Default.Send(new PinnedGameIconsChangedMessage());
         }
         catch { }
     }
