@@ -46,6 +46,7 @@ public sealed partial class LauncherConfigView : UserControl
         this.Loaded += LauncherConfigView_Loaded;
         WeakReferenceMessenger.Default.Register<LanguageChangedMessage>(this, HandleLanguageChangedMessage);
         WeakReferenceMessenger.Default.Register<GameInstallPathChangedMessage>(this, HandleGameInstallPathChangedMessage);
+        WeakReferenceMessenger.Default.Register<PinnedGameIconsChangedMessage>(this, HandlePinnedGameIconsChangedMessage);
     }
 
 
@@ -518,6 +519,39 @@ public sealed partial class LauncherConfigView : UserControl
         {
             this.Bindings.Update();
             _ = UpdateInstalledGamesAsync();
+        }
+        catch { }
+    }
+
+
+    private void HandlePinnedGameIconsChangedMessage(object sender, PinnedGameIconsChangedMessage m)
+    {
+        try
+        {
+            if (InstalledGames is null || InstalledGames.Count == 0)
+            {
+                return;
+            }
+            List<GameEntry> entries = GameEntryService.GetInstalledEntries();
+            Dictionary<string, InstalledGameModel> modelDict = new();
+            foreach (InstalledGameModel model in InstalledGames)
+            {
+                modelDict.TryAdd(model.GameId.Id, model);
+            }
+            ObservableCollection<InstalledGameModel> list = new();
+            foreach (GameEntry entry in entries)
+            {
+                if (modelDict.Remove(entry.GameId, out InstalledGameModel? model))
+                {
+                    model.IsPinned = entry.IsPinned;
+                    list.Add(model);
+                }
+            }
+            foreach (InstalledGameModel model in modelDict.Values)
+            {
+                list.Add(model);
+            }
+            InstalledGames = list;
         }
         catch { }
     }
