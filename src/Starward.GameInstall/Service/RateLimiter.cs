@@ -5,6 +5,11 @@ namespace Starward.GameInstall.Service;
 internal static class RateLimiter
 {
 
+    /// <summary>
+    /// 令牌桶的最小粒度，同时也是限速时的单次申请上限
+    /// </summary>
+    private const int MINIMUM_UNIT = 1 << 12;
+
     private static TokenBucketRateLimiter _limiter;
 
     public static bool EnableLimit { get; set; }
@@ -21,7 +26,7 @@ internal static class RateLimiter
     public static int SetLimit(int bytesPerSec)
     {
         var oldLimiter = _limiter;
-        int limit = Math.Clamp(bytesPerSec / 10, DownloadService.BUFFER_SIZE, int.MaxValue);
+        int limit = Math.Clamp(bytesPerSec / 10, MINIMUM_UNIT, int.MaxValue);
         _limiter = new TokenBucketRateLimiter(new TokenBucketRateLimiterOptions
         {
             AutoReplenishment = true,
@@ -42,11 +47,19 @@ internal static class RateLimiter
         {
             return;
         }
-        using RateLimitLease lease = await _limiter.AcquireAsync(bytes, cancellation).ConfigureAwait(false);
-        if (!lease.IsAcquired)
+        // 单次读取的字节数可能大于令牌桶容量，按最小粒度拆分申请
+        TokenBucketRateLimiter limiter = _limiter;
+        while (bytes > 0)
         {
-            throw new InvalidOperationException("Rate limit acquire failed.");
+            int size = Math.Min(bytes, MINIMUM_UNIT);
+            using RateLimitLease lease = await limiter.AcquireAsync(size, cancellation).ConfigureAwait(false);
+            if (!lease.IsAcquired)
+            {
+                throw new InvalidOperationException("Rate limit acquire failed.");
+            }
+            bytes -= size;
         }
     }
 
 }
+

@@ -103,12 +103,14 @@ internal class PackageRepairStep : PackageStepBase
 
             Lock _lock = new();
             List<PkgVersionItem> list = new();
-            await _polly.ForEachAsync(_pkgItems, _context.DownloadParallelism, cancellation, async (item, token) =>
+            // 大文件优先校验，减少尾部小文件造成的随机 IO
+            _pkgItems = _pkgItems.OrderByDescending(x => x.FileSize).ToList();
+            await _polly.ForEachAsync(_pkgItems, _context.VerifyParallelism, cancellation, async (item, token) =>
             {
                 if (!item.IsFinished)
                 {
                     string path = Path.Join(_context.InstallPath, item.RemoteName);
-                    if (!await HashService.CheckFileMD5Async(path, item.FileSize, item.MD5, token).ConfigureAwait(false))
+                    if (!await CheckFileMD5Async(path, item.FileSize, item.MD5, token).ConfigureAwait(false))
                     {
                         lock (_lock)
                         {

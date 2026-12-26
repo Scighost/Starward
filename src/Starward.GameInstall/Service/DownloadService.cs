@@ -10,7 +10,25 @@ namespace Starward.GameInstall.Service;
 internal class DownloadService
 {
 
-    public const int BUFFER_SIZE = 8192;
+    /// <summary>
+    /// 256KB 缓冲，减少读写系统调用次数
+    /// </summary>
+    public const int BUFFER_SIZE = 1 << 18;
+
+    /// <summary>
+    /// zstd 解压管道的暂停阈值
+    /// </summary>
+    private const int PIPE_PAUSE_THRESHOLD = 4 << 20;
+
+    /// <summary>
+    /// zstd 解压管道的恢复阈值
+    /// </summary>
+    private const int PIPE_RESUME_THRESHOLD = 1 << 20;
+
+    /// <summary>
+    /// zstd 解压管道最小段大小
+    /// </summary>
+    private const int PIPE_SEGMENT_SIZE = 1 << 18;
 
 
     private readonly ILogger<DownloadService> _logger;
@@ -27,6 +45,23 @@ internal class DownloadService
 
 
 
+    /// <summary>
+    /// 打开异步、无内部缓冲的写入流
+    /// </summary>
+    internal static FileStream OpenWriteStream(string path)
+    {
+        return new FileStream(path, new FileStreamOptions
+        {
+            Mode = FileMode.OpenOrCreate,
+            Access = FileAccess.ReadWrite,
+            Share = FileShare.ReadWrite,
+            BufferSize = 0,
+            Options = FileOptions.Asynchronous | FileOptions.SequentialScan,
+        });
+    }
+
+
+
 
     /// <summary>
     /// 下载文件到指定路径，支持断点续传，不含 MD5 校验
@@ -39,7 +74,7 @@ internal class DownloadService
         {
             Directory.CreateDirectory(folder);
         }
-        using FileStream fs = File.Open(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite);
+        using FileStream fs = OpenWriteStream(path);
         if (fs.Length >= size)
         {
             fs.SetLength(size);
@@ -106,7 +141,7 @@ internal class DownloadService
         {
             Directory.CreateDirectory(folder);
         }
-        using FileStream fs = File.Open(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite);
+        using FileStream fs = OpenWriteStream(path);
         if (fs.Length >= size)
         {
             fs.SetLength(size);
@@ -203,7 +238,10 @@ internal class DownloadService
         long networkBytes = 0, storageBytes = 0;
         using HttpResponseMessage response = await _httpService.GetAsync(url, cancellation).ConfigureAwait(false);
         using Stream hs = await response.Content.ReadAsStreamAsync(cancellation).ConfigureAwait(false);
-        Pipe pipe = new();
+        Pipe pipe = new(new PipeOptions(pauseWriterThreshold: PIPE_PAUSE_THRESHOLD,
+                                        resumeWriterThreshold: PIPE_RESUME_THRESHOLD,
+                                        minimumSegmentSize: PIPE_SEGMENT_SIZE,
+                                        useSynchronizationContext: false));
         using ZstandardStream ds = new(pipe.Reader.AsStream(), CompressionMode.Decompress);
 
         async Task ProduceAsync()
@@ -273,5 +311,4 @@ internal class DownloadService
 
 
 }
-
 

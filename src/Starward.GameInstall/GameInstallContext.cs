@@ -3,6 +3,7 @@ using Starward.Core;
 using Starward.Core.HoYoPlay;
 using Starward.GameInstall.Model;
 using Starward.GameInstall.Step;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
@@ -58,9 +59,16 @@ internal class GameInstallContext
 
     internal bool IsHddStorage { get; set; }
 
+    internal bool QuickVerify { get; set; }
+
     internal int DownloadParallelism { get; set; } = Environment.ProcessorCount;
 
     internal int PatchParallelism { get; set; } = Environment.ProcessorCount;
+
+    internal int VerifyParallelism { get; set; } = Environment.ProcessorCount;
+
+
+
 
 
 

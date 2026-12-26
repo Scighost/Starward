@@ -26,9 +26,12 @@ internal class ChunkUpdateStep : ChunkStepBase
 
     private List<SophonChunkItem>? _chunkItems;
 
-    private Dictionary<string, SophonChunkItem>? _oldFileDict;
+    /// <summary>
+    /// 旧版本 chunk 的位置信息，只保留定位所需字段，避免同时持有新旧两份完整清单
+    /// </summary>
+    private readonly record struct OldChunkItem(string File, long Offset, long UncompressedSize);
 
-    private Dictionary<string, SophonChunkItem>? _oldChunkDict;
+    private Dictionary<string, OldChunkItem>? _oldChunkDict;
 
     private List<string>? _deleteFiles;
 
@@ -54,16 +57,15 @@ internal class ChunkUpdateStep : ChunkStepBase
         {
             List<SophonChunkItem> oldChunkItems = await _gameResourceService.GetSophonChunkItemsAsync(_context.GameId, _branch.Main, _context.InstallPath, _context.CategoryScenario, _context.AudioLanguage, localVersion, cancellation).ConfigureAwait(false);
             Dictionary<string, SophonChunkItem> oldFileDict = new();
-            Dictionary<string, SophonChunkItem> oldChunkDict = new();
+            Dictionary<string, OldChunkItem> oldChunkDict = new();
             foreach (SophonChunkItem chunkItem in oldChunkItems)
             {
                 oldFileDict.TryAdd(chunkItem.ChunkFile.File, chunkItem);
                 foreach (SophonChunk? chunk in chunkItem.ChunkFile.Chunks)
                 {
-                    oldChunkDict.TryAdd(chunk.Id, new SophonChunkItem(chunkItem.ManifestUrl, chunkItem.ChunkFile, chunk));
+                    oldChunkDict.TryAdd(chunk.Id, new OldChunkItem(chunkItem.ChunkFile.File, chunk.Offset, chunk.UncompressedSize));
                 }
             }
-            _oldFileDict = oldFileDict;
             _oldChunkDict = oldChunkDict;
             var chunkItems = await _gameResourceService.GetSophonChunkItemsAsync(_context.GameId, _branch.Main, _context.InstallPath, _context.CategoryScenario, _context.AudioLanguage, null, cancellation).ConfigureAwait(false);
             _chunkItems = new();
@@ -217,6 +219,7 @@ internal class ChunkUpdateStep : ChunkStepBase
             {
                 File.Move(path_target_temp, path_target, true);
                 HardLinkService.InsertGameFileItem(_context.GameId, path_target, item.PatchFile.Size, item.PatchFile.Md5);
+                _context.MarkFileVerified(path_target);
             }
             else
             {
@@ -297,7 +300,7 @@ internal class ChunkUpdateStep : ChunkStepBase
             long networkBytes = 0, storageBytes = 0;
             try
             {
-                using FileStream fs = File.Open(path_tmp, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite);
+                using FileStream fs = DownloadService.OpenWriteStream(path_tmp);
                 foreach (SophonChunk? chunk in item.ChunkFile.Chunks)
                 {
                     fs.Position = chunk.Offset;
@@ -311,12 +314,12 @@ internal class ChunkUpdateStep : ChunkStepBase
                     else
                     {
                         fs.Position = chunk.Offset;
-                        if (_oldChunkDict?.TryGetValue(chunk.Id, out SophonChunkItem? oldChunk) ?? false)
+                        if (_oldChunkDict is not null && _oldChunkDict.TryGetValue(chunk.Id, out OldChunkItem oldChunk))
                         {
-                            string path_source = Path.Join(_context.InstallPath, oldChunk.ChunkFile.File);
-                            if (File.Exists(path_source) && oldChunk.Chunk is not null && new FileInfo(path_source).Length >= oldChunk.Chunk.Offset + oldChunk.Chunk.UncompressedSize)
+                            string path_source = Path.Join(_context.InstallPath, oldChunk.File);
+                            if (File.Exists(path_source) && new FileInfo(path_source).Length >= oldChunk.Offset + oldChunk.UncompressedSize)
                             {
-                                using var fs_source = new FileSliceStream(path_source, oldChunk.Chunk.Offset, oldChunk.Chunk.UncompressedSize);
+                                using var fs_source = new FileSliceStream(path_source, oldChunk.Offset, oldChunk.UncompressedSize);
                                 if (await HashService.CheckStreamMD5Async(fs_source, chunk.UncompressedSize, chunk.UncompressedMd5, token).ConfigureAwait(false))
                                 {
                                     fs_source.Position = 0;
@@ -359,6 +362,7 @@ internal class ChunkUpdateStep : ChunkStepBase
             {
                 File.Move(path_tmp, fullPath, true);
                 HardLinkService.InsertGameFileItem(_context.GameId, fullPath, storageSize, md5);
+                _context.MarkFileVerified(fullPath);
             }
             else
             {
