@@ -38,6 +38,15 @@ public class GameInstallController : GameInstaller.GameInstallerBase
 
 
 
+    public override Task<QuickVerifyMessage> SetQuickVerify(QuickVerifyMessage request, ServerCallContext context)
+    {
+        GameInstallEnv.EnableQuickVerify = request.Enable;
+        _logger.LogInformation("Set quick verify: {Enable}", GameInstallEnv.EnableQuickVerify);
+        return Task.FromResult(new QuickVerifyMessage { Enable = GameInstallEnv.EnableQuickVerify });
+    }
+
+
+
     public override async Task<GameInstallProgressDTO> CreateContext(GameInstallRequestDTO request, ServerCallContext context)
     {
         var progress = await _gameInstallRunner.CreateContextAsync(GameInstallRequest.FromDTO(request), context.CancellationToken).ConfigureAwait(false);

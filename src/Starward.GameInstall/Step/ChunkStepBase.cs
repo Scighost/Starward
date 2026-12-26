@@ -66,7 +66,7 @@ internal class ChunkStepBase : StepBase
         long networkBytes = 0, storageBytes = 0;
         try
         {
-            using FileStream fs = File.Open(path_tmp, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite);
+            using FileStream fs = DownloadService.OpenWriteStream(path_tmp);
             foreach (var chunk in item.ChunkFile.Chunks)
             {
                 fs.Position = chunk.Offset;
@@ -98,6 +98,7 @@ internal class ChunkStepBase : StepBase
         {
             File.Move(path_tmp, fullPath, true);
             HardLinkService.InsertGameFileItem(_context.GameId, fullPath, storageSize, item.ChunkFile.Md5);
+            _context.MarkFileVerified(fullPath);
             return;
         }
         else
@@ -150,6 +151,7 @@ internal class ChunkStepBase : StepBase
         {
             File.Move(path_tmp, fullPath, true);
             HardLinkService.InsertGameFileItem(_context.GameId, fullPath, size, md5);
+            _context.MarkFileVerified(fullPath);
             return;
         }
         else
@@ -200,6 +202,7 @@ internal class ChunkStepBase : StepBase
         {
             File.Move(path_tmp, fullPath, true);
             HardLinkService.InsertGameFileItem(_context.GameId, fullPath, size, item.DiffFile.DiffFileMd5);
+            _context.MarkFileVerified(fullPath);
             return;
         }
         else
@@ -221,6 +224,7 @@ internal class ChunkStepBase : StepBase
             _context.AddNetworkBytes(networkSize);
             _context.AddStorageBytes(storageSize);
             _context.AddHardLinkBytes(storageSize);
+            _context.MarkFileVerified(path);
             item.NetworkSize = networkSize;
             item.StorageSize = storageSize;
             item.IsFinished = true;
@@ -234,7 +238,7 @@ internal class ChunkStepBase : StepBase
 
     protected async Task<bool> CheckFileMD5Async(SophonFileItem item, string path, long networkSize, long storageSize, string md5, bool addContextBytes, CancellationToken cancellation = default)
     {
-        if (await HashService.CheckFileMD5Async(path, storageSize, md5, cancellation).ConfigureAwait(false))
+        if (await CheckFileMD5Async(path, storageSize, md5, cancellation).ConfigureAwait(false))
         {
             if (addContextBytes)
             {

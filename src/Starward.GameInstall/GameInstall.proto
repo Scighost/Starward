@@ -14,6 +14,7 @@ service GameInstaller {
   rpc StopTask (GameInstallRequestDTO) returns (GameInstallProgressDTO);
   rpc GetRateLimiter (EmptyMessage) returns (RateLimiterMessage);
   rpc SetRateLimiter (RateLimiterMessage) returns (RateLimiterMessage);
+  rpc SetQuickVerify (QuickVerifyMessage) returns (QuickVerifyMessage);
   rpc UninstallGame (UninstallGameRequestDTO) returns (UninstallGameResponse);
 }
 
@@ -81,6 +82,10 @@ message GameInstallProgressList {
 message RateLimiterMessage {
   bool  enable           = 1;
   int32 bytes_per_second = 2;
+}
+
+message QuickVerifyMessage {
+  bool enable = 1;
 }
 
 message UninstallGameRequestDTO {

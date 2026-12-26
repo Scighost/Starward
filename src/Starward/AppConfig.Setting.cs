@@ -161,6 +161,15 @@ public static partial class AppConfig
     }
 
     /// <summary>
+    /// 快速校验：文件的大小、修改时间和文件 ID 与记录一致时跳过 MD5 计算
+    /// </summary>
+    public static bool EnableQuickVerify
+    {
+        get => GetValue(false);
+        set => SetValue(value);
+    }
+
+    /// <summary>
     /// 原神HDR
     /// </summary>
     public static bool EnableGenshinHDR

@@ -53,7 +53,9 @@ internal class ChunkRepairStep : ChunkStepBase
             _logger.LogInformation("Start verifying {count} chunk files.", _chunkItems.Count);
 
             Lock _lock = new();
-            await _polly.ForEachAsync(_chunkItems, _context.DownloadParallelism, cancellation, async (item, token) =>
+            // 大文件优先校验，减少尾部小文件造成的随机 IO
+            List<SophonChunkItem> verifyItems = _chunkItems.OrderByDescending(x => x.ChunkFile.Size).ToList();
+            await _polly.ForEachAsync(verifyItems, _context.VerifyParallelism, cancellation, async (item, token) =>
             {
                 if (AddBytesIfFinished(item))
                 {

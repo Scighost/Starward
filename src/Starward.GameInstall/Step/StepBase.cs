@@ -107,6 +107,31 @@ internal class StepBase
     }
 
 
+
+    /// <summary>
+    /// 校验文件 MD5，本次会话已校验过或开启快速校验且数据库记录一致时跳过哈希计算
+    /// </summary>
+    protected async Task<bool> CheckFileMD5Async(string path, long size, string md5, CancellationToken cancellation = default)
+    {
+        if (_context.IsFileVerifiedInSession(path, size))
+        {
+            return true;
+        }
+        // 临时文件不在数据库记录中，跳过快速校验
+        if (_context.QuickVerify && !path.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) && HardLinkService.IsFileUnchanged(path, size, md5))
+        {
+            _context.MarkFileVerified(path);
+            return true;
+        }
+        if (await HashService.CheckFileMD5Async(path, size, md5, cancellation).ConfigureAwait(false))
+        {
+            _context.MarkFileVerified(path);
+            return true;
+        }
+        return false;
+    }
+
+
     protected virtual async Task MoveCachedResourceAsync(CancellationToken cancellation = default)
     {
         GameConfig config = _context.GameConfig;

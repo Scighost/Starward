@@ -30,6 +30,25 @@
 
             <Button Margin="0,12,0,0" Content="{x:Bind lang:Lang.Common_Confirm, Mode=OneTime}" />
 
+            <!--  文件校验  -->
+            <TextBlock Margin="0,32,0,0"
+                       FontSize="20"
+                       Text="{x:Bind lang:Lang.DownloadSettingPage_FileVerification, Mode=OneTime}" />
+            <ToggleSwitch Margin="0,4,0,0"
+                          IsOn="{x:Bind EnableQuickVerify, Mode=TwoWay}"
+                          OffContent="{x:Bind lang:Lang.DownloadSettingPage_QuickVerify, Mode=OneTime}"
+                          OnContent="{x:Bind lang:Lang.DownloadSettingPage_QuickVerify, Mode=OneTime}" />
+            <TextBlock Margin="0,4,0,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.DownloadSettingPage_QuickVerifyDescription, Mode=OneTime}"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,4,0,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="{x:Bind lang:Lang.DownloadSettingPage_QuickVerifyWarning, Mode=OneTime}"
+                       TextWrapping="Wrap" />
+
 
         </StackPanel>
     </ScrollViewer>

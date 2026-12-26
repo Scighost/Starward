@@ -197,9 +197,12 @@ public class GameInstallRunner
             bool isHdd = Helper.IsDeviceSeekPenalty(context.InstallPath) ?? false;
             int cpuCount = Environment.ProcessorCount;
             context.IsHddStorage = isHdd;
-            context.DownloadParallelism = isHdd ? 2 : cpuCount;
-            context.PatchParallelism = isHdd ? 1 : cpuCount;
-            _logger.LogInformation("Storage type: {storageType}, download parallelism: {downloadParallelism}, patch parallelism: {patchParallelism}.", isHdd ? "HDD" : "SSD or unknown", context.DownloadParallelism, context.PatchParallelism);
+            context.QuickVerify = GameInstallEnv.EnableQuickVerify;
+            // 并发过高会让磁盘队列和 CPU 饱和，导致整个系统卡顿，这里取一个兼顾吞吐和响应的值
+            context.DownloadParallelism = isHdd ? 2 : Math.Clamp(cpuCount, 4, 8);
+            context.PatchParallelism = isHdd ? 1 : Math.Clamp(cpuCount / 2, 2, 8);
+            context.VerifyParallelism = isHdd ? 1 : Math.Clamp(cpuCount / 2, 2, 6);
+            _logger.LogInformation("Storage type: {storageType}, download parallelism: {downloadParallelism}, patch parallelism: {patchParallelism}, verify parallelism: {verifyParallelism}.", isHdd ? "HDD" : "SSD or unknown", context.DownloadParallelism, context.PatchParallelism, context.VerifyParallelism);
             return context;
         }
         catch
@@ -254,6 +257,12 @@ public class GameInstallRunner
         }
         finally
         {
+            try
+            {
+                // 等待文件记录写入队列清空，避免任务结束后最后一批记录丢失
+                await HardLinkService.FlushAsync().ConfigureAwait(false);
+            }
+            catch { }
             context.ExecuteLock.Release();
         }
     }
