@@ -182,7 +182,7 @@ internal class GameRecordStarRailService : GameRecordServiceBase
     {
         using var dapper = DatabaseService.CreateConnection();
         return dapper.Query<SimulatedUniverseRecordBasic>("""
-            SELECT ScheduleId, FinishCount, ScheduleBegin, ScheduleEnd FROM StarRailSimulatedUniverseRecord WHERE Uid=@Uid ORDER BY ScheduleId DESC;
+            SELECT ScheduleId, FinishCount, ScheduleBegin, ScheduleEnd FROM StarRailSimulatedUniverseRecord WHERE Uid=@Uid ORDER BY ScheduleBegin DESC, ScheduleId DESC;
             """, new { role.Uid }).ToList();
     }
 
