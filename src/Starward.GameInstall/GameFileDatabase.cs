@@ -26,7 +26,8 @@ public class GameFileDatabase
         }
         var con = new SqliteConnection(connectionString);
         con.Open();
-        con.Execute("PRAGMA busy_timeout = 5000;");
+        // WAL 模式下 NORMAL 减少每次提交的磁盘同步开销，异常退出最多丢失最近若干个已提交事务
+        con.Execute("PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL;");
         return con;
     }
 
