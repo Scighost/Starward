@@ -256,6 +256,12 @@ public class GameInstallRunner
         }
         finally
         {
+            try
+            {
+                // 等待文件记录写入队列清空，避免任务结束后最后一批记录丢失
+                await HardLinkService.FlushAsync().ConfigureAwait(false);
+            }
+            catch { }
             context.ExecuteLock.Release();
         }
     }
