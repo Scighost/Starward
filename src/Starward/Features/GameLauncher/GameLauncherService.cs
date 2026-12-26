@@ -403,9 +403,12 @@ internal partial class GameLauncherService
     /// <returns></returns>
     public async Task<Process?> GetGameProcessAsync(GameId gameId, CancellationToken cancellation)
     {
-        int currentSessionId = Process.GetCurrentProcess().SessionId;
-        var name = (await GetGameExeNameAsync(gameId, cancellation)).Replace(".exe", "");
-        return Process.GetProcessesByName(name).Where(x => x.SessionId == currentSessionId && !IsProcessPending(x)).FirstOrDefault();
+        var name = (await GetGameExeNameAsync(gameId, cancellation).ConfigureAwait(false)).Replace(".exe", "");
+        return await Task.Run(() =>
+        {
+            int currentSessionId = Process.GetCurrentProcess().SessionId;
+            return Process.GetProcessesByName(name).Where(x => x.SessionId == currentSessionId && !IsProcessPending(x)).FirstOrDefault();
+        }, cancellation).ConfigureAwait(false);
     }
 
 
