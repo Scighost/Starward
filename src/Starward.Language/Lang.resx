@@ -1503,6 +1503,18 @@ Do you accept the risk and continue to use it?</value>
   <data name="DownloadSettingPage_TheNumber0MeansNoSpeedLimit" xml:space="preserve">
     <value>The number 0 means no speed limit.</value>
   </data>
+  <data name="DownloadSettingPage_FileVerification" xml:space="preserve">
+    <value>File Verification</value>
+  </data>
+  <data name="DownloadSettingPage_QuickVerify" xml:space="preserve">
+    <value>Quick Verify</value>
+  </data>
+  <data name="DownloadSettingPage_QuickVerifyDescription" xml:space="preserve">
+    <value>Files whose size, last write time and file identity all match the previous record are trusted without recalculating MD5, which makes verification much faster.</value>
+  </data>
+  <data name="DownloadSettingPage_QuickVerifyWarning" xml:space="preserve">
+    <value>If a file is modified without changing its size or last write time, the change may not be detected.</value>
+  </data>
   <data name="SettingPage_Download" xml:space="preserve">
     <value>Download</value>
   </data>

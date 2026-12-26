@@ -197,6 +197,7 @@ public class GameInstallRunner
             bool isHdd = Helper.IsDeviceSeekPenalty(context.InstallPath) ?? false;
             int cpuCount = Environment.ProcessorCount;
             context.IsHddStorage = isHdd;
+            context.QuickVerify = GameInstallEnv.EnableQuickVerify;
             // 并发过高会让磁盘队列和 CPU 饱和，导致整个系统卡顿，这里取一个兼顾吞吐和响应的值
             context.DownloadParallelism = isHdd ? 2 : Math.Clamp(cpuCount, 4, 8);
             context.PatchParallelism = isHdd ? 1 : Math.Clamp(cpuCount / 2, 2, 8);

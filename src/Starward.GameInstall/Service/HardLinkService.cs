@@ -226,6 +226,52 @@ public static class HardLinkService
 
 
 
+    /// <summary>
+    /// 快速校验：数据库记录的大小、MD5、修改时间和文件 ID 都与当前文件一致时，认为文件没有被改动
+    /// </summary>
+    public static bool IsFileUnchanged(string path, long size, string md5)
+    {
+        try
+        {
+            path = Path.GetFullPath(path);
+            using var con = GameFileDatabase.CreateConnection();
+            GameFileItem? item = con.QueryFirstOrDefault<GameFileItem>("SELECT * FROM GameFile WHERE Path = @path LIMIT 1;", new { path });
+            if (item is null)
+            {
+                return false;
+            }
+            if (item.Size != size || !string.Equals(item.MD5, md5, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+            FileInfo info = new(path);
+            if (!info.Exists || info.Length != size)
+            {
+                return false;
+            }
+            if (info.LastWriteTime.ToFileTimeUtc() != item.LastWriteTime)
+            {
+                return false;
+            }
+            if (new DriveInfo(path).DriveFormat is not "NTFS" and not "ReFS")
+            {
+                return false;
+            }
+            using var handle = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            var id = Kernel32.GetFileInformationByHandleEx<Kernel32.FILE_ID_INFO>(handle, Kernel32.FILE_INFO_BY_HANDLE_CLASS.FileIdInfo);
+            GameFileItem current = new() { FileId = id.FileId, VolumeSerialNumber = id.VolumeSerialNumber };
+            return current.VolumeSerialNumber == item.VolumeSerialNumber
+                   && current.FileIdLow == item.FileIdLow
+                   && current.FileIdHigh == item.FileIdHigh;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+
+
     private static bool TryHardLink(string path, string pathToTarget)
     {
         string? folder = Path.GetDirectoryName(path);
@@ -253,13 +299,25 @@ public static class HardLinkService
     private static async Task UpdateGameFileItemAsync(GameFileItem item, CancellationToken cancellation = default)
     {
         var info = new FileInfo(item.Path);
-        item.Size = info.Length;
-        item.LastWriteTime = info.LastWriteTime.ToFileTimeUtc();
-        item.MD5 = await HashService.GetFileMD5Async(item.Path, cancellation).ConfigureAwait(false);
+        long lastWriteTime = info.LastWriteTime.ToFileTimeUtc();
         using var handle = File.OpenHandle(item.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         var id = Kernel32.GetFileInformationByHandleEx<Kernel32.FILE_ID_INFO>(handle, Kernel32.FILE_INFO_BY_HANDLE_CLASS.FileIdInfo);
-        item.VolumeSerialNumber = id.VolumeSerialNumber;
-        item.FileId = id.FileId;
+        GameFileItem current = new() { FileId = id.FileId, VolumeSerialNumber = id.VolumeSerialNumber };
+        if (GameInstallEnv.EnableQuickVerify
+            && item.Size == info.Length
+            && item.LastWriteTime == lastWriteTime
+            && item.VolumeSerialNumber == current.VolumeSerialNumber
+            && item.FileIdLow == current.FileIdLow
+            && item.FileIdHigh == current.FileIdHigh)
+        {
+            // 文件元数据没有变化，直接复用数据库中的 MD5，省去一次完整哈希
+            return;
+        }
+        item.Size = info.Length;
+        item.LastWriteTime = lastWriteTime;
+        item.MD5 = await HashService.GetFileMD5Async(item.Path, cancellation).ConfigureAwait(false);
+        item.VolumeSerialNumber = current.VolumeSerialNumber;
+        item.FileId = current.FileId;
         InsertGameFileItem(item);
     }
 

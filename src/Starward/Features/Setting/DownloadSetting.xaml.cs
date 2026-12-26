@@ -64,4 +64,46 @@ public sealed partial class DownloadSetting : PageBase
 
 
 
+    #region 快速校验
+
+
+
+    /// <summary>
+    /// 快速校验：大小、修改时间和文件标识一致时跳过 MD5 计算
+    /// </summary>
+    public bool EnableQuickVerify
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                AppConfig.EnableQuickVerify = value;
+                _ = SetQuickVerifyAsync(value);
+            }
+        }
+    } = AppConfig.EnableQuickVerify;
+
+
+
+    private async Task SetQuickVerifyAsync(bool value)
+    {
+        try
+        {
+            if (RpcService.CheckRpcServerRunning())
+            {
+                var client = RpcService.CreateRpcClient<GameInstaller.GameInstallerClient>();
+                await client.SetQuickVerifyAsync(new QuickVerifyMessage { Enable = value }, deadline: DateTime.UtcNow.AddSeconds(3));
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Set quick verify");
+        }
+    }
+
+
+    #endregion
+
+
+
 }

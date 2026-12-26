@@ -238,7 +238,7 @@ internal class ChunkStepBase : StepBase
 
     protected async Task<bool> CheckFileMD5Async(SophonFileItem item, string path, long networkSize, long storageSize, string md5, bool addContextBytes, CancellationToken cancellation = default)
     {
-        if (await HashService.CheckFileMD5Async(path, storageSize, md5, cancellation).ConfigureAwait(false))
+        if (await CheckFileMD5Async(path, storageSize, md5, cancellation).ConfigureAwait(false))
         {
             if (addContextBytes)
             {

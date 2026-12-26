@@ -146,7 +146,7 @@ internal class ChunkUpdateStep : ChunkStepBase
             if (!string.IsNullOrWhiteSpace(item.DiffFile.OriginalFileName))
             {
                 path_source = Path.Join(_context.InstallPath, item.DiffFile.OriginalFileName);
-                if (!await HashService.CheckFileMD5Async(path_source, item.DiffFile.OriginalFileSize, item.DiffFile.OriginalFileMd5, cancellation).ConfigureAwait(false))
+                if (!await CheckFileMD5Async(path_source, item.DiffFile.OriginalFileSize, item.DiffFile.OriginalFileMd5, cancellation).ConfigureAwait(false))
                 {
                     // 原文件错误，跳过，后续由修复步骤兜底
                     if (item.PatchFile.File != item.DiffFile.OriginalFileName)

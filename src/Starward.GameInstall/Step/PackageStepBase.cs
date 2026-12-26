@@ -31,6 +31,7 @@ internal class PackageStepBase : StepBase
         if (await HashService.CheckFileMD5Async(path_tmp, size, md5, cancellation).ConfigureAwait(false))
         {
             File.Move(path_tmp, path, true);
+            _context.MarkFileVerified(path);
         }
         else
         {

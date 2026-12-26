@@ -1883,6 +1883,42 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 File Verification 的本地化字符串。
+        /// </summary>
+        public static string DownloadSettingPage_FileVerification {
+            get {
+                return ResourceManager.GetString("DownloadSettingPage_FileVerification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Quick Verify 的本地化字符串。
+        /// </summary>
+        public static string DownloadSettingPage_QuickVerify {
+            get {
+                return ResourceManager.GetString("DownloadSettingPage_QuickVerify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Files whose size, last write time and file identity all match the previous record are trusted without recalculating MD5, which makes verification much faster. 的本地化字符串。
+        /// </summary>
+        public static string DownloadSettingPage_QuickVerifyDescription {
+            get {
+                return ResourceManager.GetString("DownloadSettingPage_QuickVerifyDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 If a file is modified without changing its size or last write time, the change may not be detected. 的本地化字符串。
+        /// </summary>
+        public static string DownloadSettingPage_QuickVerifyWarning {
+            get {
+                return ResourceManager.GetString("DownloadSettingPage_QuickVerifyWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 DX12 Effect Details 的本地化字符串。
         /// </summary>
         public static string DX12IntroDialog_DX12EffectDetails {

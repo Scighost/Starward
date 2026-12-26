@@ -115,6 +115,7 @@ public static class RpcRunner
 
         builder.Services.AddMemoryCache();
         builder.Services.AddStarwardGameInstall();
+        GameInstallEnv.EnableQuickVerify = AppConfig.EnableQuickVerify;
         builder.Services.AddFusionCache().WithDefaultEntryOptions(op =>
                                          {
                                              op.Duration = TimeSpan.FromMinutes(5);

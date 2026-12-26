@@ -68,7 +68,59 @@ internal class GameInstallContext
     internal int VerifyParallelism { get; set; } = Environment.ProcessorCount;
 
 
+    #region SessionVerified
 
+
+    /// <summary>
+    /// 本次会话中已完整校验通过的文件，值为校验时的大小和修改时间
+    /// </summary>
+    private readonly ConcurrentDictionary<string, (long Size, long LastWriteTimeUtc)> _verifiedFiles = new(StringComparer.OrdinalIgnoreCase);
+
+
+    /// <summary>
+    /// 登记本次会话中已完整校验通过的文件
+    /// </summary>
+    internal void MarkFileVerified(string path)
+    {
+        try
+        {
+            FileInfo info = new(path);
+            if (info.Exists)
+            {
+                _verifiedFiles[path] = (info.Length, info.LastWriteTimeUtc.Ticks);
+            }
+        }
+        catch
+        {
+        }
+    }
+
+
+    /// <summary>
+    /// 文件在本次会话中已校验通过，且此后没有被修改
+    /// </summary>
+    internal bool IsFileVerifiedInSession(string path, long size)
+    {
+        if (!_verifiedFiles.TryGetValue(path, out var verified))
+        {
+            return false;
+        }
+        try
+        {
+            FileInfo info = new(path);
+            return info.Exists
+                && info.Length == size
+                && info.Length == verified.Size
+                && info.LastWriteTimeUtc.Ticks == verified.LastWriteTimeUtc;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+
+    #endregion
 
 
 
