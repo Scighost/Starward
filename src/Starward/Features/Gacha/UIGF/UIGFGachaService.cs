@@ -469,7 +469,12 @@ internal class UIGFGachaService
         using var t = dapper.BeginTransaction();
         var affect = dapper.Execute("""
             INSERT OR REPLACE INTO GenshinGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @Count, @Lang);
+            VALUES (@Uid, @Id,
+                COALESCE(NULLIF(@Name, ''), (SELECT Name FROM GenshinGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @Time, @ItemId,
+                COALESCE(NULLIF(@ItemType, ''), (SELECT ItemType FROM GenshinGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @RankType, @GachaType, @Count,
+                COALESCE(NULLIF(@Lang, ''), (SELECT Lang FROM GenshinGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId)));
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}.", affect, archive.Game);
@@ -595,7 +600,12 @@ internal class UIGFGachaService
         using var t = dapper.BeginTransaction();
         var affect = dapper.Execute("""
             INSERT OR REPLACE INTO StarRailGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, GachaId, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @GachaId, @Count, @Lang);
+            VALUES (@Uid, @Id,
+                COALESCE(NULLIF(@Name, ''), (SELECT Name FROM StarRailGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @Time, @ItemId,
+                COALESCE(NULLIF(@ItemType, ''), (SELECT ItemType FROM StarRailGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @RankType, @GachaType, @GachaId, @Count,
+                COALESCE(NULLIF(@Lang, ''), (SELECT Lang FROM StarRailGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId)));
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}.", affect, archive.Game);
@@ -651,7 +661,12 @@ internal class UIGFGachaService
         using var t = dapper.BeginTransaction();
         var affect = dapper.Execute("""
             INSERT OR REPLACE INTO ZZZGachaItem (Uid, Id, Name, Time, ItemId, ItemType, RankType, GachaType, Count, Lang)
-            VALUES (@Uid, @Id, @Name, @Time, @ItemId, @ItemType, @RankType, @GachaType, @Count, @Lang);
+            VALUES (@Uid, @Id,
+                COALESCE(NULLIF(@Name, ''), (SELECT Name FROM ZZZGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @Time, @ItemId,
+                COALESCE(NULLIF(@ItemType, ''), (SELECT ItemType FROM ZZZGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId), ''),
+                @RankType, @GachaType, @Count,
+                COALESCE(NULLIF(@Lang, ''), (SELECT Lang FROM ZZZGachaItem WHERE Uid=@Uid AND Id=@Id AND ItemId=@ItemId)));
             """, list, t);
         t.Commit();
         _logger.LogInformation("Imported {count} gacha records for {game}.", affect, archive.Game);
