@@ -67,6 +67,16 @@ internal class UrlProtocolService
 
 
 
+    public static GameId? GetStartGameId(Uri uri)
+    {
+        if (uri.Scheme is "starward" && uri.Host is "startgame" && GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz))
+        {
+            return GameId.FromGameBiz(biz);
+        }
+        return null;
+    }
+
+
     public static async Task<bool> HandleUrlProtocolAsync(string url)
     {
         var log = AppConfig.GetLogger<UrlProtocolService>();
@@ -76,17 +86,8 @@ internal class UrlProtocolService
             {
                 if (uri.Host is "startgame")
                 {
-                    if (GameBiz.TryParse(uri.AbsolutePath.Trim('/'), out GameBiz biz) && GameId.FromGameBiz(biz) is GameId gameId)
-                    {
-                        var kvs = HttpUtility.ParseQueryString(uri.Query);
-                        string? installPath = kvs["install_path"];
-                        await AppConfig.GetService<GameLauncherService>().StartGameAsync(gameId, installPath);
-                    }
-                    else
-                    {
-                        throw new ArgumentException($"Cannot parse the game_biz \"{uri.AbsolutePath.Trim('/')}\".");
-                    }
-                    return true;
+                    var gameId = GetStartGameId(uri) ?? throw new ArgumentException($"Cannot parse the game_biz \"{uri.AbsolutePath.Trim('/')}\".");
+                    return await HandleStartGameAsync(gameId, HttpUtility.ParseQueryString(uri.Query)["install_path"]);
                 }
                 if (uri.Host is "playtime")
                 {
@@ -119,5 +120,45 @@ internal class UrlProtocolService
         return false;
     }
 
+
+    private static async Task<bool> HandleStartGameAsync(GameId gameId, string? installPath)
+    {
+        var launcher = AppConfig.GetService<GameLauncherService>();
+        if (gameId.GameBiz.Game is GameBiz.hk4e && AppConfig.GetEnableCutsceneManage(gameId))
+        {
+            // Match StartGameAsync's fallback when the URL does not point to a game executable.
+            if (installPath is not null && !await launcher.IsGameExeExistsAsync(gameId, installPath))
+            {
+                installPath = null;
+            }
+            bool needsUpdate;
+            try
+            {
+                needsUpdate = await launcher.CheckGenshinHotUpdateAsync(gameId, installPath);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"{Lang.GameLauncherPage_HotUpdateCheckFailed}\n{ex.Message}", ex);
+            }
+            if (needsUpdate)
+            {
+                // The launcher page can only update its configured installation.
+                if (installPath is not null)
+                {
+                    string target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(installPath));
+                    string configured = Path.TrimEndingDirectorySeparator(GameLauncherService.GetGameInstallPath(gameId) ?? "");
+                    if (!target.Equals(configured, StringComparison.OrdinalIgnoreCase))
+                    {
+                        User32.MessageBox(HWND.NULL, target, Lang.StartGameButton_HotUpdate);
+                        return true;
+                    }
+                }
+                // Continue application activation instead of starting the game.
+                return false;
+            }
+        }
+        await launcher.StartGameAsync(gameId, installPath);
+        return true;
+    }
 
 }
