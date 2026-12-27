@@ -3,8 +3,10 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using Starward.Features.Database;
+using Starward.Features.GameLauncher;
 using Starward.Features.GamepadControl;
 using Starward.Features.Passport;
+using Starward.Features.UrlProtocol;
 using Starward.Features.ViewHost;
 using Starward.Features.Widget;
 using System;
@@ -95,7 +97,7 @@ public partial class App : Application
         instance = AppInstance.FindOrRegisterForKey("Starward.Main");
         if (!instance.IsCurrent)
         {
-            await instance.RedirectActivationToAsync(instance.GetActivatedEventArgs());
+            await instance.RedirectActivationToAsync(AppInstance.GetCurrent().GetActivatedEventArgs());
             Environment.Exit(0);
         }
         instance = AppInstance.GetCurrent();
@@ -109,6 +111,7 @@ public partial class App : Application
         {
             m_MainWindow = new MainWindow();
             m_MainWindow.Activate();
+            NavigateToGameLauncher(args.FirstOrDefault());
         }
     }
 
@@ -138,6 +141,15 @@ public partial class App : Application
 
 
 
+    private static void NavigateToGameLauncher(string? url)
+    {
+        if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && UrlProtocolService.GetStartGameId(uri) is { } gameId)
+        {
+            WeakReferenceMessenger.Default.Send(new MainViewNavigateMessage(typeof(GameLauncherPage), gameId));
+        }
+    }
+
+
     private void AppInstance_Activated(object? sender, AppActivationArguments e)
     {
         try
@@ -149,7 +161,11 @@ public partial class App : Application
                 if (args.Length > 1)
                 {
                     string? url = args[1];
-                    if (url?.StartsWith("starward-hyp-login://") ?? false)
+                    if (url?.StartsWith("starward://", StringComparison.OrdinalIgnoreCase) ?? false)
+                    {
+                        _uiDispatcherQueue.TryEnqueue(() => NavigateToGameLauncher(url));
+                    }
+                    else if (url?.StartsWith("starward-hyp-login://") ?? false)
                     {
                         WeakReferenceMessenger.Default.Send(new HypThirdPartyLoginMessage(url));
                     }
