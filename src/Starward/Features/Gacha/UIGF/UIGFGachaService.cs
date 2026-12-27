@@ -289,6 +289,21 @@ internal class UIGFGachaService
     #region Import
 
 
+    private static void ApplyArchiveLanguage<T>(UIGF4GachaArchive<T> archive) where T : GachaLogItem
+    {
+        if (string.IsNullOrWhiteSpace(archive.Lang))
+        {
+            return;
+        }
+        foreach (T item in archive.List)
+        {
+            if (string.IsNullOrWhiteSpace(item.Lang))
+            {
+                item.Lang = archive.Lang;
+            }
+        }
+    }
+
 
     public async Task<List<GachaUidArchiveDisplay>> ImportFileAsync(string path)
     {
@@ -300,6 +315,7 @@ internal class UIGFGachaService
         {
             if (item.List.Count > 0)
             {
+                ApplyArchiveLanguage(item);
                 UIGFGenshinGachaItem last = item.List.OrderBy(x => x.Id).Last();
                 GachaUidArchiveDisplay archive = new()
                 {
@@ -341,6 +357,7 @@ internal class UIGFGachaService
         {
             if (item.List.Count > 0)
             {
+                ApplyArchiveLanguage(item);
                 StarRailGachaItem last = item.List.OrderBy(x => x.Id).Last();
                 GachaUidArchiveDisplay archive = new()
                 {
@@ -361,6 +378,7 @@ internal class UIGFGachaService
         {
             if (item.List.Count > 0)
             {
+                ApplyArchiveLanguage(item);
                 ZZZGachaItem last = item.List.OrderBy(x => x.Id).Last();
                 GachaUidArchiveDisplay archive = new()
                 {
