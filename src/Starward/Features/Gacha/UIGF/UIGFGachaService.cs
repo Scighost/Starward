@@ -422,6 +422,14 @@ internal class UIGFGachaService
 
 
 
+    private static void NormalizeOptionalFields(GachaLogItem item)
+    {
+        if (string.IsNullOrWhiteSpace(item.Name)) item.Name = string.Empty;
+        if (string.IsNullOrWhiteSpace(item.ItemType)) item.ItemType = string.Empty;
+        if (string.IsNullOrWhiteSpace(item.Lang)) item.Lang = string.Empty;
+    }
+
+
     private void ImportForGenshin(GachaUidArchiveDisplay archive)
     {
         List<GenshinGachaItem> list = new();
@@ -462,6 +470,7 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalFields(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
@@ -593,6 +602,7 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalFields(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
@@ -654,6 +664,7 @@ internal class UIGFGachaService
             {
                 throw new UIGF4ImportException(archive.Game, archive.Uid, string.Format(Lang.UIGFGachaService_UidMismatchDetectedExpected0ButFound1, archive.Uid, clone.Uid));
             }
+            NormalizeOptionalFields(clone);
             clone.Time = item.Time.AddHours(archive.Timezone);
             list.Add(clone);
         }
