@@ -191,6 +191,12 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
             long lastStart = 0, lastSpan = 0;
             // 每日时长
             Dictionary<DateOnly, long> timePerDay = new Dictionary<DateOnly, long>();
+            var timeZone = TimeZoneInfo.Local;
+            int dayStartHour = AppConfig.PlayTimeDayStartHour;
+            if (dayStartHour > 23 || dayStartHour < -23)
+            {
+                dayStartHour = 0;
+            }
 
             foreach (var session in sessions)
             {
@@ -209,27 +215,33 @@ public sealed partial class PlayTimeStatsDialog : ContentDialog
                     lastSpan = span;
                 }
 
-                int dayStartHour = AppConfig.PlayTimeDayStartHour;
-                if (dayStartHour > 23 || dayStartHour < -23)
-                {
-                    dayStartHour = 0;
-                }
-                dayStartHour = -dayStartHour;
-                DateTime startTime = DateTimeOffset.FromUnixTimeMilliseconds(session.StartTime)
-                                                   .ToLocalTime().DateTime
-                                                   .AddHours(dayStartHour);
-                DateTime endTime = DateTimeOffset.FromUnixTimeMilliseconds(session.EndTime)
-                                                 .ToLocalTime().DateTime
-                                                 .AddHours(dayStartHour);
+                DateTime firstDay = TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeMilliseconds(session.StartTime), timeZone)
+                                                .DateTime.AddHours(-dayStartHour).Date;
+                DateTime lastDay = TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeMilliseconds(session.EndTime), timeZone)
+                                               .DateTime.AddHours(-dayStartHour).Date;
 
-                // 计算每日时长，把数据添加到 timePerDay 字典中
-                for (DateTime day = startTime.Date; day <= endTime.Date; day = day.AddDays(1))
+                // 按左闭右开区间统计，恰好结束在日界线上的会话不计入下一天
+                long dayStart = session.StartTime;
+                for (DateTime day = firstDay; day <= lastDay; day = day.AddDays(1))
                 {
-                    DateTimeOffset dayStart = day == startTime.Date ? startTime : day;
-                    DateTimeOffset dayEnd = day == endTime.Date ? endTime : day.AddDays(1).AddTicks(-1);
-                    var duration = (long)(dayEnd - dayStart).TotalMilliseconds;
+                    long dayEnd = session.EndTime;
+                    if (day < lastDay)
+                    {
+                        DateTime boundary = day.AddDays(1).AddHours(dayStartHour);
+                        // 夏令时结束时，同一时刻可能出现两次，取第一次作为日界线
+                        TimeSpan offset = timeZone.IsAmbiguousTime(boundary)
+                            ? timeZone.GetAmbiguousTimeOffsets(boundary).Max()
+                            : timeZone.GetUtcOffset(boundary);
+                        dayEnd = Math.Min(dayEnd, new DateTimeOffset(boundary, offset).ToUnixTimeMilliseconds());
+                    }
+                    long duration = dayEnd - dayStart;
+                    if (duration <= 0)
+                    {
+                        continue;
+                    }
                     var dateOnly = DateOnly.FromDateTime(day);
                     timePerDay[dateOnly] = timePerDay.GetValueOrDefault(dateOnly) + duration;
+                    dayStart = dayEnd;
                 }
             }
 
