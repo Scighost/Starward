@@ -470,13 +470,13 @@ public class InstallWindow : WindowBase
 
     private void CreateShortcut()
     {
-        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Starward");
+        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "Starward");
         Directory.CreateDirectory(folder);
         CreateShortcutInternal(Path.Combine(folder, "Starward.lnk"));
         try
         {
             // 创建桌面快捷方式可能被安全软件拦截
-            CreateShortcutInternal(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Starward.lnk"));
+            CreateShortcutInternal(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), "Starward.lnk"));
         }
         catch { }
     }
