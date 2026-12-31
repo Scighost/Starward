@@ -332,12 +332,12 @@ public class UninstallWindow : WindowBase
 
     private static void ClearShortcut()
     {
-        string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Starward.lnk");
+        string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), "Starward.lnk");
         if (File.Exists(lnk))
         {
             File.Delete(lnk);
         }
-        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Starward");
+        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "Starward");
         if (Directory.Exists(folder))
         {
             Directory.Delete(folder, true);
